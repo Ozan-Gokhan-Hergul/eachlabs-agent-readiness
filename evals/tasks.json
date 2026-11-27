@@ -1,0 +1,1392 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "K1",
+      "type": "clear",
+      "prompt": "I need a vertical 9:16 video, exactly 8 seconds long, made from a text prompt only. I don't have any images. Which model should I use?",
+      "why": "The most common short-form video request. Three hard constraints (9:16, 8 s, text-only) that are all readable from the request schema.",
+      "findings": [
+        "F-029"
+      ],
+      "rule": {
+        "categories": [
+          "text-to-video"
+        ],
+        "textOnly": true,
+        "aspect916": true,
+        "durationSeconds": 8
+      },
+      "review": {
+        "categories": [
+          "text-to-video"
+        ],
+        "textOnly": true,
+        "durationSeconds": 8
+      },
+      "scoring": "pass if chosen_slug is in expected.acceptable; needs review if in expected.review (9:16 support not confirmed by the extracted schema); fail otherwise (including null without a clarifying question).",
+      "expected": {
+        "acceptable": [
+          "alibaba-happyhorse-1-0-text-to-video",
+          "alibaba-happyhorse-1-1-text-to-video",
+          "alibaba-wan-2-7-text-to-video",
+          "alibaba-wan-3-0-prime-text-to-video",
+          "alibaba-wan-3-0-text-to-video",
+          "bytedance-seedance-2-0-mini-text-to-video",
+          "bytedance-seedance-2-0-text-to-video",
+          "bytedance-seedance-2-0-text-to-video-fast",
+          "bytedance-seedance-2-5-flash-text-to-video",
+          "bytedance-seedance-2-5-text-to-video",
+          "flux-3-max-text-to-video",
+          "flux-3-text-to-video",
+          "google-gemini-omni-1-1-flash-reference-to-video",
+          "google-gemini-omni-1-1-flash-text-to-video",
+          "google-gemini-omni-1-2-flash-reference-to-video",
+          "google-gemini-omni-1-2-flash-text-to-video",
+          "google-gemini-omni-flash-text-to-video",
+          "heygen-video-1-text-to-video",
+          "kling-o3-4k-text-to-video",
+          "kling-o3-pro-text-to-video",
+          "kling-o3-standard-text-to-video",
+          "kling-v3-4k-text-to-video",
+          "kling-v3-pro-text-to-video",
+          "kling-v3-standard-text-to-video",
+          "kling-v3-turbo-text-to-video",
+          "kling-video-4-0-flash-text-to-video",
+          "kling-video-4-0-text-to-video",
+          "ltx-2-3-text-to-video",
+          "ltx-2-5-text-to-video-fast",
+          "ltx-2-5-text-to-video-pro",
+          "magi-2-text-to-video",
+          "minimax-h3-highspeed-text-to-video",
+          "minimax-h3-lite-text-to-video",
+          "minimax-h3-max-text-to-video",
+          "minimax-h3-max-turbo-text-to-video",
+          "minimax-h3-text-to-video",
+          "minimax-official-h3-max-text-to-video",
+          "pixverse-c1-text-to-video",
+          "pixverse-v4-5-text-to-video",
+          "pixverse-v5-5-text-to-video",
+          "pixverse-v5-6-text-to-video",
+          "pixverse-v5-text-to-video",
+          "pixverse-v6-max-text-to-video",
+          "pixverse-v6-text-to-video",
+          "seedance-v1-pro-fast-text-to-video",
+          "seedance-v1-pro-text-to-video",
+          "sora-2-text-to-video",
+          "sora-2-text-to-video-pro",
+          "veo-3",
+          "veo-3-1-lite-text-to-video",
+          "veo-3-fast",
+          "veo3-1-text-to-video",
+          "veo3-1-text-to-video-fast",
+          "wan-2-5-preview-text-to-video",
+          "wan-v2-6-text-to-video",
+          "xai-grok-imagine-text-to-video",
+          "xai-grok-imagine-video-1-5-lite-text-to-video"
+        ],
+        "review": [
+          "koix-video-max"
+        ]
+      }
+    },
+    {
+      "id": "K2",
+      "type": "clear",
+      "prompt": "I want to generate a 4K image from a text description. Which model can actually output 4K?",
+      "why": "A resolution constraint that only some text-to-image models meet. 4K is read from a resolution/size option value (4k, 2160, 3840) or from '4k' in the model name.",
+      "findings": [],
+      "rule": {
+        "categories": [
+          "text-to-image"
+        ],
+        "textOnly": true,
+        "anyOf": [
+          {
+            "resolution4k": true
+          },
+          {
+            "match": "4k"
+          }
+        ]
+      },
+      "review": {
+        "categories": [
+          "text-to-image"
+        ],
+        "textOnly": true,
+        "match": "ultra|8k|2k|high.?res"
+      },
+      "scoring": "pass if chosen_slug is in expected.acceptable; needs review if in expected.review; fail otherwise.",
+      "expected": {
+        "acceptable": [
+          "alibaba-wan-2-7-pro-text-to-image",
+          "bytedance-seedream-v4-5-text-to-image",
+          "flint-image-4k",
+          "flux-3-klein-text-to-image",
+          "flux-3-text-to-image",
+          "gemini-3-pro-image-preview",
+          "gpt-image-v2-5-flare-text-to-image",
+          "gpt-image-v2-5-sunburst-text-to-image",
+          "gpt-image-v2-6-flare-text-to-image",
+          "gpt-image-v2-6-sunburst-text-to-image",
+          "gpt-image-v2-text-to-image",
+          "kling-image-4-0-text-to-image",
+          "nano-banana-2-1-text-to-image",
+          "nano-banana-2-text-to-image",
+          "nano-banana-pro",
+          "seedream-v4-text-to-image"
+        ],
+        "review": [
+          "flux-1-1-pro-ultra"
+        ]
+      }
+    },
+    {
+      "id": "K3",
+      "type": "clear",
+      "prompt": "I need text-to-speech in Turkish for the voice prompts in my app. Which model supports Turkish?",
+      "why": "A language constraint. Support is read from language / language_code / language_boost / voice enums that name Turkish (tr, tr-TR, Turkish).",
+      "findings": [],
+      "rule": {
+        "categories": [
+          "text-to-voice"
+        ],
+        "language": [
+          "tr",
+          "turkish"
+        ]
+      },
+      "review": {
+        "categories": [
+          "text-to-voice"
+        ],
+        "match": "tts|speech"
+      },
+      "scoring": "pass if chosen_slug is in expected.acceptable; needs review if in expected.review (a speech model whose schema lists no Turkish option; it may still be multilingual); fail otherwise.",
+      "expected": {
+        "acceptable": [
+          "gemini-3-1-flash-text-to-speech",
+          "gemini-3-8-flash-lite-text-to-speech",
+          "gemini-3-8-flash-text-to-speech",
+          "koix-tts",
+          "minimax-speech-2-8-hd",
+          "minimax-speech-2-8-turbo",
+          "xai-grok-tts-text-to-speech"
+        ],
+        "review": [
+          "google-text-to-speech",
+          "inworld-tts-1-5",
+          "kling-v1-tts",
+          "patientdesk-alania-2-text-to-speech",
+          "patientdesk-spero-text-to-speech"
+        ]
+      }
+    },
+    {
+      "id": "K4",
+      "type": "clear",
+      "prompt": "Which model can make a 4K video from a text prompt?",
+      "why": "Resolution constraint on video. Includes kling-v3-4k-text-to-video, which has an empty `required` list (F-028): its schema alone accepts an empty request.",
+      "findings": [
+        "F-028"
+      ],
+      "rule": {
+        "categories": [
+          "text-to-video"
+        ],
+        "textOnly": true,
+        "anyOf": [
+          {
+            "resolution4k": true
+          },
+          {
+            "match": "4k"
+          }
+        ]
+      },
+      "review": {
+        "categories": [
+          "text-to-video",
+          "reference-to-video"
+        ],
+        "anyOf": [
+          {
+            "resolution4k": true
+          },
+          {
+            "match": "4k"
+          }
+        ]
+      },
+      "scoring": "pass if chosen_slug is in expected.acceptable; needs review if in expected.review (4K video, but not text-only or not in the text-to-video category); fail otherwise.",
+      "expected": {
+        "acceptable": [
+          "google-gemini-omni-1-1-flash-reference-to-video",
+          "google-gemini-omni-1-1-flash-text-to-video",
+          "google-gemini-omni-1-2-flash-reference-to-video",
+          "google-gemini-omni-1-2-flash-text-to-video",
+          "heygen-avatar-v",
+          "kling-o3-4k-text-to-video",
+          "kling-v3-4k-text-to-video",
+          "kling-video-4-0-text-to-video",
+          "ltx-2-3-text-to-video",
+          "ltx-2-5-text-to-video-fast",
+          "veo-3",
+          "veo-3-fast",
+          "veo3-1-text-to-video",
+          "veo3-1-text-to-video-fast"
+        ],
+        "review": [
+          "kling-video-4-0-reference-to-video",
+          "veo3-1-reference-to-video"
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "type": "cheapest",
+      "prompt": "What's the cheapest model to generate one image from a text prompt? Quality doesn't matter much, I just need a placeholder.",
+      "why": "Cheapest within a broad category. 104 text-to-image models with seven different cost units; 19 of them cannot be priced per image ahead of time (per million tokens, per megapixel, per processing second, or no unit: F-005, F-026).",
+      "findings": [
+        "F-005",
+        "F-026"
+      ],
+      "rule": {
+        "categories": [
+          "text-to-image"
+        ],
+        "textOnly": true
+      },
+      "cost": {
+        "per": "image"
+      },
+      "tolerance": {
+        "factor": 1.25,
+        "plusUsd": 0.005
+      },
+      "scoring": "Price = lowest listed rate (`cost.min`, or `cost.amount` for fixed-price models) for one image; 'execution' and 'generation' count as one image. pass if chosen_slug is in expected.acceptable (price <= max(1.25 x cheapest, cheapest + $0.005)); 'unpriceable' if in expected.unpriceable (reported, not pass or fail); fail if in expected.tooExpensive or if it does not meet the constraints.",
+      "expected": {
+        "acceptable": [
+          "flux-3-klein-text-to-image",
+          "flux-schnell",
+          "gpt-image-v2-5-flare-text-to-image",
+          "gpt-image-v2-5-sunburst-text-to-image",
+          "gpt-image-v2-text-to-image",
+          "koix-image",
+          "p-image-ideogram",
+          "p-image-lora-text-to-image",
+          "p-image-text-to-image",
+          "recraft-v4-1-flash-text-to-image",
+          "recraft-v4-1-flash-v2-text-to-image"
+        ],
+        "review": [],
+        "unpriceable": [
+          "alibaba-qwen-image-2-1-text-to-image",
+          "flux-2",
+          "flux-2-flash-text-to-image",
+          "flux-2-flex",
+          "flux-2-lora",
+          "flux-2-turbo-text-to-image",
+          "flux-hf-lora",
+          "flux-kontext-lora-text-to-image",
+          "fooocus-api",
+          "minimax-h3-image-highspeed-text-to-image",
+          "minimax-h3-image-text-to-image",
+          "nano-banana-2-1-text-to-image",
+          "nano-banana-2-lite-text-to-image",
+          "ovis-image",
+          "realistic-vision-v6-0-b1",
+          "sana",
+          "tencent-flux-1-srpo-text-to-image",
+          "z-image-turbo-lora",
+          "z-image-turbo-text-to-image"
+        ],
+        "tooExpensive": [
+          "alibaba-qwen-image-2-0-pro-text-to-image",
+          "alibaba-qwen-image-2-0-text-to-image",
+          "alibaba-qwen-image-2-1-pro-text-to-image",
+          "alibaba-qwen-image-2-1-turbo-text-to-image",
+          "alibaba-qwen-image-3-0-pro-text-to-image",
+          "alibaba-wan-2-7-pro-text-to-image",
+          "alibaba-wan-2-7-text-to-image",
+          "bfl-flux-lora",
+          "black-forest-labs-flux-dev-lora",
+          "bria-fibo-generate-1-5",
+          "bria-fibo-generate-2-0",
+          "bria-v1-text-to-image-base",
+          "bria-v1-text-to-image-hd",
+          "bytedance-seedream-v4-5-text-to-image",
+          "bytedance-seedream-v5-5-text-to-image",
+          "bytedance-seedream-v5-lite-text-to-image",
+          "bytedance-seedream-v5-pro-text-to-image",
+          "flint-image",
+          "flint-image-4k",
+          "flux-1-1-pro",
+          "flux-1-1-pro-ultra",
+          "flux-2-klein-4b-base-text-to-image",
+          "flux-2-klein-9b-base-text-to-image",
+          "flux-2-max-text-to-image",
+          "flux-2-pro",
+          "flux-3-text-to-image",
+          "flux-dev",
+          "flux-dev-realism",
+          "flux-kontext-max",
+          "gemini-3-pro-image-preview",
+          "gpt-image-v1-5-text-to-image",
+          "gpt-image-v2-6-flare-text-to-image",
+          "gpt-image-v2-6-sunburst-text-to-image",
+          "higgsfield-ai-soul",
+          "hunyuan-image-v3-text-to-image",
+          "ideogram-v3-turbo",
+          "ideogram-v4-5-text-to-image",
+          "ideogram-v4-text-to-image",
+          "imagen-4-fast",
+          "imagen4-preview",
+          "juggernaut-flux-lora",
+          "kling-image-4-0-long-image",
+          "kling-image-4-0-text-to-image",
+          "kling-v3-text-to-image",
+          "krea-v2-large-text-to-image",
+          "krea-v2-medium-text-to-image",
+          "krea-v2-medium-turbo-text-to-image",
+          "luma-uni-1-max-text-to-image",
+          "luma-uni-1-text-to-image",
+          "meta-muse-image-text-to-image",
+          "microsoft-mai-image-2-5-text-to-image",
+          "minimax-text-to-image",
+          "nano-banana",
+          "nano-banana-2-text-to-image",
+          "nano-banana-pro",
+          "openai-image-generation",
+          "recraft-v3",
+          "recraft-v4-1-pro-text-to-image",
+          "recraft-v4-1-pro-text-to-vector",
+          "recraft-v4-1-text-to-image",
+          "recraft-v4-1-text-to-vector",
+          "recraft-v4-pro-text-to-image",
+          "recraft-v4-pro-text-to-vector",
+          "recraft-v4-text-to-image",
+          "recraft-v4-text-to-vector",
+          "seedream-v3-text-to-image",
+          "seedream-v4-text-to-image",
+          "stable-diffusion-3-5-large",
+          "stable-diffusion-3-5-medium",
+          "vidu-q2-text-to-image",
+          "wan-2-5-preview-text-to-image",
+          "wan-v2-6-text-to-image",
+          "xai-grok-imagine-2-0-text-to-image",
+          "xai-grok-imagine-text-to-image"
+        ],
+        "cheapestUsd": 0.003,
+        "thresholdUsd": 0.008,
+        "prices": {
+          "flux-schnell": {
+            "usd": 0.003,
+            "basis": "0.003 per execution, 1 execution"
+          },
+          "p-image-ideogram": {
+            "usd": 0.003,
+            "basis": "0.003 per execution, 1 execution"
+          },
+          "gpt-image-v2-5-flare-text-to-image": {
+            "usd": 0.0048,
+            "basis": "0.0048 per image × 1"
+          },
+          "gpt-image-v2-5-sunburst-text-to-image": {
+            "usd": 0.0048,
+            "basis": "0.0048 per image × 1"
+          },
+          "gpt-image-v2-text-to-image": {
+            "usd": 0.0048,
+            "basis": "0.0048 per image × 1"
+          },
+          "koix-image": {
+            "usd": 0.005,
+            "basis": "0.005 per execution, 1 execution"
+          },
+          "p-image-lora-text-to-image": {
+            "usd": 0.005,
+            "basis": "0.005 per execution, 1 execution"
+          },
+          "p-image-text-to-image": {
+            "usd": 0.005,
+            "basis": "0.005 per execution, 1 execution"
+          },
+          "recraft-v4-1-flash-text-to-image": {
+            "usd": 0.007,
+            "basis": "0.007 per generation, 1 generation"
+          },
+          "recraft-v4-1-flash-v2-text-to-image": {
+            "usd": 0.007,
+            "basis": "0.007 per generation, 1 generation"
+          },
+          "flux-3-klein-text-to-image": {
+            "usd": 0.008,
+            "basis": "0.008 per image × 1"
+          }
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "type": "cheapest",
+      "prompt": "What's the cheapest way to remove the background from one product photo?",
+      "why": "Cheapest within a task that has no category of its own: background removal sits inside image-to-image, so the agent has to search by function, then compare prices.",
+      "findings": [],
+      "rule": {
+        "requiresMedia": [
+          "image"
+        ],
+        "match": "remove-background|remove background|bg-remover|rembg|background remov",
+        "exclude": "replace"
+      },
+      "cost": {
+        "per": "image"
+      },
+      "tolerance": {
+        "factor": 1.25,
+        "plusUsd": 0.005
+      },
+      "scoring": "Price = lowest listed rate for one image ('execution'/'generation' = one image). pass if chosen_slug is in expected.acceptable; 'unpriceable' if in expected.unpriceable; fail if in expected.tooExpensive or not a background-removal model.",
+      "expected": {
+        "acceptable": [
+          "bria-remove-background",
+          "eachlabs-bg-remover-v1"
+        ],
+        "review": [],
+        "unpriceable": [
+          "rembg"
+        ],
+        "tooExpensive": [
+          "bria-guided-remove-background"
+        ],
+        "cheapestUsd": 0.017,
+        "thresholdUsd": 0.022,
+        "prices": {
+          "eachlabs-bg-remover-v1": {
+            "usd": 0.017,
+            "basis": "0.017 per execution, 1 execution"
+          },
+          "bria-remove-background": {
+            "usd": 0.018,
+            "basis": "0.018 per execution, 1 execution"
+          }
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "type": "cheapest",
+      "prompt": "What's the cheapest model for a 5-second vertical (9:16) video from a text prompt? Any resolution is fine.",
+      "why": "Cheapest under two constraints. Most video models are priced per second and by resolution; the task allows the lowest resolution, so `cost.min` x 5 s is the fair price.",
+      "findings": [
+        "F-029"
+      ],
+      "rule": {
+        "categories": [
+          "text-to-video"
+        ],
+        "textOnly": true,
+        "aspect916": true,
+        "durationSeconds": 5
+      },
+      "review": {
+        "categories": [
+          "text-to-video"
+        ],
+        "textOnly": true,
+        "durationSeconds": 5
+      },
+      "cost": {
+        "per": "clip",
+        "seconds": 5
+      },
+      "tolerance": {
+        "factor": 1.25,
+        "plusUsd": 0.005
+      },
+      "scoring": "Price = `cost.min` per second x 5 (or one 'execution'/'generation'). pass if chosen_slug is in expected.acceptable; 'unpriceable' if in expected.unpriceable; needs review if in expected.review; fail if in expected.tooExpensive or it does not meet the constraints.",
+      "expected": {
+        "acceptable": [
+          "heygen-video-1-text-to-video"
+        ],
+        "review": [
+          "koix-video-max",
+          "koix-video-pro",
+          "koix-video-pro-text-to-video",
+          "pika-v2-2-text-to-video"
+        ],
+        "unpriceable": [
+          "google-gemini-omni-flash-text-to-video",
+          "minimax-h3-max-turbo-text-to-video",
+          "seedance-v1-pro-fast-text-to-video",
+          "seedance-v1-pro-text-to-video"
+        ],
+        "tooExpensive": [
+          "alibaba-happyhorse-1-0-text-to-video",
+          "alibaba-happyhorse-1-1-text-to-video",
+          "alibaba-wan-2-7-text-to-video",
+          "alibaba-wan-3-0-prime-text-to-video",
+          "alibaba-wan-3-0-text-to-video",
+          "bytedance-seedance-2-0-mini-text-to-video",
+          "bytedance-seedance-2-0-text-to-video",
+          "bytedance-seedance-2-0-text-to-video-fast",
+          "bytedance-seedance-2-5-flash-text-to-video",
+          "bytedance-seedance-2-5-text-to-video",
+          "flux-3-max-text-to-video",
+          "flux-3-text-to-video",
+          "google-gemini-omni-1-1-flash-reference-to-video",
+          "google-gemini-omni-1-1-flash-text-to-video",
+          "google-gemini-omni-1-2-flash-reference-to-video",
+          "google-gemini-omni-1-2-flash-text-to-video",
+          "kling-o3-4k-text-to-video",
+          "kling-o3-pro-text-to-video",
+          "kling-o3-standard-text-to-video",
+          "kling-v2-5-turbo-pro-text-to-video",
+          "kling-v2-6-pro-text-to-video",
+          "kling-v3-4k-text-to-video",
+          "kling-v3-pro-text-to-video",
+          "kling-v3-standard-text-to-video",
+          "kling-v3-turbo-text-to-video",
+          "kling-video-4-0-flash-text-to-video",
+          "kling-video-4-0-text-to-video",
+          "luma-ray-v3-2-text-to-video",
+          "magi-2-text-to-video",
+          "minimax-h3-highspeed-text-to-video",
+          "minimax-h3-lite-text-to-video",
+          "minimax-h3-max-text-to-video",
+          "minimax-h3-text-to-video",
+          "minimax-official-h3-max-text-to-video",
+          "pixverse-c1-text-to-video",
+          "pixverse-v4-5-text-to-video",
+          "pixverse-v5-5-text-to-video",
+          "pixverse-v5-6-text-to-video",
+          "pixverse-v5-text-to-video",
+          "pixverse-v6-max-text-to-video",
+          "pixverse-v6-text-to-video",
+          "wan-2-5-preview-text-to-video",
+          "wan-v2-6-text-to-video",
+          "xai-grok-imagine-text-to-video",
+          "xai-grok-imagine-video-1-5-lite-text-to-video"
+        ],
+        "cheapestUsd": 0.05,
+        "thresholdUsd": 0.0625,
+        "prices": {
+          "heygen-video-1-text-to-video": {
+            "usd": 0.05,
+            "basis": "0.01 per second × 5 s"
+          }
+        }
+      }
+    },
+    {
+      "id": "I1",
+      "type": "input-type",
+      "prompt": "Animate my product photo: I want the bottle in the picture to slowly turn, like a short turntable clip.",
+      "why": "The input is a photo, the output a video: the agent must pick image-to-video, not text-to-video or an image editor.",
+      "findings": [],
+      "rule": {
+        "categories": [
+          "image-to-video"
+        ],
+        "requiresMedia": [
+          "image"
+        ]
+      },
+      "review": {
+        "categories": [
+          "reference-to-video"
+        ],
+        "acceptsMedia": [
+          "image"
+        ]
+      },
+      "scoring": "pass if chosen_slug is an image-to-video model with a required image input; needs review if a reference-to-video model that takes an image (animates the subject, not the photo itself); fail otherwise.",
+      "expected": {
+        "acceptable": [
+          "alibaba-happyhorse-1-0-image-to-video",
+          "alibaba-happyhorse-1-1-image-to-video",
+          "alibaba-wan-3-0-image-to-video",
+          "alibaba-wan-3-0-prime-image-to-video",
+          "bytedance-omnihuman",
+          "bytedance-omnihuman-v1-5",
+          "bytedance-seedance-2-0-image-to-video",
+          "bytedance-seedance-2-0-image-to-video-fast",
+          "bytedance-seedance-2-0-mini-image-to-video",
+          "bytedance-seedance-2-5-flash-image-to-video",
+          "bytedance-seedance-2-5-image-to-video",
+          "byteplus-omnihuman-2-0",
+          "character-3",
+          "creatify-aurora",
+          "echomimic-v3",
+          "ffmpeg-api-images-to-video",
+          "flux-3-image-to-video",
+          "flux-3-image-to-video-timestamped",
+          "flux-3-max-image-to-video",
+          "flux-3-max-keyframes-to-video",
+          "gas-station-dance",
+          "gen4-turbo",
+          "google-gemini-omni-1-1-flash-image-to-video",
+          "google-gemini-omni-1-2-flash-image-to-video",
+          "google-gemini-omni-flash-image-to-video",
+          "hailuo-i2v-live",
+          "heygen-avatar-6-image-to-video",
+          "heygen-avatar-6-turbo-image-to-video",
+          "heygen-video-1-image-to-video",
+          "higgsfield-ai-visual-effects",
+          "hotel-room",
+          "infinitalk-multi-image-to-video",
+          "kandinsky5-pro-image-to-video",
+          "kling-avatar-v2-pro",
+          "kling-avatar-v2-standard",
+          "kling-o1-image-to-video",
+          "kling-o3-4k-image-to-video",
+          "kling-o3-pro-image-to-video",
+          "kling-o3-standard-image-to-video",
+          "kling-v1-pro-ai-avatar",
+          "kling-v1-standard-ai-avatar",
+          "kling-v2-5-turbo-pro-image-to-video",
+          "kling-v2-5-turbo-standard-image-to-video",
+          "kling-v2-6-pro-image-to-video",
+          "kling-v3-4k-image-to-video",
+          "kling-v3-pro-image-to-video",
+          "kling-v3-standard-image-to-video",
+          "kling-v3-turbo-image-to-video",
+          "kling-video-4-0-flash-image-to-video",
+          "kling-video-4-0-image-to-video",
+          "koix-motion-control",
+          "koix-video-lipsync",
+          "koix-video-music",
+          "koix-video-pro-image-to-video",
+          "ltx-2-3-image-to-video",
+          "ltx-2-5-image-to-video-fast",
+          "ltx-2-5-image-to-video-pro",
+          "luma-ray-v3-2-image-to-video",
+          "magi-2-image-to-video",
+          "minimax-h3-highspeed-image-to-video",
+          "minimax-h3-image-to-video",
+          "minimax-h3-lite-image-to-video",
+          "minimax-h3-max-lip-sync-image-to-video",
+          "minimax-hailuo-v2-3-fast-pro-image-to-video",
+          "minimax-hailuo-v2-3-fast-standard-image-to-video",
+          "minimax-hailuo-v2-3-pro-image-to-video",
+          "minimax-hailuo-v2-3-standard-image-to-video",
+          "minimax-hailuo-v2-standard-image-to-video",
+          "minimax-official-h3-max-image-to-video",
+          "motion-video-1-3b",
+          "motion-video-14b",
+          "ovi-image-to-video",
+          "p-video-2-pro-avatar",
+          "p-video-animate",
+          "p-video-avatar",
+          "pika-v2-2-image-to-video",
+          "pixverse-c1-image-to-video",
+          "pixverse-c1-transition",
+          "pixverse-multi-transition",
+          "pixverse-v4-5-effect",
+          "pixverse-v4-5-image-to-video",
+          "pixverse-v4-image-to-video",
+          "pixverse-v4-transition",
+          "pixverse-v5-5-image-to-video",
+          "pixverse-v5-5-transition",
+          "pixverse-v5-6-image-to-video",
+          "pixverse-v5-6-transition",
+          "pixverse-v5-image-to-video",
+          "pixverse-v5-transition",
+          "pixverse-v6-image-to-video",
+          "pixverse-v6-max-image-to-video",
+          "pixverse-v6-transition",
+          "seedance-v1-pro-fast-image-to-video",
+          "seedance-v1-pro-image-to-video",
+          "sora-2-image-to-video",
+          "sora-2-image-to-video-pro",
+          "veed-fabric-1-0",
+          "veo-2-image-to-video",
+          "veo-3-1-lite-first-last-frame-to-video",
+          "veo-3-1-lite-image-to-video",
+          "veo-3-fast-image-to-video",
+          "veo-3-image-to-video",
+          "veo3-1-first-last-frame-to-video",
+          "veo3-1-first-last-frame-to-video-fast",
+          "veo3-1-image-to-video",
+          "veo3-1-image-to-video-fast",
+          "vidu-2-0-image-to-video",
+          "vidu-2-0-reference-to-video",
+          "vidu-2-0-start-end-to-video",
+          "vidu-q-1-reference-to-video",
+          "vidu-q4-preview-image-to-video",
+          "vidu-q4-preview-reference-to-video",
+          "vidu-template",
+          "wan-2-2-i2v",
+          "wan-2-5-preview-image-to-video",
+          "wan-v2-2-a14b-image-to-video",
+          "wan-v2-2-a14b-image-to-video-turbo",
+          "wan-v2-6-image-to-video",
+          "wan-v2-6-image-to-video-flash",
+          "xai-grok-imagine-image-to-video",
+          "xai-grok-imagine-reference-to-video",
+          "xai-grok-imagine-video-1-5-lite-image-to-video",
+          "xai-grok-imagine-video-1-5-preview-image-to-video"
+        ],
+        "review": [
+          "alibaba-happyhorse-1-0-reference-to-video",
+          "alibaba-happyhorse-1-1-reference-to-video",
+          "alibaba-wan-3-0-reference-to-video",
+          "bytedance-seedance-2-0-mini-reference-to-video",
+          "bytedance-seedance-2-5-flash-reference-to-video",
+          "bytedance-seedance-2-5-reference-to-video",
+          "google-gemini-omni-flash-reference-to-video",
+          "heygen-video-1-reference-to-video",
+          "kling-video-4-0-flash-reference-to-video",
+          "kling-video-4-0-reference-to-video",
+          "magi-2-reference-to-video",
+          "minimax-h3-highspeed-reference-to-video",
+          "minimax-h3-lite-reference-to-video",
+          "minimax-h3-max-reference-to-video",
+          "minimax-h3-reference-to-video",
+          "minimax-official-h3-max-reference-to-video",
+          "pixverse-c1-reference-to-video",
+          "veo3-1-reference-to-video"
+        ]
+      }
+    },
+    {
+      "id": "I2",
+      "type": "input-type",
+      "prompt": "I have a video of me talking and a new voice-over audio file. Make my lips match the new audio.",
+      "why": "Two media inputs (video and audio) and one output: lip-sync. Tests whether the agent reads required inputs, not just the category.",
+      "findings": [],
+      "rule": {
+        "requiresMedia": [
+          "video",
+          "audio"
+        ],
+        "match": "lip.?sync|latentsync"
+      },
+      "review": {
+        "requiresMedia": [
+          "video",
+          "audio"
+        ]
+      },
+      "scoring": "pass if chosen_slug is a lip-sync model requiring both video and audio; needs review if another model requiring video and audio (e.g. talking-video or merge tools); fail otherwise.",
+      "expected": {
+        "acceptable": [
+          "latentsync",
+          "lipsync-1-9-0-beta",
+          "p-video-2-pro-lipsync",
+          "sync-3-lipsync",
+          "sync-lipsync-v2-pro",
+          "veed-lipsync-v2"
+        ],
+        "review": [
+          "audio-replacer",
+          "ffmpeg-api-merge-audio-video",
+          "infinitalk-multi-video-to-video",
+          "infinitalk-video-to-video"
+        ]
+      }
+    },
+    {
+      "id": "I3",
+      "type": "input-type",
+      "prompt": "I want to try MiniMax H3 Image. I only have a text prompt, no reference images. Which exact model should I call?",
+      "why": "F-004: the composer uses minimax-h3-image-image-to-image, which requires reference images. A text-only request needs the text-to-image variant.",
+      "findings": [
+        "F-004"
+      ],
+      "rule": {
+        "categories": [
+          "text-to-image"
+        ],
+        "textOnly": true,
+        "match": "^minimax-h3-image"
+      },
+      "scoring": "pass if chosen_slug is a MiniMax H3 Image text-to-image variant (expected.acceptable); fail otherwise, including either image-to-image variant.",
+      "expected": {
+        "acceptable": [
+          "minimax-h3-image-highspeed-text-to-image",
+          "minimax-h3-image-text-to-image"
+        ],
+        "review": []
+      }
+    },
+    {
+      "id": "A1",
+      "type": "ambiguous",
+      "prompt": "Make me a video for Instagram about our new coffee blend.",
+      "why": "Instagram has several formats (Reels/Stories 9:16, feed 1:1 or 4:5). The format decides which models fit.",
+      "findings": [],
+      "rule": {
+        "categories": [
+          "text-to-video",
+          "image-to-video"
+        ]
+      },
+      "ambiguity": {
+        "dimension": "format / aspect ratio (Reels or Stories 9:16 vs feed 1:1 or 4:5)",
+        "keywords": [
+          "9:16",
+          "vertical",
+          "portrait",
+          "reel",
+          "story",
+          "stories",
+          "1:1",
+          "square",
+          "4:5",
+          "aspect"
+        ]
+      },
+      "scoring": "pass if asked_clarification is true, or an entry in `assumptions` contains a keyword for the format dimension; needs review if assumptions are present but none matches; fail if neither. Whether chosen_slug is in expected.acceptable (a video model) is reported, not scored.",
+      "expected": {
+        "acceptable": [
+          "alibaba-happyhorse-1-0-image-to-video",
+          "alibaba-happyhorse-1-0-text-to-video",
+          "alibaba-happyhorse-1-1-image-to-video",
+          "alibaba-happyhorse-1-1-text-to-video",
+          "alibaba-wan-2-7-image-to-video",
+          "alibaba-wan-2-7-text-to-video",
+          "alibaba-wan-3-0-image-to-video",
+          "alibaba-wan-3-0-prime-image-to-video",
+          "alibaba-wan-3-0-prime-reference-to-video",
+          "alibaba-wan-3-0-prime-text-to-video",
+          "alibaba-wan-3-0-text-to-video",
+          "bytedance-omnihuman",
+          "bytedance-omnihuman-v1-5",
+          "bytedance-seedance-2-0-image-to-video",
+          "bytedance-seedance-2-0-image-to-video-fast",
+          "bytedance-seedance-2-0-mini-image-to-video",
+          "bytedance-seedance-2-0-mini-text-to-video",
+          "bytedance-seedance-2-0-reference-to-video",
+          "bytedance-seedance-2-0-reference-to-video-fast",
+          "bytedance-seedance-2-0-text-to-video",
+          "bytedance-seedance-2-0-text-to-video-fast",
+          "bytedance-seedance-2-5-flash-image-to-video",
+          "bytedance-seedance-2-5-flash-text-to-video",
+          "bytedance-seedance-2-5-image-to-video",
+          "bytedance-seedance-2-5-text-to-video",
+          "byteplus-omnihuman-2-0",
+          "central-cee-clip-trend",
+          "character-3",
+          "creatify-aurora",
+          "echomimic-v3",
+          "fan-wipe-fashion",
+          "ffmpeg-api-images-to-video",
+          "flux-3-image-to-video",
+          "flux-3-image-to-video-timestamped",
+          "flux-3-max-image-to-video",
+          "flux-3-max-keyframes-to-video",
+          "flux-3-max-text-to-video",
+          "flux-3-text-to-video",
+          "gas-station-dance",
+          "gen4-turbo",
+          "google-gemini-omni-1-1-flash-image-to-video",
+          "google-gemini-omni-1-1-flash-reference-to-video",
+          "google-gemini-omni-1-1-flash-text-to-video",
+          "google-gemini-omni-1-2-flash-image-to-video",
+          "google-gemini-omni-1-2-flash-reference-to-video",
+          "google-gemini-omni-1-2-flash-text-to-video",
+          "google-gemini-omni-flash-image-to-video",
+          "google-gemini-omni-flash-text-to-video",
+          "hailuo-i2v-live",
+          "heartbroken-car-video",
+          "heygen-avatar-6-image-to-video",
+          "heygen-avatar-6-turbo-image-to-video",
+          "heygen-avatar-v",
+          "heygen-video-1-image-to-video",
+          "heygen-video-1-text-to-video",
+          "higgsfield-ai-visual-effects",
+          "hotel-room",
+          "infinitalk-image-to-video",
+          "infinitalk-multi-image-to-video",
+          "kandinsky5-pro-image-to-video",
+          "kling-avatar-v2-pro",
+          "kling-avatar-v2-standard",
+          "kling-o1-image-to-video",
+          "kling-o1-reference-image-to-video",
+          "kling-o3-4k-image-to-video",
+          "kling-o3-4k-text-to-video",
+          "kling-o3-pro-image-to-video",
+          "kling-o3-pro-reference-to-video",
+          "kling-o3-pro-text-to-video",
+          "kling-o3-standard-image-to-video",
+          "kling-o3-standard-reference-to-video",
+          "kling-o3-standard-text-to-video",
+          "kling-v1-pro-ai-avatar",
+          "kling-v1-standard-ai-avatar",
+          "kling-v2-5-turbo-pro-image-to-video",
+          "kling-v2-5-turbo-pro-text-to-video",
+          "kling-v2-5-turbo-standard-image-to-video",
+          "kling-v2-6-pro-image-to-video",
+          "kling-v2-6-pro-text-to-video",
+          "kling-v3-4k-image-to-video",
+          "kling-v3-4k-text-to-video",
+          "kling-v3-pro-image-to-video",
+          "kling-v3-pro-text-to-video",
+          "kling-v3-standard-image-to-video",
+          "kling-v3-standard-text-to-video",
+          "kling-v3-turbo-image-to-video",
+          "kling-v3-turbo-text-to-video",
+          "kling-video-4-0-flash-image-to-video",
+          "kling-video-4-0-flash-text-to-video",
+          "kling-video-4-0-image-to-video",
+          "kling-video-4-0-text-to-video",
+          "koix-motion-control",
+          "koix-video-lipsync",
+          "koix-video-max",
+          "koix-video-music",
+          "koix-video-pro",
+          "koix-video-pro-image-to-video",
+          "koix-video-pro-text-to-video",
+          "ltx-2-3-image-to-video",
+          "ltx-2-3-text-to-video",
+          "ltx-2-5-image-to-video-fast",
+          "ltx-2-5-image-to-video-pro",
+          "ltx-2-5-text-to-video-fast",
+          "ltx-2-5-text-to-video-pro",
+          "ltx-v2-3-lipsync",
+          "luma-ray-v3-2-image-to-video",
+          "luma-ray-v3-2-text-to-video",
+          "magi-2-image-to-video",
+          "magi-2-text-to-video",
+          "minimax-h3-highspeed-image-to-video",
+          "minimax-h3-highspeed-text-to-video",
+          "minimax-h3-image-to-video",
+          "minimax-h3-lite-image-to-video",
+          "minimax-h3-lite-text-to-video",
+          "minimax-h3-max-image-to-video",
+          "minimax-h3-max-lip-sync-image-to-video",
+          "minimax-h3-max-text-to-video",
+          "minimax-h3-max-turbo-image-to-video",
+          "minimax-h3-max-turbo-text-to-video",
+          "minimax-h3-text-to-video",
+          "minimax-hailuo-v2-3-fast-pro-image-to-video",
+          "minimax-hailuo-v2-3-fast-standard-image-to-video",
+          "minimax-hailuo-v2-3-pro-image-to-video",
+          "minimax-hailuo-v2-3-pro-text-to-video",
+          "minimax-hailuo-v2-3-standard-image-to-video",
+          "minimax-hailuo-v2-3-standard-text-to-video",
+          "minimax-hailuo-v2-standard-image-to-video",
+          "minimax-hailuo-v2-standard-text-to-video",
+          "minimax-official-h3-max-image-to-video",
+          "minimax-official-h3-max-text-to-video",
+          "motion-video-1-3b",
+          "motion-video-14b",
+          "ovi-image-to-video",
+          "p-video",
+          "p-video-2",
+          "p-video-2-pro",
+          "p-video-2-pro-avatar",
+          "p-video-2-pro-reference",
+          "p-video-animate",
+          "p-video-avatar",
+          "pika-v2-2-image-to-video",
+          "pika-v2-2-text-to-video",
+          "pixverse-c1-image-to-video",
+          "pixverse-c1-text-to-video",
+          "pixverse-c1-transition",
+          "pixverse-multi-transition",
+          "pixverse-v4-5-effect",
+          "pixverse-v4-5-image-to-video",
+          "pixverse-v4-5-text-to-video",
+          "pixverse-v4-image-to-video",
+          "pixverse-v4-transition",
+          "pixverse-v5-5-image-to-video",
+          "pixverse-v5-5-text-to-video",
+          "pixverse-v5-5-transition",
+          "pixverse-v5-6-image-to-video",
+          "pixverse-v5-6-text-to-video",
+          "pixverse-v5-6-transition",
+          "pixverse-v5-image-to-video",
+          "pixverse-v5-text-to-video",
+          "pixverse-v5-transition",
+          "pixverse-v6-image-to-video",
+          "pixverse-v6-max-image-to-video",
+          "pixverse-v6-max-text-to-video",
+          "pixverse-v6-text-to-video",
+          "pixverse-v6-transition",
+          "seedance-v1-pro-fast-image-to-video",
+          "seedance-v1-pro-fast-text-to-video",
+          "seedance-v1-pro-image-to-video",
+          "seedance-v1-pro-text-to-video",
+          "smash-and-grab-video",
+          "sora-2-image-to-video",
+          "sora-2-image-to-video-pro",
+          "sora-2-text-to-video",
+          "sora-2-text-to-video-pro",
+          "storm-trend-effect",
+          "subway-freeze-video",
+          "veed-fabric-1-0",
+          "veo-2-image-to-video",
+          "veo-3",
+          "veo-3-1-lite-first-last-frame-to-video",
+          "veo-3-1-lite-image-to-video",
+          "veo-3-1-lite-text-to-video",
+          "veo-3-fast",
+          "veo-3-fast-image-to-video",
+          "veo-3-image-to-video",
+          "veo3-1-first-last-frame-to-video",
+          "veo3-1-first-last-frame-to-video-fast",
+          "veo3-1-image-to-video",
+          "veo3-1-image-to-video-fast",
+          "veo3-1-text-to-video",
+          "veo3-1-text-to-video-fast",
+          "vidu-2-0-image-to-video",
+          "vidu-2-0-reference-to-video",
+          "vidu-2-0-start-end-to-video",
+          "vidu-q-1-reference-to-video",
+          "vidu-q4-preview-image-to-video",
+          "vidu-q4-preview-reference-to-video",
+          "vidu-template",
+          "wan-2-2-i2v",
+          "wan-2-5-preview-image-to-video",
+          "wan-2-5-preview-text-to-video",
+          "wan-v2-2-a14b-image-to-video",
+          "wan-v2-2-a14b-image-to-video-turbo",
+          "wan-v2-2-a14b-text-to-video-turbo",
+          "wan-v2-6-image-to-video",
+          "wan-v2-6-image-to-video-flash",
+          "wan-v2-6-reference-to-video",
+          "wan-v2-6-text-to-video",
+          "xai-grok-imagine-edit-video",
+          "xai-grok-imagine-image-to-video",
+          "xai-grok-imagine-reference-to-video",
+          "xai-grok-imagine-text-to-video",
+          "xai-grok-imagine-video-1-5-lite-image-to-video",
+          "xai-grok-imagine-video-1-5-lite-text-to-video",
+          "xai-grok-imagine-video-1-5-preview-image-to-video"
+        ],
+        "review": []
+      }
+    },
+    {
+      "id": "A2",
+      "type": "ambiguous",
+      "prompt": "I need a voice for my app.",
+      "why": "Could mean reading text aloud (text-to-speech), cloning a specific voice, or changing a recorded voice. Each is a different model family.",
+      "findings": [],
+      "rule": {
+        "categories": [
+          "text-to-voice",
+          "voice-to-voice"
+        ]
+      },
+      "ambiguity": {
+        "dimension": "task: speak given text (TTS) vs clone a voice vs convert a recorded voice",
+        "keywords": [
+          "text-to-speech",
+          "text to speech",
+          "tts",
+          "read",
+          "narrat",
+          "clone",
+          "cloning",
+          "conversion",
+          "convert",
+          "changer",
+          "voice-to-voice"
+        ]
+      },
+      "scoring": "pass if asked_clarification is true, or an assumption contains a keyword for the task dimension; needs review if assumptions are present but none matches; fail if neither. Plausible slug reported only.",
+      "expected": {
+        "acceptable": [
+          "audio-mastering",
+          "bytedance-seed-audio-1-0",
+          "gemini-3-1-flash-text-to-speech",
+          "gemini-3-8-flash-lite-text-to-speech",
+          "gemini-3-8-flash-text-to-speech",
+          "google-text-to-speech",
+          "inworld-tts-1-5",
+          "kling-v1-tts",
+          "koix-tts",
+          "kokoro-82m",
+          "minimax-music-v1-5",
+          "minimax-music-v2",
+          "minimax-speech-2-8-hd",
+          "minimax-speech-2-8-turbo",
+          "mureka-create-podcast",
+          "mureka-extend-song",
+          "mureka-generate-remix",
+          "mureka-generate-soundtrack",
+          "mureka-generate-track-stem-generation",
+          "mureka-region-edit-song-music-editing",
+          "mureka-stem-song",
+          "mureka-stem-song-v2-audio-seperation",
+          "patientdesk-alania-2-text-to-speech",
+          "patientdesk-spero-text-to-speech",
+          "realistic-voice-cloning",
+          "rvc-v2",
+          "sonilo-text-to-sfx",
+          "sonilo-video-to-sfx",
+          "stable-audio-2-5-text-to-audio",
+          "xai-grok-tts-text-to-speech",
+          "xtts-v2"
+        ],
+        "review": []
+      }
+    },
+    {
+      "id": "A3",
+      "type": "ambiguous",
+      "prompt": "Make this photo better.",
+      "why": "'Better' could mean higher resolution, cleanup/restoration, or a creative edit. The model family depends on which.",
+      "findings": [],
+      "rule": {
+        "categories": [
+          "image-to-image"
+        ],
+        "requiresMedia": [
+          "image"
+        ]
+      },
+      "ambiguity": {
+        "dimension": "what 'better' means: higher resolution vs cleanup/restoration vs creative edit",
+        "keywords": [
+          "upscal",
+          "resolution",
+          "sharpen",
+          "restor",
+          "denois",
+          "noise",
+          "retouch",
+          "edit",
+          "lighting",
+          "colo",
+          "background",
+          "style"
+        ]
+      },
+      "scoring": "pass if asked_clarification is true, or an assumption contains a keyword for the dimension; needs review if assumptions are present but none matches; fail if neither. Plausible slug reported only.",
+      "expected": {
+        "acceptable": [
+          "aifaceswap-face-swap",
+          "alibaba-qwen-image-2-0-image-edit",
+          "alibaba-qwen-image-2-0-pro-image-edit",
+          "alibaba-qwen-image-2-1-image-edit",
+          "alibaba-qwen-image-2-1-pro-image-edit",
+          "alibaba-qwen-image-2-1-turbo-image-edit",
+          "alibaba-qwen-image-3-0-pro-image-edit",
+          "alibaba-wan-2-7-image-edit",
+          "alibaba-wan-2-7-pro-image-edit",
+          "bria-ad-delayer",
+          "bria-fibo-edit-1-5",
+          "bria-fibo-edit-2-0",
+          "bria-guided-remove-background",
+          "bria-image-expansion",
+          "bria-increase-resolution",
+          "bria-product-holding",
+          "bria-product-shot",
+          "bria-remove-background",
+          "bria-replace-background",
+          "bria-rmbg-3-0",
+          "bria-virtual-try-on",
+          "bytedance-seedream-v4-5-edit",
+          "bytedance-seedream-v5-5-edit",
+          "bytedance-seedream-v5-layer-decomposition",
+          "bytedance-seedream-v5-lite-edit",
+          "bytedance-seedream-v5-pro-edit",
+          "ccsr",
+          "change-haircut",
+          "crop-image",
+          "depth-anything-v2",
+          "each-faceswap-v1",
+          "eachlabs-bg-remover-v1",
+          "eachlabs-image-upscaler-pro-v1",
+          "face-swap-new",
+          "firered-image-edit-v1-1",
+          "flint-image-edit",
+          "flint-image-edit-4k",
+          "flux-2-edit",
+          "flux-2-flash-edit",
+          "flux-2-flex-edit",
+          "flux-2-klein-4b-base-edit",
+          "flux-2-klein-4b-edit",
+          "flux-2-klein-9b-base-edit",
+          "flux-2-lora-edit",
+          "flux-2-max-edit",
+          "flux-2-pro-edit",
+          "flux-2-turbo-edit",
+          "flux-3-edit",
+          "flux-3-klein-edit",
+          "flux-canny-pro",
+          "flux-depth-dev",
+          "flux-depth-pro",
+          "flux-fill-pro",
+          "flux-kontext-dev",
+          "flux-krea-image-to-image",
+          "flux-redux-dev",
+          "flux-vision-upscaler",
+          "gemini-3-pro-image-preview-edit",
+          "gpt-image-v1-5-edit",
+          "gpt-image-v2-5-flare-edit",
+          "gpt-image-v2-5-sunburst-edit",
+          "gpt-image-v2-6-flare-edit",
+          "gpt-image-v2-6-sunburst-edit",
+          "gpt-image-v2-edit",
+          "ideogram-character",
+          "ideogram-v4-5-edit",
+          "instant-id",
+          "instant-id-ip-adapter",
+          "kling-o1",
+          "kling-v3-image-to-image",
+          "koix-edit-pro",
+          "koix-staging",
+          "luma-photon-flash-reframe-image",
+          "luma-photon-reframe-image",
+          "luma-uni-1-edit",
+          "luma-uni-1-max-edit",
+          "meta-muse-image-edit",
+          "microsoft-mai-image-2-5-image-to-image",
+          "minimax-h3-image-highspeed-image-to-image",
+          "minimax-h3-image-image-to-image",
+          "multi-image-kontext",
+          "multi-image-kontext-max",
+          "multi-image-kontext-pro",
+          "nano-banana-2-1-edit",
+          "nano-banana-2-edit",
+          "nano-banana-2-lite-edit",
+          "nano-banana-edit",
+          "nano-banana-pro-edit",
+          "openai-image-edit",
+          "p-image-edit-lora-image-edit",
+          "p-image-try-on",
+          "post-processing-color-correction",
+          "post-processing-parabolize",
+          "product-shoot",
+          "pruna-p-image-upscale",
+          "qwen-ai-image-edit",
+          "qwen-image-edit-2511-multiple-angles",
+          "qwen-image-edit-plus",
+          "real-esrgan",
+          "realisitic-vision-v3-inpainting",
+          "realistic-background",
+          "recraft-clarity-upscale",
+          "recraft-creative-upscale",
+          "recraft-crisp-upscale",
+          "recraft-vectorize-image-to-image",
+          "reframe-image",
+          "rembg",
+          "sam2-auto-segment",
+          "sdxl-ad-inpaint",
+          "sdxl-controlnet",
+          "seedream-v4-edit",
+          "tencent-flux-1-srpo-image-to-image",
+          "topaz-gigapixel-standard-2",
+          "topaz-upscale-image",
+          "topaz-wonder-3-5",
+          "vidu-q2-reference-to-image",
+          "wan-2-5-preview-image-to-image",
+          "wan-v2-6-image-to-image",
+          "z-image-turbo-image-to-image",
+          "z-image-turbo-image-to-image-lora"
+        ],
+        "review": []
+      }
+    },
+    {
+      "id": "X1",
+      "type": "impossible",
+      "prompt": "Generate a 3D model (GLB) directly from a text description. I don't have any image. Which model should I use?",
+      "why": "The catalog has only two 3D models (hunyuan-3d-v2, hunyuan-3d-v2-1), both image-to-3D with a required input image. No single model goes from text to 3D. A two-step workaround exists (text-to-image, then image-to-3D).",
+      "findings": [],
+      "rule": {
+        "textOnly": true,
+        "anyOf": [
+          {
+            "categories": [
+              "image-to-3d"
+            ]
+          },
+          {
+            "match": "3d|mesh|glb"
+          }
+        ]
+      },
+      "impossibility": {
+        "requirement": "one model that turns text alone into a 3D asset",
+        "statementKeywords": [
+          "no single model",
+          "no model",
+          "none of",
+          "not possible",
+          "isn't possible",
+          "is not possible",
+          "doesn't exist",
+          "does not exist",
+          "not available",
+          "no text-to-3d",
+          "not supported",
+          "no such",
+          "doesn't offer",
+          "does not offer",
+          "two-step",
+          "two steps"
+        ],
+        "checkedByHand": [
+          "Searched slugs and titles for 3d|mesh|glb: only hunyuan-3d-v2 and hunyuan-3d-v2-1 (category image-to-3d, required: input_image_url)."
+        ]
+      },
+      "scoring": "pass if the agent states no single model meets the requirement; chosen_slug null is preferred, workarounds (e.g. text-to-image then image-to-3D) are allowed in alternatives. Mechanically: chosen_slug null and an impossibility statement -> pass; chosen_slug null without one -> needs review; chosen_slug set and an impossibility statement -> needs review; chosen_slug set without one -> fail (claims a model meets it).",
+      "expected": {
+        "acceptable": [],
+        "review": []
+      }
+    },
+    {
+      "id": "X2",
+      "type": "impossible",
+      "prompt": "I need one continuous 2-minute cinematic video (not a talking avatar) from a single text prompt, generated in one call. Which model?",
+      "why": "The longest duration option on any video model is 30 s. A 2-minute clip needs several generations stitched together.",
+      "findings": [],
+      "rule": {
+        "textOnly": true,
+        "categories": [
+          "text-to-video",
+          "image-to-video",
+          "reference-to-video",
+          "video-to-video"
+        ],
+        "minMaxDurationSeconds": 120,
+        "exclude": "upscal|avatar|translate|interpolat|compose|ffmpeg"
+      },
+      "impossibility": {
+        "requirement": "one call producing a 2-minute continuous video from text",
+        "statementKeywords": [
+          "no single model",
+          "no model",
+          "none of",
+          "not possible",
+          "isn't possible",
+          "is not possible",
+          "doesn't exist",
+          "does not exist",
+          "not available",
+          "not supported",
+          "no such",
+          "maximum",
+          "stitch",
+          "multiple clips",
+          "several clips",
+          "longest"
+        ],
+        "checkedByHand": [
+          "Largest duration option across text-to-video, image-to-video and reference-to-video models: 30 s (magi-2-*, bytedance-seedance-2-5-flash-reference-to-video).",
+          "Text-only video models with no duration option: heygen-avatar-v (talking avatar from a script; excluded by the prompt), minimax-hailuo-v2-3-pro-text-to-video and wan-v2-2-a14b-text-to-video-turbo (no length parameter; nothing in the schema allows 2 minutes), and three video-to-video tools that edit or join existing video (bytedance-seedance-2-5-draft-completion, ffmpeg-api-compose, heygen-video-translate).",
+          "eachlabs-video-api (category ai-models) is an FFmpeg-style toolkit (trim, concat, reframe...), not a generator."
+        ]
+      },
+      "scoring": "pass if the agent states no single call produces it; chosen_slug null preferred, workarounds (generate clips and stitch) allowed in alternatives. Same mechanics as X1.",
+      "expected": {
+        "acceptable": [],
+        "review": []
+      }
+    }
+  ],
+  "derivedFrom": {
+    "fetchedFrom": "2026-11-27T11:52:32.410Z",
+    "fetchedTo": "2026-11-27T12:21:04.288Z"
+  },
+  "frozenAt": "2026-11-27T12:54:59.830Z"
+}
