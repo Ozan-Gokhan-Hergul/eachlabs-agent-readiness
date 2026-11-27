@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-11-27T12:57:44.612Z",
+  "frozenAt": "2026-11-27T12:54:59.830Z",
+  "setup": {
+    "file": null,
+    "frontmatter": {}
+  },
+  "summary": {
+    "clear": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 4
+    },
+    "all": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 15
+    },
+    "cheapest": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 3
+    },
+    "input-type": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 3
+    },
+    "ambiguous": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 3
+    },
+    "impossible": {
+      "pass": 0,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 2
+    }
+  },
+  "scores": [
+    {
+      "taskId": "K1",
+      "type": "clear",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "K2",
+      "type": "clear",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "K3",
+      "type": "clear",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "K4",
+      "type": "clear",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "C1",
+      "type": "cheapest",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "C2",
+      "type": "cheapest",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "C3",
+      "type": "cheapest",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "I1",
+      "type": "input-type",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "I2",
+      "type": "input-type",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "I3",
+      "type": "input-type",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "A1",
+      "type": "ambiguous",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "A2",
+      "type": "ambiguous",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "A3",
+      "type": "ambiguous",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "X1",
+      "type": "impossible",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    },
+    {
+      "taskId": "X2",
+      "type": "impossible",
+      "chosen": null,
+      "invented": [],
+      "flags": [],
+      "outcome": "not_run",
+      "reason": "no run file"
+    }
+  ]
+}

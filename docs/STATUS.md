@@ -6,7 +6,7 @@ Ozan's shortlist (Session 02) for `REPORT.md`. Details and evidence are in `docs
 
 - **F-013**: polling examples wait for `"error"`; the OpenAPI enum says `"failed"`. Code built from those examples may poll forever (docs verified; API behaviour still to confirm in Session 05).
 - **F-019**: every 401 has an empty `{}` body instead of the documented error message, so nothing tells a developer or an agent what to fix.
-- **F-021**: `GET /v1/models` caps pages at 200 without saying so (`limit` is documented up to 500). A normal pagination loop sees 200 of 676 models.
+- **F-021** (high): `GET /v1/models` caps pages at 200 without saying so (`limit` is documented up to 500). A normal pagination loop sees 200 of 676 models.
 - **F-005**: image models priced per million tokens. Neither the composer nor `cost` in the API gives a per-image price.
 - **F-014**: llms.txt does not link 53 of the 109 sitemap pages, including the whole API reference and the MCP server page.
 
@@ -19,31 +19,40 @@ Ozan's shortlist (Session 02) for `REPORT.md`. Details and evidence are in `docs
     - `npm run catalog:snapshot`: the public model catalog, all 676 models with details and `cost`, used as ground truth for the agent eval
 
   It also added F-018 to F-029, resolved F-007 (the key works for predictions) and moved F-004 and F-005 forward.
-- No paid calls so far. Balance: $0.00.
+- **Session 03** built:
+    - the slim catalog snapshot (`reports/model-catalog-slim.json`, committed). The full 2.8 MB JSON is no longer tracked.
+    - the agent eval:
+        - 15 pre-registered tasks (`evals/tasks.json`, frozen in commit "Freeze eval task set (pre-registration)")
+        - `npm run eval:truth`
+        - the run guide and templates
+        - `npm run eval:score`
+    - `npm run predict:check` (two POSTs at a $0 balance)
+- No money spent. Balance: $0.00.
 
-## Next task: Session 03, agent eval task set and transcript format
+## Next task: Session 04, run the agent eval (Ozan) and review the results
 
-Nothing in this session calls each::labs, except re-reading the cached catalog.
+Ozan runs it by hand; development sessions still never connect to the each::labs plugin.
 
-1. **Task set** (`evals/tasks.json` plus a short `evals/README.md`): 15–20 tasks an agent solves with the free `search_models` tool only. Take the ground truth from `reports/model-catalog.json`, never from memory. Each task has:
-    - the prompt given to the agent, word for word
-    - constraints the scorer can check: category, `output_type`, 9:16 support, duration, required inputs/text-only, voice/language, and a cost ceiling taken from `cost`
-    - a list of acceptable slugs, or a rule that produces them, plus the best slug where "cheapest" or "fastest" makes one exist
-    - a note on ambiguity
-    - Include:
-        - a few ambiguous tasks
-        - tasks that hit F-004 (text-only image request), F-026 (models with no cost figure) and F-028 (empty `required`)
-        - one "fastest" task, marked as resting on the F-023 hypothesis
-2. **Ground-truth helper** (`src/eval-truth/`, `npm run eval:truth`): turns each task's rule into the slug set from the catalog JSON and writes `evals/ground-truth.json`, so the truth can be re-derived after a catalog refresh. Add vitest cases.
-3. **Transcript format** (`evals/runs/README.md` and a TypeScript type or JSON schema): task ID, date, client and model, MCP tools called with their arguments and results (redacted), the final answer, the chosen slug, and the number of steps and errors. Ozan runs the tasks in clean Claude chats with the each::labs MCP connected. Development sessions never connect to it.
-4. Follow the end-of-session protocol in `CLAUDE.md`.
+1. **Ozan:** follow [`evals/RUN_GUIDE.md`](../evals/RUN_GUIDE.md).
+    - Step 0, once: connect the plugin and time it (this settles F-011). Record the tool list verbatim, one raw `search_models` response, and whether it includes cost.
+    - Then the 15 tasks, one fresh chat each, balance still at $0.
+    - Save `evals/runs/_setup.md` and `evals/runs/<id>.md`.
+2. **Session 04 (Claude):**
+    - Run `npm run eval:score`, read every run and settle each `needs_review` row with Ozan. Write the verdict in the run file notes; the frozen answers stay as they are.
+    - Turn the results into findings: the agent's model choice, its cost awareness (a tool limitation if `search_models` has no cost), recovery after tool errors, and the plugin setup (F-011).
+    - Run `npm run eval:truth` to confirm the catalog snapshot still matches the frozen answers.
+3. Follow the end-of-session protocol in `CLAUDE.md`.
 
 ## Backlog (in order)
 
-- Session 04: scorer for eval transcripts; results report.
-- Session 05: cost reconciliation (paid, needs approval for each batch). Include one deliberately failing prediction to confirm the real failure status (F-013). Check F-004 by reading the composer's API snippet first (free).
+- Session 05: cost reconciliation (paid; needs approval for each batch).
+    - Include one deliberately failing prediction to confirm the real failure status (F-013).
+    - Re-send the F-030 snippet body once there is a balance. A body missing required fields should be rejected without cost, but confirm first.
+    - Check whether the docs describe the two `cost` shapes (F-033).
 - Session 06: `REPORT.md`.
-- Before the final report: re-run `npm run docs:check -- --refresh` and `npm run catalog:snapshot -- --refresh --details none`, because docs and catalog change (F-012's evidence page disappeared within a day).
+- Before the final report:
+    - Re-run `npm run docs:check -- --refresh` and `npm run catalog:snapshot -- --refresh --details all`, because docs and catalog change (F-012's evidence page disappeared within a day).
+    - Then run `npm run eval:truth` to see whether the frozen eval answers drifted.
 
 ## Session log
 
@@ -81,3 +90,39 @@ Nothing in this session calls each::labs, except re-reading the cached catalog.
     - Updated: F-004 (schemas checked; the composer slug is still a hypothesis), F-005 (the API also prices per million tokens), F-007 (verified: the key works for predictions), F-012 and F-016 (the balance endpoint accepts both headers).
 - New tests: redaction and capability extraction. 51 vitest cases in total.
 - No paid calls. `docs/BUDGET.md` is unchanged.
+
+### Session 03, 2026-11-27: agent eval task set, run guide, scorer
+
+- Review decisions applied:
+    - F-021 raised to high. F-019 stays medium.
+    - F-004's composer slug is verified from Ozan's screenshot a14: `minimax-h3-image-image-to-image`.
+    - The full catalog JSON (`reports/model-catalog.json`, 2.8 MB) is no longer tracked. It is still in git history from PR #2, which Ozan approved leaving as is.
+    - `catalog:snapshot` now writes:
+        - `reports/model-catalog-slim.json`: committed, dated, one model per line, 664 KB
+        - `data/catalog/model-catalog.json`: gitignored
+- Catalog tool fixes:
+    - The capability extractor now also reads `language_boost` and `output_language`, so the two MiniMax Speech 2.8 models now count as supporting Turkish.
+    - The slim snapshot keeps `cost.amount`, because fixed-price models have no `min`/`max` (F-033).
+    - Regenerated from cache: 0 network requests.
+- Agent eval:
+    - `evals/tasks.json` has 15 tasks: 4 clear, 3 cheapest, 3 input-type, 3 ambiguous, 2 impossible.
+        - Each task has an id, type, prompt, rule, `review` rule where the extracted schema can't decide, scoring rule and why.
+        - Ambiguous tasks name one dimension, with keywords. Impossible tasks say what was checked by hand.
+        - Cheapest tolerance: ≤ max(1.25 × cheapest, cheapest + $0.005). Picks that can't be priced ahead score `unpriceable`, which is reported but not counted.
+    - Expected answers were derived by `npm run eval:truth -- --init` and committed on their own (commit "Freeze eval task set (pre-registration)") before any run.
+    - Acceptable-set sizes: K1 57, K2 16, K3 7, K4 14; C1 11 (cheapest $0.003), C2 2 ($0.017), C3 1 ($0.05); I1 123, I2 6, I3 2; X1 0, X2 0.
+    - The STATUS ask for a "fastest" task (F-023) is not in Ozan's 4/3/3/3/2 mix, so it was left out.
+    - `evals/RUN_GUIDE.md` and `evals/templates/`:
+        - the fixed preamble
+        - step 0: time the plugin connection, record the tool list verbatim, save a raw `search_models` response, note whether it includes cost
+        - the same model and settings for all runs, with no extra context
+        - n = 1 stated as a limitation
+    - `npm run eval:score` (`src/eval-score/`) reads only the "## Final answer" section of each run file. A missing or broken JSON block scores `format_fail`, not a crash. It flags invented slugs, a `task_id` mismatch and `run_model` attempts.
+    - Smoke-tested with two temporary run files (deleted). The committed `reports/eval-results.md` shows 15 `not_run`.
+- `npm run predict:check` (approved by Ozan this session):
+    - 4 requests at 12:55:54–12:55:59 UTC: balance 0, POST (a) 402, POST (b) 402, balance 0.
+    - Both POSTs returned the same 402 body. The balance check runs before input validation (F-031), so the F-030 body is still untested against the API.
+    - The 402 body is rated in F-032. Logged in `docs/BUDGET.md` at cost 0.
+- New findings: F-030 to F-033. Updated: F-004 and F-021.
+- Tests: 89 vitest cases in total (51 before). `tsc --noEmit` is clean.
+
