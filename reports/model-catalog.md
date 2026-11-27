@@ -1,9 +1,9 @@
 # Model catalog snapshot
 
 **Fetched (UTC):** 2026-11-27T11:52:32.410Z to 2026-11-27T12:21:04.288Z  
-**Report generated (UTC):** 2026-11-27T12:22:30.781Z  
+**Report generated (UTC):** 2026-11-27T12:50:04.586Z  
 **Tool:** `npm run catalog:snapshot` (`src/catalog/`). Public endpoints only, no API key. Network requests this run: 0; cache hits: 681. Details mode: `all`.  
-**Full data:** [`model-catalog.json`](model-catalog.json) (raw `request_schema` per model, extracted capabilities, detail responses).
+**Data:** [`model-catalog-slim.json`](model-catalog-slim.json) (committed, dated: slug, category, output type, capabilities, cost summary per model). The full JSON with raw `request_schema` and detail responses is written to `data/catalog/model-catalog.json` (gitignored; regenerate from cache with `npm run catalog:snapshot -- --details all`, 0 requests).
 
 Capabilities are extracted from each `request_schema` by field name and schema shape (`src/catalog/capabilities.ts`). They are a heuristic summary; the raw schema in the JSON is the source.
 
@@ -36,7 +36,7 @@ Capabilities are extracted from each `request_schema` by field name and schema s
 |---|---|---|---|---|---|---|
 | image-to-video | 146 | 57 | 0 | 14 | 101 | 5 |
 | image-to-image | 130 | 51 | 17 | 8 | 2 | 0 |
-| video-to-video | 111 | 15 | 4 | 3 | 25 | 2 |
+| video-to-video | 111 | 15 | 4 | 3 | 25 | 3 |
 | text-to-image | 106 | 63 | 10 | 104 | 3 | 0 |
 | text-to-video | 69 | 62 | 1 | 69 | 66 | 5 |
 | text-to-voice | 27 | 0 | 0 | 23 | 2 | 13 |
@@ -1328,8 +1328,8 @@ Columns: required inputs; aspect/size options (9:16 support); duration; resoluti
 | `kokoro-82m` | audio | text | – (n/a) | – | – | voice: af, af_bella, af_sarah, am_adam, am_michael, … (11) | – | 1 | 160 |
 | `minimax-music-v1-5` | audio | prompt, lyrics_prompt | – (n/a) | – | – | – | – | 25 | 55 |
 | `minimax-music-v2` | audio | prompt, lyrics_prompt | – (n/a) | – | – | – | – | 90 | 120 |
-| `minimax-speech-2-8-hd` | audio | prompt | – (n/a) | – | – | voice_id: Wise_Woman, Friendly_Person, Inspirational_girl, Deep_Voice_Man, Calm_Woman, … (17) | – | 1 | 15 |
-| `minimax-speech-2-8-turbo` | audio | prompt | – (n/a) | – | – | voice_id: Wise_Woman, Friendly_Person, Inspirational_girl, Deep_Voice_Man, Calm_Woman, … (17) | – | 6 | – |
+| `minimax-speech-2-8-hd` | audio | prompt | – (n/a) | – | – | language_boost: auto, Chinese, Chinese,Yue, English, Arabic, … (38); voice_id: Wise_Woman, Friendly_Person, Inspirational_girl, Deep_Voice_Man, Calm_Woman, … (17) | – | 1 | 15 |
+| `minimax-speech-2-8-turbo` | audio | prompt | – (n/a) | – | – | language_boost: auto, Chinese, Chinese,Yue, English, Arabic, … (38); voice_id: Wise_Woman, Friendly_Person, Inspirational_girl, Deep_Voice_Man, Calm_Woman, … (17) | – | 6 | – |
 | `mureka-create-podcast` | object | conversations | – (n/a) | – | – | – | – | 15 | – |
 | `mureka-generate-remix` | object | lyrics, prompt | – (n/a) | – | – | – | upload_audio_id (audio) | 100 | – |
 | `mureka-generate-soundtrack` | object |  | – (n/a) | – | – | – | image_url (image); video_url (video) | 120 | – |
@@ -1411,7 +1411,7 @@ Columns: required inputs; aspect/size options (9:16 support); duration; resoluti
 | `google-gemini-omni-1-2-flash-video-extend` | video | video_url, prompt | – (no) | duration: 3s, 4s, 5s, 6s, 7s, 8s, 9s, 10s | resolution: 360p, 720p, 1080p, 4k | – | image_urls (image[]≤2); video_url (video, required) | 90 | – |
 | `google-gemini-omni-1-2-flash-video-upscale` | video | video_url, output_resolution | – (no) | – | – | – | video_url (video, required) | 100 | – |
 | `google-gemini-omni-flash-video-editing` | video | prompt, video_url | – (no) | – | – | – | video_url (video, required) | 75 | – |
-| `heygen-video-translate` | video |  | – (no) | – | – | – | video (video) | 140 | – |
+| `heygen-video-translate` | video |  | – (no) | – | – | output_language: English, Spanish, French, Hindi, Italian, … (178) | video (video) | 140 | – |
 | `hls-ladder` | object | video, quality_preset, segment_seconds | – (n/a) | segment_seconds: 1– | – | – | video (video, required) | 50 | – |
 | `hover-preview-sprites` | object | video, grid_columns, grid_rows, interval_seconds | – (n/a) | interval_seconds: 1– | – | – | video (video, required) | 30 | – |
 | `infinitalk-multi-video-to-video` | video | video, left_audio, right_audio | – (no) | – | resolution: 480p, 720p | – | left_audio (audio, required); right_audio (audio, required); video (video, required) | 60 | – |

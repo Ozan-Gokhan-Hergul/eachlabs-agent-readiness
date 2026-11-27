@@ -12,7 +12,10 @@
     "auth:check": "tsx src/auth-check/index.ts",
     "catalog:snapshot": "tsx src/catalog/index.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval:truth": "tsx src/eval-truth/index.ts",
+    "eval:score": "tsx src/eval-score/index.ts",
+    "predict:check": "tsx src/predict-check/index.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

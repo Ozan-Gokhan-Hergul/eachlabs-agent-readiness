@@ -39,7 +39,7 @@ export interface Capabilities {
 const ASPECT = /^(aspect_ratio|ratio|size|image_size|output_size|dimensions)$/i;
 const DURATION = /(^|_)(duration|length|seconds|num_frames|frame_count)($|_)/i;
 const RESOLUTION = /^(resolution|quality|output_quality|video_quality|upscale_factor|megapixels)$/i;
-const VOICE_LANG = /^(voice|voice_id|voice_ids|language|language_code|lang|speaker\d*_voice|accent)$/i;
+const VOICE_LANG = /^(voice|voice_id|voice_ids|language|language_code|language_boost|output_language|lang|speaker\d*_voice|accent)$/i;
 const MEDIA_NAME = /(image|video|audio|mask|frame|photo|voice_sample|speech|music|file|_url$|_urls$|^url$|^urls$)/i;
 
 function typesOf(p: Json): string[] {

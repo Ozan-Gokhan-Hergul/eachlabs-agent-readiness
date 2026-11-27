@@ -1,0 +1,51 @@
+{
+  "id": "b-valid-zero-balance",
+  "label": "valid text-to-image body, balance 0",
+  "request": {
+    "method": "POST",
+    "url": "https://api.eachlabs.ai/v1/prediction",
+    "headers": {
+      "User-Agent": "eachlabs-agent-readiness/0.1",
+      "Accept": "application/json",
+      "Authorization": "Bearer [REDACTED: valid key]",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "model": "flux-schnell",
+      "version": "0.0.1",
+      "input": {
+        "prompt": "A red bicycle leaning against a white wall"
+      }
+    }
+  },
+  "sentAt": "2026-11-27T12:55:58.090Z",
+  "durationMs": 158,
+  "response": {
+    "status": 402,
+    "statusText": "",
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a6114a3b1d91d0ec-SOF",
+      "content-encoding": "gzip",
+      "content-length": "136",
+      "content-type": "application/json",
+      "date": "Fri, 27 Nov 2026 12:55:55 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=SKmmuIJAPlHL2ifRpxVjtWlkw9T7QUC2Vg4o%2FoVJ7h4GmF5ON91ynBigfrtbVTnaWHxSqZ0GTgu4Du1gqQj6FmTkHffpVSe4A3xOnPAosjkPWd5LVrUELAB1Ks6TijVUkOo%3D\"}]}",
+      "server": "cloudflare",
+      "traceparent": "00-5ce420fd65257c2bb41fb7453532e30d-29da0377093d705d-00",
+      "vary": "Origin, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "SAMEORIGIN",
+      "x-request-id": "31211198-5348-4a14-82fc-17d9ce5f51ca",
+      "x-xss-protection": "1; mode=block"
+    },
+    "bodyText": "{\"status\":402,\"error\":\"payment required\",\"details\":\"Insufficient balance or billing disabled, please check your billing configuration on console!\"}\n",
+    "bodyJson": {
+      "status": 402,
+      "error": "payment required",
+      "details": "Insufficient balance or billing disabled, please check your billing configuration on console!"
+    }
+  }
+}
