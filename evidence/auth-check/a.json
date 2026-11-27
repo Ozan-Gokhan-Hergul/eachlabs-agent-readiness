@@ -1,0 +1,42 @@
+{
+  "id": "a",
+  "label": "Authorization: Bearer <valid key>",
+  "request": {
+    "method": "GET",
+    "url": "https://api.eachlabs.ai/v1/billing/balance",
+    "headers": {
+      "User-Agent": "eachlabs-agent-readiness/0.1",
+      "Accept": "application/json",
+      "Authorization": "Bearer [REDACTED: valid key]"
+    }
+  },
+  "sentAt": "2026-11-27T11:51:48.319Z",
+  "durationMs": 472,
+  "response": {
+    "status": 200,
+    "statusText": "",
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a610ec3f9ec2d0e3-SOF",
+      "content-encoding": "gzip",
+      "content-length": "43",
+      "content-type": "application/json",
+      "date": "Fri, 27 Nov 2026 11:51:46 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=LvPh0PMEXCa3wVFRsOXDcVS8sYt%2BpJxF9YJ9%2FaZnWmVNrTSSqNufqk%2F3fAciPVDZjd%2FuWIGjxQfjlDJr9zteZL18driUXuIEXsDbdnU31nu9Rsk2%2FFuBZvwHFhc4d08mWnU%3D\"}]}",
+      "server": "cloudflare",
+      "traceparent": "00-1ad3dfd15bc225c399c368cd8c6a06e5-de1dfcd8c301cd8a-00",
+      "vary": "Origin, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "SAMEORIGIN",
+      "x-request-id": "752a91a9-6378-4547-83c9-5960161ed16a",
+      "x-xss-protection": "1; mode=block"
+    },
+    "bodyText": "{\"balance_usd\":0}\n",
+    "bodyJson": {
+      "balance_usd": 0
+    }
+  },
+  "notes": []
+}

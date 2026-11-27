@@ -11,7 +11,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractAll, htmlToMarkdownish, toLines, type Match } from "./extract";
-import { looksLikeMarkdown, PoliteFetcher, type CachedResponse } from "./fetch";
+import { looksLikeMarkdown, PoliteFetcher, type CachedResponse } from "../lib/polite-fetch";
 import { renderMarkdown } from "./report";
 import { DOCS_ORIGIN, extractLinks, hostOf, isDocsUrl, normalizeUrl, parseSitemap, type ListedLink } from "./urls";
 
