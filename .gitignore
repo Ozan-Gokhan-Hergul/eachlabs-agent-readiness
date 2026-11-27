@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# raw fetched responses (cache)
+data/cache/
+
+# screen recordings (too large; keep locally)
+*.mp4
+*.mov
+*.webm
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
