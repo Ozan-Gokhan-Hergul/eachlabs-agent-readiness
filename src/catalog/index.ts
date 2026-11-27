@@ -147,7 +147,7 @@ function markdown(rows: ModelRow[], pages: CachedResponse[], listRaw: Json[], me
   L.push(`**Fetched (UTC):** ${fetched[0]} to ${fetched[fetched.length - 1]}  `);
   L.push(`**Report generated (UTC):** ${meta.generatedAt}  `);
   L.push(`**Tool:** \`npm run catalog:snapshot\` (\`src/catalog/\`). Public endpoints only, no API key. Network requests this run: ${meta.requests}; cache hits: ${meta.cacheHits}. Details mode: \`${meta.detailsMode}\`.  `);
-  L.push("**Full data:** [`model-catalog.json`](model-catalog.json) (raw `request_schema` per model, extracted capabilities, detail responses).", "");
+  L.push("**Data:** [`model-catalog-slim.json`](model-catalog-slim.json) (committed, dated: slug, category, output type, capabilities, cost summary per model). The full JSON with raw `request_schema` and detail responses is written to `data/catalog/model-catalog.json` (gitignored; regenerate from cache with `npm run catalog:snapshot -- --details all`, 0 requests).", "");
   L.push("Capabilities are extracted from each `request_schema` by field name and schema shape (`src/catalog/capabilities.ts`). They are a heuristic summary; the raw schema in the JSON is the source.", "");
 
   // List endpoint
@@ -262,6 +262,50 @@ async function writeEvidence(f: ReturnType<typeof makeFetcher>, pages: CachedRes
   }
 }
 
+// ---------------------------------------------------------------- slim snapshot
+
+/** Full catalog (raw schemas, ~2.8 MB): gitignored, regenerable from cache. */
+const FULL_JSON = "data/catalog/model-catalog.json";
+/** Slim, dated snapshot (committed): ground truth for the agent eval (src/eval-truth/). */
+export const SLIM_JSON = "reports/model-catalog-slim.json";
+
+function slimSnapshot(rows: ModelRow[], pages: CachedResponse[], generatedAt: string, detailsMode: string) {
+  const fetched = [...pages.map((p) => p.fetchedAt), ...rows.flatMap((r) => (r.detail ? [r.detail.fetchedAt] : []))].sort();
+  return {
+    snapshot: {
+      fetchedFrom: fetched[0],
+      fetchedTo: fetched[fetched.length - 1],
+      generatedAt,
+      detailsMode,
+      source: "GET https://api.eachlabs.ai/v1/models and /v1/models/{slug} (public, no auth)",
+      note: "Raw request_schema omitted; see data/catalog/model-catalog.json (regenerate with npm run catalog:snapshot -- --details all).",
+    },
+    models: rows.map((r) => {
+      const c = (r.detail?.cost ?? null) as Json | null;
+      return {
+        slug: r.slug,
+        title: r.title,
+        provider: r.provider,
+        category: r.category,
+        output_type: r.output_type,
+        required: r.required,
+        p50: r.p50,
+        p95: r.p95,
+        capabilities: r.capabilities,
+        cost: c
+          ? { type: c.type ?? null, amount: c.amount ?? null, unit: c.unit ?? null, min: c.min ?? null, max: c.max ?? null, estimate: c.estimate ?? null, depends_on: c.depends_on ?? [], rows: c.rows ?? [] }
+          : null,
+      };
+    }),
+  };
+}
+
+/** One model per line: small, and a catalog refresh shows up as a readable per-model diff. */
+function slimText(s: ReturnType<typeof slimSnapshot>): string {
+  const models = s.models.map((m) => "  " + JSON.stringify(m)).join(",\n");
+  return `{\n "snapshot": ${JSON.stringify(s.snapshot, null, 1).replace(/\n/g, "\n ")},\n "models": [\n${models}\n ]\n}\n`;
+}
+
 // ---------------------------------------------------------------- main
 
 async function main() {
@@ -308,14 +352,16 @@ async function main() {
     listPages: pages.map((p) => ({ url: p.url, status: p.status, fetchedAt: p.fetchedAt })),
     models: rows,
   };
-  await writeFile("reports/model-catalog.json", JSON.stringify(json, null, 1) + "\n", "utf8");
+  await mkdir("data/catalog", { recursive: true });
+  await writeFile(FULL_JSON, JSON.stringify(json, null, 1) + "\n", "utf8");
+  await writeFile(SLIM_JSON, slimText(slimSnapshot(rows, pages, generatedAt, detailsMode)), "utf8");
   await writeFile(
     "reports/model-catalog.md",
     markdown(rows, pages, listRaw, { generatedAt, requests: f.networkRequests, cacheHits: f.cacheHits, detailsMode }),
     "utf8",
   );
   console.log(`network requests: ${f.networkRequests}; cache hits: ${f.cacheHits}`);
-  console.log("wrote reports/model-catalog.md and reports/model-catalog.json");
+  console.log(`wrote reports/model-catalog.md, ${SLIM_JSON} and ${FULL_JSON} (gitignored)`);
 }
 
 main().catch((err) => {
