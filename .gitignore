@@ -21,3 +21,7 @@ data/cache/
 Thumbs.db
 .vscode/
 .idea/
+
+# full model catalog (2.8 MB, regenerable from cache: npm run catalog:snapshot -- --details all)
+data/catalog/
+reports/model-catalog.json
