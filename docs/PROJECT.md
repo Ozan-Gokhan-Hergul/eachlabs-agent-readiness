@@ -49,6 +49,7 @@ A one-page `REPORT.md`: method, the 5–8 most important findings with evidence,
 ## Allowed free authenticated calls
 
 - `GET https://api.eachlabs.ai/v1/billing/balance` (read-only; useful to test which auth header works)
+- `GET https://api.eachlabs.ai/v1/prediction/{id}` with a random, non-existent UUID only, never a real prediction ID (read-only; tests whether the API key is accepted by the prediction API, F-007). Approved by Ozan, 2026-11-27 (Session 02).
 
 Add to this list only with Ozan's approval.
 
