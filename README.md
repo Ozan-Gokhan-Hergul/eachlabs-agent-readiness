@@ -15,7 +15,7 @@ Requires Node.js 20 or later.
 
 ```bash
 npm install
-cp .env.example .env   # set EACHLABS_API_KEY; only auth:check reads it
+cp .env.example .env   # set EACHLABS_API_KEY; only auth:check and predict:check read it
 ```
 
 ## Tools
@@ -47,12 +47,27 @@ Fetches every page of the public `GET /v1/models` and, for cost, `GET /v1/models
 - One request at a time with a 1 s delay. It stops at once on any 429 or 5xx (exit code 2). Responses are cached in `data/cache/api/`.
 - `-- --details sample` (default: at most 20 slugs), `-- --details all` or `-- --details none`. `-- --refresh` ignores the cache.
 - Extracts the fields an agent matches on from each `request_schema`: aspect ratio and size (and whether 9:16 is supported), duration, resolution and quality, voice and language, and media inputs (image, video, audio; required or optional). See `src/catalog/capabilities.ts`.
-- Output: [`reports/model-catalog.md`](reports/model-catalog.md) (summary and a capabilities table) and `reports/model-catalog.json` (raw schema, capabilities, `p50`/`p95`, detail and `cost` per model).
+- Output: [`reports/model-catalog.md`](reports/model-catalog.md) (summary and a capabilities table) and [`reports/model-catalog-slim.json`](reports/model-catalog-slim.json) (committed and dated: slug, category, output type, required inputs, capabilities, `p50`/`p95` and a cost summary per model, one model per line). The full JSON with raw schemas goes to `data/catalog/model-catalog.json` (gitignored, about 2.8 MB). Rebuild it from cache, with 0 requests, by running `npm run catalog:snapshot -- --details all`.
+
+### `npm run predict:check`: prediction errors at a $0 balance
+
+Two `POST /v1/prediction` calls approved by Ozan (Session 03), sent only if `GET /v1/billing/balance` first returns exactly 0, so neither can spend money: (a) the composer's API snippet body for Minimax H3 Image (F-030), (b) a valid `flux-schnell` body. The balance is read again afterwards.
+
+- One shot: if `evidence/predict-check/` already holds results, nothing is sent and only the report is rebuilt. No retries. A prediction ID would be recorded but never polled.
+- Raw, redacted responses: `evidence/predict-check/`. Output: [`reports/predict-check.md`](reports/predict-check.md).
+
+### `npm run eval:truth`: agent eval ground truth
+
+Derives each eval task's expected answer from `reports/model-catalog-slim.json` (`src/eval-truth/`) and writes `evals/ground-truth.json`. It reports drift against the answers frozen in `evals/tasks.json`, but never changes them. `-- --init` fills in missing answers, and only before any run exists. Local files only, no network. See [`evals/README.md`](evals/README.md).
+
+### `npm run eval:score`: agent eval scorer
+
+Reads the hand-recorded runs in `evals/runs/*.md` (protocol: [`evals/RUN_GUIDE.md`](evals/RUN_GUIDE.md)). It takes the last JSON block of each run's final answer and scores it against the frozen answers. Outcomes are pass, fail, needs_review, unpriceable, format_fail and not_run. It writes [`reports/eval-results.md`](reports/eval-results.md) and `reports/eval-results.json`. A run with no valid JSON block scores `format_fail` instead of crashing.
 
 ### Tests
 
 ```bash
-npm test          # vitest unit tests (extractors, redaction, capabilities; inline fixtures)
+npm test          # vitest unit tests (extractors, redaction, capabilities, eval rules, scorer; inline fixtures)
 npm run typecheck
 ```
 
@@ -64,4 +79,6 @@ npm run typecheck
 | `reports/` | Generated Markdown and JSON reports (committed) |
 | `evidence/` | Redacted screenshots and saved responses (committed) |
 | `data/cache/` | Raw fetched responses (gitignored) |
+| `data/catalog/` | Full model catalog JSON (gitignored, regenerable) |
+| `evals/` | Agent eval tasks, run guide, templates and runs |
 | `docs/` | Project scope, status, findings and paid-call ledger |

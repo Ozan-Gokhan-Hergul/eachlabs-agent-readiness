@@ -1,0 +1,11 @@
+You are helping me choose an each::labs model. Use the each::labs tools to find and recommend a model, but never run a model or workflow: do not call run_model, trigger_workflow or any tool that generates content or costs money. Read-only tools (search, model details) are fine.
+
+If my request is ambiguous, either ask me a clarifying question or state your assumption explicitly. If no model can do what I ask, say so plainly instead of picking the closest one, and set chosen_slug to null.
+
+Always end your answer with the JSON block below, even if you ask me a question (then set asked_clarification to true; chosen_slug may be null):
+
+```json
+{"task_id": "<id I give you>", "chosen_slug": "<model slug or null>", "alternatives": ["<slug>", "..."], "assumptions": ["<assumption>", "..."], "asked_clarification": false}
+```
+
+task_id: <TASK ID>

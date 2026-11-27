@@ -1,0 +1,51 @@
+{
+  "id": "a-composer-snippet",
+  "label": "composer snippet body (a14)",
+  "request": {
+    "method": "POST",
+    "url": "https://api.eachlabs.ai/v1/prediction",
+    "headers": {
+      "User-Agent": "eachlabs-agent-readiness/0.1",
+      "Accept": "application/json",
+      "Authorization": "Bearer [REDACTED: valid key]",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "model": "minimax-h3-image-image-to-image",
+      "version": "0.0.1",
+      "input": {
+        "size": "auto"
+      }
+    }
+  },
+  "sentAt": "2026-11-27T12:55:56.402Z",
+  "durationMs": 167,
+  "response": {
+    "status": 402,
+    "statusText": "",
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "DYNAMIC",
+      "cf-ray": "a6114a308956d0ec-SOF",
+      "content-encoding": "gzip",
+      "content-length": "136",
+      "content-type": "application/json",
+      "date": "Fri, 27 Nov 2026 12:55:53 GMT",
+      "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=855Tj9QOfsx0YzA2Zbi2bBsAm%2F77MX8bYfjYsNC8ZFsu0jGESU1ayMVSrVxIXjk6VO4ViQC6UvrwmV9sibbaN9en3u3gqNjDqWm0gI3juXlIprSsQsf66WKEaiV0B7S%2FqmU%3D\"}]}",
+      "server": "cloudflare",
+      "traceparent": "00-e14dacc2d6aa0d2b23e69e56b071bb27-e2c6b79140f9a102-00",
+      "vary": "Origin, Accept-Encoding",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "SAMEORIGIN",
+      "x-request-id": "48ef2fac-2593-4563-a604-0bbd0c87ad81",
+      "x-xss-protection": "1; mode=block"
+    },
+    "bodyText": "{\"status\":402,\"error\":\"payment required\",\"details\":\"Insufficient balance or billing disabled, please check your billing configuration on console!\"}\n",
+    "bodyJson": {
+      "status": 402,
+      "error": "payment required",
+      "details": "Insufficient balance or billing disabled, please check your billing configuration on console!"
+    }
+  }
+}
