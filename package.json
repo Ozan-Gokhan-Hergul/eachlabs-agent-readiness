@@ -9,6 +9,8 @@
   },
   "scripts": {
     "docs:check": "tsx src/docs-check/index.ts",
+    "auth:check": "tsx src/auth-check/index.ts",
+    "catalog:snapshot": "tsx src/catalog/index.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

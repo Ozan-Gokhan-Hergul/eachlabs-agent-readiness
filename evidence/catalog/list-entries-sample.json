@@ -1,0 +1,381 @@
+[
+  {
+    "id": "945d84be-e771-46f9-9979-aa95fa1f089b",
+    "slug": "minimax-h3-image-image-to-image",
+    "branded_slug": "minimax/minimax/minimax-h3-image-image-to-image",
+    "name": "minimax-h3-image-to-image",
+    "title": "MiniMax H3 Image to Image",
+    "description": "MiniMax H3 Image Image to Image transforms reference photos into edited images with text guidance. Choose image size and format for creative workflows.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/aec68ede98ad4efa8fafd9a8889b33f6.png",
+    "output_type": "array",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "images": {
+          "description": "1–16 reference image URLs in image-number order. JPG, JPEG, PNG, WEBP, HEIC or HEIF; each ≤64 MiB, width and height 128–8192 px, long/short ratio ≤4. Total request body ≤64 MiB. Editing always applies prompt enhancement.",
+          "items": {
+            "format": "uri",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Reference Images",
+          "type": "array"
+        },
+        "n": {
+          "default": 1,
+          "description": "Select 1–10 images. Only successful images contribute usage.",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Number of Images",
+          "type": "integer"
+        },
+        "output_format": {
+          "default": "jpeg",
+          "description": "Image format. JPEG by default; PNG and WEBP are also supported. Transparent backgrounds are unsupported.",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "title": "Output Format",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Required description, at most 32,000 Unicode characters. Whitespace-only prompts are not accepted.",
+          "maxLength": 32000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "size": {
+          "default": "auto",
+          "description": "Select Auto or a square, landscape or portrait pixel-size preset. Auto lets the model choose the shape at its default 4K target area.",
+          "enum": [
+            "auto",
+            "1024x1024",
+            "1360x768",
+            "768x1360",
+            "2048x2048",
+            "2736x1536",
+            "1536x2736",
+            "4096x4096",
+            "5472x3072",
+            "3072x5472"
+          ],
+          "title": "Image Size",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "images"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "image-to-image",
+      "Name": "Image to Image",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 2,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "ee9d48a6-8d3b-4972-acb5-519162699cc9",
+    "slug": "minimax-h3-image-text-to-image",
+    "branded_slug": "minimax/minimax/minimax-h3-image-text-to-image",
+    "name": "minimax-h3-text-to-image",
+    "title": "MiniMax H3 Text to Image",
+    "description": "MiniMax H3 Image Text to Image generates images from text prompts. Choose image size, image count and format for creative production workflows.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/ee5b25f40e1e4e2da438e6bf1f3fe578.png",
+    "output_type": "array",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "disable_prompt_enhanced": {
+          "default": false,
+          "description": "Disable prompt enhancement. Select a fixed pixel size, not Auto. Only about the first 4096 prompt tokens take effect.",
+          "title": "Disable Prompt Enhancement",
+          "type": "boolean"
+        },
+        "n": {
+          "default": 1,
+          "description": "Select 1–10 images. Only successful images contribute usage.",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Number of Images",
+          "type": "integer"
+        },
+        "output_format": {
+          "default": "jpeg",
+          "description": "Image format. JPEG by default; PNG and WEBP are also supported. Transparent backgrounds are unsupported.",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "title": "Output Format",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Required description, at most 32,000 Unicode characters. Whitespace-only prompts are not accepted.",
+          "maxLength": 32000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "size": {
+          "default": "auto",
+          "description": "Select Auto or a square, landscape or portrait pixel-size preset. Auto lets the model choose the shape at its default 4K target area.",
+          "enum": [
+            "auto",
+            "1024x1024",
+            "1360x768",
+            "768x1360",
+            "2048x2048",
+            "2736x1536",
+            "1536x2736",
+            "4096x4096",
+            "5472x3072",
+            "3072x5472"
+          ],
+          "title": "Image Size",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-image",
+      "Name": "Text to Image",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 5,
+      "ModelCount": 0
+    },
+    "p50": 11
+  },
+  {
+    "id": "8f929098-2e32-40e1-a545-edac28be0ecd",
+    "slug": "kling-v3-4k-text-to-video",
+    "branded_slug": "kling/kling-v3/kling-v3-4k-text-to-video",
+    "name": "kling-v3-4k-text-to-video",
+    "title": "Kling | v3 | 4K | Text to Video",
+    "description": "Kling Native 4K is a video model that produces professional-quality 4K output in a single step, eliminating the need for post-production upscaling.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/uploads/21384916-1ffa-4c62-8e65-7666f4b9c3f7.webp",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video frame",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cfg_scale": {
+          "default": 0.5,
+          "description": "The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cfg Scale",
+          "type": "number"
+        },
+        "duration": {
+          "default": "5",
+          "description": "The duration of the generated video in seconds",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper nouns, use uppercase.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_prompt": {
+          "description": "List of prompts for multi-shot video generation. If provided, overrides the single prompt and divides the video into multiple shots with specified prompts and durations.",
+          "items": {
+            "properties": {
+              "duration": {
+                "description": "Duration of this storyboard in seconds. Must be >= 1 and sum of all must equal total duration.",
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Prompt for this storyboard. Max 512 characters.",
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "title": "Multi Prompt",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "default": "blur, distort, and low quality",
+          "description": "Negative text prompt to exclude unwanted elements.",
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt for video generation. Either prompt or multi_prompt must be provided, but not both.",
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shot_type": {
+          "default": "customize",
+          "description": "The type of multi-shot video generation",
+          "enum": [
+            "customize",
+            "intelligent",
+            null
+          ],
+          "title": "Shot Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 200
+  },
+  {
+    "id": "48e1cda8-7c50-468c-8d8a-666e899858b5",
+    "slug": "gemini-2-0-flash-lite",
+    "branded_slug": "google/gemini-2/gemini-2-0-flash-lite",
+    "name": "gemini-2-0-flash-lite",
+    "title": "Gemini | 2.0 | Flash Lite",
+    "description": "Gemini 2.0 Flash Lite is a fast and lightweight AI model, designed for high performance and quick responses with lower resource usage.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/opt-new/gemini-2-0-flash-lite-thumbnail.webp",
+    "output_type": "text",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "image_urls": {
+          "description": "",
+          "items": {
+            "format": "uri",
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Image Urls",
+          "type": "array"
+        },
+        "prompt": {
+          "description": "",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_urls",
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "image-to-text",
+      "Name": "Image to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 1,
+      "ModelCount": 0
+    },
+    "p50": 1,
+    "p95": 5
+  }
+]

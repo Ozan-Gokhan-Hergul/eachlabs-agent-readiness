@@ -1,0 +1,623 @@
+{
+  "request": "GET https://api.eachlabs.ai/v1/models/kling-v3-4k-text-to-video",
+  "authHeader": "none",
+  "status": 200,
+  "contentType": "application/json",
+  "fetchedAt": "2026-11-27T12:14:19.524Z",
+  "body": {
+    "title": "Kling | v3 | 4K | Text to Video",
+    "slug": "kling-v3-4k-text-to-video",
+    "version": "0.0.1",
+    "output_type": "video",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video frame",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cfg_scale": {
+          "default": 0.5,
+          "description": "The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cfg Scale",
+          "type": "number"
+        },
+        "duration": {
+          "default": "5",
+          "description": "The duration of the generated video in seconds",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper nouns, use uppercase.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_prompt": {
+          "description": "List of prompts for multi-shot video generation. If provided, overrides the single prompt and divides the video into multiple shots with specified prompts and durations.",
+          "items": {
+            "properties": {
+              "duration": {
+                "description": "Duration of this storyboard in seconds. Must be >= 1 and sum of all must equal total duration.",
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Prompt for this storyboard. Max 512 characters.",
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "title": "Multi Prompt",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "default": "blur, distort, and low quality",
+          "description": "Negative text prompt to exclude unwanted elements.",
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt for video generation. Either prompt or multi_prompt must be provided, but not both.",
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shot_type": {
+          "default": "customize",
+          "description": "The type of multi-shot video generation",
+          "enum": [
+            "customize",
+            "intelligent",
+            null
+          ],
+          "title": "Shot Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "openapi_schema": {
+      "components": {
+        "schemas": {
+          "Error": {
+            "properties": {
+              "details": {
+                "description": "Optional validation or request details for client errors.",
+                "nullable": true
+              },
+              "error": {
+                "description": "Safe user-facing error message.",
+                "type": "string"
+              },
+              "status": {
+                "description": "HTTP status code, when returned by the shared error handler.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          },
+          "KlingV34kTextToVideoInput": {
+            "additionalProperties": false,
+            "properties": {
+              "aspect_ratio": {
+                "default": "16:9",
+                "description": "The aspect ratio of the generated video frame",
+                "enum": [
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  null
+                ],
+                "nullable": true,
+                "title": "Aspect Ratio",
+                "type": "string"
+              },
+              "cfg_scale": {
+                "default": 0.5,
+                "description": "The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt.",
+                "maximum": 1,
+                "minimum": 0,
+                "title": "Cfg Scale",
+                "type": "number"
+              },
+              "duration": {
+                "default": "5",
+                "description": "The duration of the generated video in seconds",
+                "enum": [
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15"
+                ],
+                "title": "Duration",
+                "type": "string"
+              },
+              "generate_audio": {
+                "default": true,
+                "description": "Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper nouns, use uppercase.",
+                "nullable": true,
+                "title": "Generate Audio",
+                "type": "boolean"
+              },
+              "multi_prompt": {
+                "description": "List of prompts for multi-shot video generation. If provided, overrides the single prompt and divides the video into multiple shots with specified prompts and durations.",
+                "items": {
+                  "properties": {
+                    "duration": {
+                      "description": "Duration of this storyboard in seconds. Must be >= 1 and sum of all must equal total duration.",
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "description": "Prompt for this storyboard. Max 512 characters.",
+                      "maxLength": 512,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "duration"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 5,
+                "nullable": true,
+                "title": "Multi Prompt",
+                "type": "array"
+              },
+              "negative_prompt": {
+                "default": "blur, distort, and low quality",
+                "description": "Negative text prompt to exclude unwanted elements.",
+                "nullable": true,
+                "title": "Negative Prompt",
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Text prompt for video generation. Either prompt or multi_prompt must be provided, but not both.",
+                "nullable": true,
+                "title": "Prompt",
+                "type": "string"
+              },
+              "shot_type": {
+                "default": "customize",
+                "description": "The type of multi-shot video generation",
+                "enum": [
+                  "customize",
+                  "intelligent",
+                  null
+                ],
+                "nullable": true,
+                "title": "Shot Type",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object",
+            "x-eachlabs-order-properties": [
+              "prompt",
+              "duration",
+              "multi_prompt",
+              "generate_audio",
+              "shot_type",
+              "aspect_ratio",
+              "negative_prompt",
+              "cfg_scale"
+            ]
+          }
+        },
+        "securitySchemes": {
+          "bearerAuth": {
+            "description": "API key passed as `Authorization: Bearer <api_key>`",
+            "scheme": "bearer",
+            "type": "http"
+          }
+        }
+      },
+      "info": {
+        "description": "Kling Native 4K is a video model that produces professional-quality 4K output in a single step, eliminating the need for post-production upscaling.",
+        "title": "Kling | v3 | 4K | Text to Video",
+        "version": "1.0.0",
+        "x-eachlabs-model-slug": "kling-v3-4k-text-to-video",
+        "x-eachlabs-output-type": "video"
+      },
+      "openapi": "3.0.4",
+      "paths": {
+        "/v1/prediction": {
+          "post": {
+            "description": "Creates a new prediction for Kling | v3 | 4K | Text to Video.",
+            "operationId": "createPrediction",
+            "requestBody": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "properties": {
+                      "input": {
+                        "$ref": "#/components/schemas/KlingV34kTextToVideoInput"
+                      },
+                      "model": {
+                        "description": "Model slug or identifier.",
+                        "enum": [
+                          "kling-v3-4k-text-to-video"
+                        ],
+                        "type": "string"
+                      },
+                      "webhook_secret": {
+                        "description": "Optional secret used to sign webhook requests.",
+                        "type": "string"
+                      },
+                      "webhook_url": {
+                        "description": "Optional webhook URL to receive the prediction result asynchronously.",
+                        "format": "uri",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "model",
+                      "input"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "required": true
+            },
+            "responses": {
+              "200": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "properties": {
+                        "message": {
+                          "description": "Human-readable message about the prediction creation.",
+                          "type": "string"
+                        },
+                        "predictionID": {
+                          "description": "Unique prediction identifier.",
+                          "type": "string"
+                        },
+                        "status": {
+                          "description": "Status of the prediction creation request.",
+                          "example": "success",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  }
+                },
+                "description": "Prediction created successfully."
+              },
+              "400": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "description": "Invalid request."
+              },
+              "500": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "description": "Internal server error."
+              }
+            },
+            "summary": "Create a prediction"
+          }
+        },
+        "/v1/prediction/{id}": {
+          "get": {
+            "description": "Retrieves the status and results of a prediction by its ID.",
+            "operationId": "getPrediction",
+            "parameters": [
+              {
+                "description": "Prediction ID.",
+                "in": "path",
+                "name": "id",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "properties": {
+                        "fallback": {
+                          "description": "Present when the request selected a fallback config. Status stays non-terminal until the requested model or a fallback model ends the request.",
+                          "properties": {
+                            "requested_model": {
+                              "description": "Model the request named.",
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "resolved": {
+                              "description": "False while a model in the chain is still running.",
+                              "type": "boolean"
+                            },
+                            "selector": {
+                              "description": "Fallback config the request selected.",
+                              "type": "string"
+                            },
+                            "served_by": {
+                              "description": "Model whose result this prediction returns; null until resolved.",
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "used": {
+                              "description": "True once a fallback model ran because the requested model failed.",
+                              "type": "boolean"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "id": {
+                          "description": "Unique prediction identifier.",
+                          "type": "string"
+                        },
+                        "input": {
+                          "additionalProperties": true,
+                          "description": "Input parameters used for the prediction.",
+                          "type": "object"
+                        },
+                        "logs": {
+                          "description": "Execution logs from the prediction.",
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "metrics": {
+                          "description": "Performance and cost metrics.",
+                          "properties": {
+                            "cost": {
+                              "description": "Cost of the prediction in USD.",
+                              "type": "number"
+                            },
+                            "predict_time": {
+                              "description": "Time taken for prediction in seconds.",
+                              "type": "number"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "output": {
+                          "description": "Prediction output (output_type: video).",
+                          "nullable": true,
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "items": {},
+                              "type": "array"
+                            },
+                            {
+                              "type": "object"
+                            }
+                          ]
+                        },
+                        "status": {
+                          "description": "Current status of the prediction.",
+                          "enum": [
+                            "created",
+                            "starting",
+                            "processing",
+                            "success",
+                            "error",
+                            "cancelled"
+                          ],
+                          "type": "string"
+                        },
+                        "urls": {
+                          "description": "Related API endpoints.",
+                          "properties": {
+                            "cancel": {
+                              "description": "URL to cancel the prediction.",
+                              "format": "uri",
+                              "type": "string"
+                            },
+                            "get": {
+                              "description": "URL to get the prediction.",
+                              "format": "uri",
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  }
+                },
+                "description": "Prediction retrieved successfully."
+              },
+              "404": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "description": "Prediction not found."
+              },
+              "500": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "description": "Internal server error."
+              }
+            },
+            "summary": "Get a prediction"
+          }
+        },
+        "/v1/prediction/{id}/cancel": {
+          "post": {
+            "description": "Cancels a running prediction by ID. Cancellation is record-only: the execution record is set to cancelled and no upstream cancellation is attempted — in-flight provider work runs to completion and its result is discarded.",
+            "operationId": "cancelPrediction",
+            "parameters": [
+              {
+                "description": "Prediction ID.",
+                "in": "path",
+                "name": "id",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "responses": {
+              "200": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "properties": {
+                        "message": {
+                          "description": "Human-readable cancellation message.",
+                          "type": "string"
+                        },
+                        "predictionID": {
+                          "description": "Unique prediction identifier.",
+                          "type": "string"
+                        },
+                        "status": {
+                          "description": "Cancellation status returned when the request succeeds.",
+                          "enum": [
+                            "success"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  }
+                },
+                "description": "Prediction cancelled."
+              },
+              "404": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "description": "Prediction not found."
+              },
+              "500": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "description": "Internal server error."
+              }
+            },
+            "summary": "Cancel a prediction"
+          }
+        }
+      },
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "servers": [
+        {
+          "url": "https://api.eachlabs.ai"
+        }
+      ]
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.42–$0.63 per second, depending on audio",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.42,
+      "max": 0.63,
+      "depends_on": [
+        "audio"
+      ],
+      "rows": []
+    },
+    "prompt_instructions": null
+  }
+}
