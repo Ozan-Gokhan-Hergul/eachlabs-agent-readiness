@@ -1,6 +1,6 @@
 # Agent eval results
 
-**Generated (UTC):** 2026-11-28T10:25:35.455Z  
+**Generated (UTC):** 2026-11-28T12:07:31.909Z  
 **Tool:** `npm run eval:score` (`src/eval-score/`). Tasks and frozen expected answers: [`evals/tasks.json`](../evals/tasks.json) (frozen 2026-11-27T12:54:59.830Z). Run protocol: [`evals/RUN_GUIDE.md`](../evals/RUN_GUIDE.md).
 
 ## Run setup
