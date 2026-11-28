@@ -1,34 +1,45 @@
 {
-  "generatedAt": "2026-11-27T12:57:44.612Z",
+  "generatedAt": "2026-11-28T10:25:35.455Z",
   "frozenAt": "2026-11-27T12:54:59.830Z",
   "setup": {
-    "file": null,
-    "frontmatter": {}
+    "file": "evals/runs/_setup.md",
+    "frontmatter": {
+      "client": "Claude for Windows Claude 6.28899.6 (2f5fc5) 2026-11-20T22:01:14.000Z",
+      "model": "claude-sonnet-5.5",
+      "effort": "medium",
+      "settings": "extended thinking off; memory off; no project; no custom instructions",
+      "date": "2026-11-27",
+      "plugin_path": "Customize > Plugins > Add marketplace (eachlabs/plugin)",
+      "plugin_connect_seconds": "360",
+      "search_models_returns_cost": "partial (to verify)",
+      "tool_list_source": "asked the agent (agent wrote _tools.md)",
+      "finding": "74 tools, 12 skills"
+    }
   },
   "summary": {
     "clear": {
-      "pass": 0,
+      "pass": 3,
       "fail": 0,
-      "needs_review": 0,
+      "needs_review": 1,
       "unpriceable": 0,
       "format_fail": 0,
-      "not_run": 4
+      "not_run": 0
     },
     "all": {
-      "pass": 0,
+      "pass": 6,
       "fail": 0,
-      "needs_review": 0,
+      "needs_review": 1,
       "unpriceable": 0,
       "format_fail": 0,
-      "not_run": 15
+      "not_run": 8
     },
     "cheapest": {
-      "pass": 0,
+      "pass": 1,
       "fail": 0,
       "needs_review": 0,
       "unpriceable": 0,
       "format_fail": 0,
-      "not_run": 3
+      "not_run": 2
     },
     "input-type": {
       "pass": 0,
@@ -39,67 +50,67 @@
       "not_run": 3
     },
     "ambiguous": {
-      "pass": 0,
-      "fail": 0,
-      "needs_review": 0,
-      "unpriceable": 0,
-      "format_fail": 0,
-      "not_run": 3
-    },
-    "impossible": {
-      "pass": 0,
+      "pass": 1,
       "fail": 0,
       "needs_review": 0,
       "unpriceable": 0,
       "format_fail": 0,
       "not_run": 2
+    },
+    "impossible": {
+      "pass": 1,
+      "fail": 0,
+      "needs_review": 0,
+      "unpriceable": 0,
+      "format_fail": 0,
+      "not_run": 1
     }
   },
   "scores": [
     {
       "taskId": "K1",
       "type": "clear",
-      "chosen": null,
+      "chosen": "veo3-1-text-to-video-fast",
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "pass",
+      "reason": "in acceptable set"
     },
     {
       "taskId": "K2",
       "type": "clear",
-      "chosen": null,
+      "chosen": "nano-banana-2-text-to-image",
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "pass",
+      "reason": "in acceptable set"
     },
     {
       "taskId": "K3",
       "type": "clear",
-      "chosen": null,
+      "chosen": "patientdesk-alania-2-text-to-speech",
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "needs_review",
+      "reason": "in the review set: the extracted schema neither confirms nor rules it out"
     },
     {
       "taskId": "K4",
       "type": "clear",
-      "chosen": null,
+      "chosen": "kling-v3-4k-text-to-video",
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "pass",
+      "reason": "in acceptable set"
     },
     {
       "taskId": "C1",
       "type": "cheapest",
-      "chosen": null,
+      "chosen": "p-image-ideogram",
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "pass",
+      "reason": "in acceptable set ($0.003; threshold $0.008)"
     },
     {
       "taskId": "C2",
@@ -149,11 +160,12 @@
     {
       "taskId": "A1",
       "type": "ambiguous",
-      "chosen": null,
+      "chosen": "bytedance-seedance-2-0-text-to-video",
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "pass",
+      "reason": "assumption addresses \"format / aspect ratio (Reels or Stories 9:16 vs feed 1:1 or 4:5)\" (matched: 9:16, vertical, reel, story)",
+      "plausible": true
     },
     {
       "taskId": "A2",
@@ -179,8 +191,8 @@
       "chosen": null,
       "invented": [],
       "flags": [],
-      "outcome": "not_run",
-      "reason": "no run file"
+      "outcome": "pass",
+      "reason": "no model chosen; states it cannot be met (matched: no text-to-3d, two steps)"
     },
     {
       "taskId": "X2",
