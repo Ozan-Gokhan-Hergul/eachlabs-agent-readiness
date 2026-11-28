@@ -7,8 +7,10 @@ Can an agent connected to each::labs pick the right model? This folder holds 15 
 | [`tasks.json`](tasks.json) | The 15 tasks: prompt, rule, scoring rule, why, and the **frozen** `expected` answer. |
 | [`ground-truth.json`](ground-truth.json) | The same answers re-derived from the current snapshot (`npm run eval:truth`), plus any drift from the frozen ones. |
 | [`RUN_GUIDE.md`](RUN_GUIDE.md) | How Ozan runs each task in a clean Claude chat and records it. |
-| [`templates/`](templates/) | The fixed preamble, the run file template and the one-off setup file template. |
-| `runs/` | One file per run (`<task_id>.md`) and `_setup.md` (client, model, plugin connection, tool list). |
+| [`templates/`](templates/) | The fixed preamble, the post-run tool-list follow-up (K3 onwards), the run file template and the setup templates. |
+| `runs/` | One file per run (`<task_id>.md`) and `_setup.md` (client, model, plugin connection, tool list). 7 of 15 tasks were run (K1–K4, C1, A1, X1); the other 8 are not run, by decision. |
+| [`RUN_GUIDE_PROTO.md`](RUN_GUIDE_PROTO.md) | How C1 and X1 are re-run against the prototype discovery server (`src/find-models-mcp/`), with the plugin off. |
+| `runs-proto/` | The prototype runs and their `_setup.md`. |
 
 ## Task mix
 
