@@ -15,12 +15,18 @@
     "typecheck": "tsc --noEmit",
     "eval:truth": "tsx src/eval-truth/index.ts",
     "eval:score": "tsx src/eval-score/index.ts",
-    "predict:check": "tsx src/predict-check/index.ts"
+    "predict:check": "tsx src/predict-check/index.ts",
+    "proto:mcp": "tsx src/find-models-mcp/index.ts",
+    "proto:smoke": "tsx src/find-models-mcp/smoke.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   }
 }
