@@ -64,10 +64,26 @@ Derives each eval task's expected answer from `reports/model-catalog-slim.json` 
 
 Reads the hand-recorded runs in `evals/runs/*.md` (protocol: [`evals/RUN_GUIDE.md`](evals/RUN_GUIDE.md)). It takes the last JSON block of each run's final answer and scores it against the frozen answers. Outcomes are pass, fail, needs_review, unpriceable, format_fail and not_run. It writes [`reports/eval-results.md`](reports/eval-results.md) and `reports/eval-results.json`. A run with no valid JSON block scores `format_fail` instead of crashing.
 
+It also reads the prototype runs in `evals/runs-proto/` and writes [`reports/eval-proto-comparison.md`](reports/eval-proto-comparison.md): C1 and X1, the each::labs plugin against the prototype server, with the same columns. The snapshot-bias limitation is printed above the table.
+
+### `npm run proto:mcp` / `npm run proto:smoke`: prototype discovery server
+
+`src/find-models-mcp/` is a small MCP server (stdio) that shows, in working form, the model-discovery tool design this review proposes. It is a proposal, not a replacement for the each::labs MCP. It is read-only, reads only the committed snapshot [`reports/model-catalog-slim.json`](reports/model-catalog-slim.json), needs no API key and makes no network calls.
+
+- `find_models`: filter by task (category), output type, the inputs the caller can provide, aspect ratio, duration, minimum resolution, language and maximum price.
+    - Each row has a price for the requested output: `usd_from`/`usd_to`, and `usd_at_requested` when a filter picks the cost row. Prices that can't be computed ahead are marked `unpriceable` or `rate_only`, with the reason.
+    - Explicit paging: `total_matches`, `has_more`, `next_offset`.
+    - When nothing matches, an explicit no-match answer with the nearest misses and why they failed.
+    - A limit-10 response stays under 4,000 characters (unit test).
+- `get_model_details`: required inputs, the options that matter and all cost rows. An unknown slug gets close suggestions.
+- Every invalid argument returns an error that lists the valid values.
+
+`npm run proto:smoke` starts the server as an MCP client would, lists its tools and calls `find_models` once. To connect it to Claude for Windows, see [`evals/RUN_GUIDE_PROTO.md`](evals/RUN_GUIDE_PROTO.md).
+
 ### Tests
 
 ```bash
-npm test          # vitest unit tests (extractors, redaction, capabilities, eval rules, scorer; inline fixtures)
+npm test          # vitest unit tests (extractors, redaction, capabilities, eval rules, scorer, prototype server; inline fixtures)
 npm run typecheck
 ```
 

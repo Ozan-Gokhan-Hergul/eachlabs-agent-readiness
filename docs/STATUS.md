@@ -10,6 +10,8 @@ Ozan's shortlist (Session 02) for `REPORT.md`. Details and evidence are in `docs
 - **F-005**: image models priced per million tokens. Neither the composer nor `cost` in the API gives a per-image price.
 - **F-014**: llms.txt does not link 53 of the 109 sitemap pages, including the whole API reference and the MCP server page.
 
+Suggested additions from the Session 04 eval runs, for Ozan to accept or reject: **F-034** (high: `search_models` results too large to read, 7 of 7 runs) and **F-035** (high: silent 200-row cap and no paging fields on MCP, the same pattern as F-021).
+
 ## Where we are
 
 - **Part A** (first five minutes) was done manually by Ozan on 2026-11-27: findings F-001 to F-011, screenshots in `evidence/`.
@@ -27,32 +29,34 @@ Ozan's shortlist (Session 02) for `REPORT.md`. Details and evidence are in `docs
         - the run guide and templates
         - `npm run eval:score`
     - `npm run predict:check` (two POSTs at a $0 balance)
+- **Session 04** (scope change agreed with Ozan): see the session log.
+    - Ozan ran 7 of the 15 eval tasks (K1–K4, C1, A1, X1). The other 8 are **not run, by decision** (time and usage limits).
+    - Built the prototype discovery server `src/find-models-mcp/` (`npm run proto:mcp`, `npm run proto:smoke`) and the comparison protocol `evals/RUN_GUIDE_PROTO.md`.
 - No money spent. Balance: $0.00.
 
-## Next task: Session 04, run the agent eval (Ozan) and review the results
+## Next task: Session 05, prototype runs (Ozan) and comparison review
 
-Ozan runs it by hand; development sessions still never connect to the each::labs plugin.
-
-1. **Ozan:** follow [`evals/RUN_GUIDE.md`](../evals/RUN_GUIDE.md).
-    - Step 0, once: connect the plugin and time it (this settles F-011). Record the tool list verbatim, one raw `search_models` response, and whether it includes cost.
-    - Then the 15 tasks, one fresh chat each, balance still at $0.
-    - Save `evals/runs/_setup.md` and `evals/runs/<id>.md`.
-2. **Session 04 (Claude):**
-    - Run `npm run eval:score`, read every run and settle each `needs_review` row with Ozan. Write the verdict in the run file notes; the frozen answers stay as they are.
-    - Turn the results into findings: the agent's model choice, its cost awareness (a tool limitation if `search_models` has no cost), recovery after tool errors, and the plugin setup (F-011).
-    - Run `npm run eval:truth` to confirm the catalog snapshot still matches the frozen answers.
+1. **Ozan:** follow [`evals/RUN_GUIDE_PROTO.md`](../evals/RUN_GUIDE_PROTO.md).
+    - Run `npm run proto:smoke` first, and stop if it doesn't print `OK`.
+    - Register the server in Claude for Windows, switch the each::labs plugin off, and check that only the prototype's two tools are visible.
+    - Save `evals/runs-proto/_setup.md`, then run C1 and X1 into `evals/runs-proto/` with the same preamble, model and settings as the plugin runs. Send the follow-up tool-list question after copying each final answer.
+2. **Session 05 (Claude):**
+    - Run `npm run eval:score` and read `reports/eval-proto-comparison.md`. Check the prototype's tool calls against `src/find-models-mcp/` behaviour, and note any description that misled the agent.
+    - Settle K3's `needs_review` with Ozan (`patientdesk-alania-2-text-to-speech`). Write the verdict in the run file's notes **only if Ozan agrees to edit that file**; otherwise in STATUS.
+    - Turn the comparison into findings, with the snapshot-bias limitation attached to every claim.
 3. Follow the end-of-session protocol in `CLAUDE.md`.
 
 ## Backlog (in order)
 
-- Session 05: cost reconciliation (paid; needs approval for each batch).
+- Session 06: cost reconciliation (paid; needs approval for each batch).
     - Include one deliberately failing prediction to confirm the real failure status (F-013).
     - Re-send the F-030 snippet body once there is a balance. A body missing required fields should be rejected without cost, but confirm first.
     - Check whether the docs describe the two `cost` shapes (F-033).
-- Session 06: `REPORT.md`.
+- Session 07: `REPORT.md`. Include the prototype comparison with its limitation, and the 8 tasks not run, by decision.
 - Before the final report:
     - Re-run `npm run docs:check -- --refresh` and `npm run catalog:snapshot -- --refresh --details all`, because docs and catalog change (F-012's evidence page disappeared within a day).
     - Then run `npm run eval:truth` to see whether the frozen eval answers drifted.
+- Optional, free: scan the snapshot for other models whose description contradicts their schema enums (F-039).
 
 ## Session log
 
@@ -126,3 +130,32 @@ Ozan runs it by hand; development sessions still never connect to the each::labs
 - New findings: F-030 to F-033. Updated: F-004 and F-021.
 - Tests: 89 vitest cases in total (51 before). `tsc --noEmit` is clean.
 
+### Session 04, 2026-11-28: eval runs committed, prototype discovery server
+
+- Plan changes agreed with Ozan:
+    - This session replaces the planned "scorer results" session.
+    - 7 of 15 tasks were run (K1–K4, C1, A1, X1). The other 8 stay **not run, by decision**.
+    - Scope change: one small read-only prototype MCP server is now in scope, as a proposal in working form (`CLAUDE.md`, `docs/PROJECT.md` part C2).
+- Housekeeping:
+    - `evals/runs/*` and `_setup.md` committed as Ozan left them. The only edit is the one Ozan asked for: in `_setup.md`, "Changes during the runs" now links the follow-up file.
+    - `evals/templates/preamble.txt`: Ozan's uncommitted edit (a post-run tool-list question) was removed. The file is back to the version committed in Session 03 (ff518d3, identical to the preamble in `RUN_GUIDE.md`). The preamble is not in the pre-registration commit 669df10, which froze only `tasks.json`. The question moved to `evals/templates/followup-toollist.txt`, which is referenced in `RUN_GUIDE.md` (a new "Follow-up" step) and `_setup.md`. It was sent as a separate message after the final answer was copied, from K3 onwards.
+    - `npm run eval:score` was run once and the report committed: **pass 6, needs_review 1 (K3), not_run 8**, fail 0, format_fail 0. Later re-runs that changed only the timestamp were reverted. `REPORT.md` not written yet.
+    - `npm run eval:truth`: no drift, so the frozen answers still match the snapshot. Its output file was reverted (timestamp only).
+- `src/find-models-mcp/` (stdio, `@modelcontextprotocol/sdk` 1.32.2 and `zod` 4, the first runtime dependencies; the SDK needs zod for tool schemas):
+    - `find_models` filters: task (category), output_type, inputs (what the caller can provide; a model matches if every input it requires is provided), aspect_ratio, duration_seconds, min_resolution, language (code or name), max_price_usd.
+        - Sort by price (default) or p50, labelled "unit undocumented".
+        - Paging: limit 1–50; anything over 50 is an error, never a silent cap. Every response has `total_matches`, `returned`, `has_more`, `next_offset` and `snapshot_date`.
+        - No match: an explicit `no_match`, `total_scanned`, and up to 3 nearest misses with their reasons.
+    - Pricing reuses the eval truth's unit conversion, extracted as `priceAtRate` in `src/eval-truth/rules.ts`. The eval truth's output is unchanged (verified: no drift).
+        - Each row has `usd_from` and `usd_to` (lowest and highest listed rate), and `usd_at_requested` plus `requested_row` when `min_resolution` identifies the cost row: the lowest qualifying resolution, preferring the row marked "(default)".
+        - `basis` is "from" or "at requested settings".
+        - Per-second prices without a duration are `rate_only`. Per token, megapixel, processing second, character or null unit are `unpriceable`, with the reason.
+    - Resolution is a heuristic over 134 free-form option values (short edge in pixels). Quality words such as low or high don't count; models whose schema states no resolution are excluded when `min_resolution` is set.
+    - `get_model_details`: required inputs, media inputs, options (long value lists cut with a count), cost rows. An unknown slug returns an error with the 5 closest slugs.
+    - Every invalid argument returns an `isError` result that lists the valid values. An unknown task also suggests the closest categories, so `text-to-3d` points to `image-to-3d`.
+    - Budget: a limit-10 response stays under 4,000 characters for every category × 5 filter sets. Worst case after compaction: 3,925 characters. The first draft broke the budget at 4,620; the test caught it.
+    - `npm run proto:smoke` passed: it starts the server over stdio, lists 2 tools and calls `find_models` once.
+- `evals/RUN_GUIDE_PROTO.md`, `evals/templates/_setup-proto.md` and `evals/runs-proto/`. `npm run eval:score` now also writes `reports/eval-proto-comparison.md`, with C1 and X1 for both servers and the same columns (outcome, chosen slug, tool calls, tool errors, notes). The snapshot-bias limitation is printed right above the table.
+- Findings from the runs: new F-034 to F-039. F-011 updated with Ozan's timed setup (360 s; the dashboard path only partly works). `search_models_returns_cost` is now answered: 12 of the 13 saved responses carry `cost` on every entry; one (the setup query) has none (F-037).
+- Tests: 126 vitest cases (89 before). `tsc --noEmit` is clean.
+- No paid or authenticated calls, and no each::labs requests at all. `docs/BUDGET.md` is unchanged.
