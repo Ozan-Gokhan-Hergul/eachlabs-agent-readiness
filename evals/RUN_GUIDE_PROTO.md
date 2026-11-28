@@ -41,7 +41,7 @@ If it does not end with `OK`, stop here and tell the development session.
 
 ## Step 1: add the prototype as a local plugin
 
-Chats in Claude for Windows (checked with 6.28899.6, installed from the Microsoft Store) run on the Claude Code engine: they take plugins from **Customize > Plugins**, support `/mcp`, and keep their state under `C:\Users\ozang\.claude\`. This client has no **Settings > Developer** menu and no `claude_desktop_config.json` to edit, so the prototype ships the same way each::labs ships its MCP: as a plugin in a marketplace.
+Chats in Claude for Windows (checked with 6.28899.6, installed from the Microsoft Store) run on the Claude Code engine: they take plugins from **Customize > Plugins**, support `/mcp`, and keep their state under `%USERPROFILE%\.claude\`. This client has no **Settings > Developer** menu and no `claude_desktop_config.json` to edit, so the prototype ships the same way each::labs ships its MCP: as a plugin in a marketplace.
 
 The repo already holds what is needed:
 
@@ -54,18 +54,25 @@ The repo already holds what is needed:
 `.mcp.json` runs the same command line as `npm run proto:smoke`, with absolute paths:
 
 ```text
-C:\nvm4w\nodejs\node.exe
-  D:\OzanHergulWS\demos\eachlabs-agent-readiness\node_modules\tsx\dist\cli.mjs
-  D:\OzanHergulWS\demos\eachlabs-agent-readiness\src\find-models-mcp\index.ts
+<NODE_PATH>
+  <REPO_PATH>\node_modules\tsx\dist\cli.mjs
+  <REPO_PATH>\src\find-models-mcp\index.ts
 ```
 
-The paths are absolute on purpose: installing a plugin copies its folder into `~\.claude\plugins\cache\`, so a relative path would point into the copy, which has no `node_modules`. The server still runs from this repo checkout, so `npm install` (step 0) must have been run here. If node or the repo is somewhere else on your machine, change the three paths in `.mcp.json` before adding the marketplace (check node with `(Get-Command node).Source`).
+**Fill in the placeholders before adding the marketplace.** The committed `.mcp.json` holds placeholders, not paths, so it doesn't work until they are replaced:
+
+- `<NODE_PATH>`: the full path to `node.exe`. Find it with `(Get-Command node).Source`.
+- `<REPO_PATH>`: the full path to this repo checkout (the folder that contains `.claude-plugin\`). In JSON, write each backslash twice, for example `C:\\work\\eachlabs-agent-readiness`.
+
+Don't commit the filled-in file: run `git update-index --skip-worktree plugins/find-models-proto/.mcp.json` once, or restore it with `git checkout -- plugins/find-models-proto/.mcp.json` after the runs.
+
+The paths are absolute on purpose: installing a plugin copies its folder into `%USERPROFILE%\.claude\plugins\cache\`, so a relative path would point into the copy, which has no `node_modules`. The server still runs from this repo checkout, so `npm install` (step 0) must have been run here.
 
 1. In Claude for Windows, open **Customize > Plugins > Add marketplace**.
 2. Type the repo folder (the folder that contains `.claude-plugin\`):
 
    ```text
-   D:\OzanHergulWS\demos\eachlabs-agent-readiness
+   <REPO_PATH>
    ```
 
    **Fallback**, only if the client refuses a local folder: `Ozan-Gokhan-Hergul/eachlabs-agent-readiness`. The repo is private, so this works only if the client can use your GitHub sign-in (git credentials) to clone it. It installs the same files; the server still runs from the local checkout above.

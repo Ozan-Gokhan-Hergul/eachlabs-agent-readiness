@@ -38,7 +38,7 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
 
 `REPORT.md` and the new `README.md` are written (Session 05). Before making the repo public, Ozan decides on each item of the pre-publication list in the Session 05 log below:
 
-1. Local paths in three committed files (keep, or replace with placeholders).
+1. ~~Local paths~~: done in Session 05b (placeholders in `.mcp.json` and `RUN_GUIDE_PROTO.md`; `_setup-proto.md` kept as a record).
 2. Old work email on the commits of merged PRs #1 to #4 on GitHub (PR refs keep the pre-rewrite commits).
 3. Screenshots that show name, email, avatar or the key name `video-test-key` (a05, a08, a10, a01–a04).
 4. Revoke `video-test-key` if it still exists (a08 shows it; its last four characters do not match the current key).
@@ -210,3 +210,19 @@ Repo visibility is Ozan's to change. If any fix needs a Claude session, it is a 
             - a07: check the red marker at full size; nothing readable was visible at normal view.
         - **Minor:** `evidence/auth-check/*.json` keep Cloudflare `cf-ray` headers ending in `-SOF` (the edge location, Sofia).
 - No paid or authenticated calls, and no requests to each::labs at all. `docs/BUDGET.md` is unchanged.
+
+### Session 05b, 2026-11-28: report wording and path placeholders (same branch)
+
+- `REPORT.md`, four wording fixes from Ozan's review:
+    - Finding 1: the results exceeded the client's tool-result limit, so the client saved each to a file and gave the agent only a notice.
+    - Finding 2: "limit 500 returns 200" is attributed to REST and X1. In C1 (limit 200) the problem was the missing `has_more`: the winning model was on page 2, and nothing on page 1 said a page 2 existed.
+    - Finding 3: no causal "so". The plugin agent's pick is $0.003 only at a non-default setting, which it told the user to set. A flat $0.003 model was among the 20 the search left out.
+    - Method: "the each::labs plugin as the only model-related connector", with a link to the recorded client defaults.
+- Local paths:
+    - `plugins/find-models-proto/.mcp.json` now has `<NODE_PATH>` and `<REPO_PATH>` placeholders.
+    - `evals/RUN_GUIDE_PROTO.md` explains how to fill them and how to keep the filled-in file out of commits (`skip-worktree`). Its user-profile path is now `%USERPROFILE%`.
+    - README note updated. `evals/runs-proto/_setup-proto.md` unchanged (a record).
+    - The paths remain in git history.
+- `proto:smoke` builds its own command line and never read `.mcp.json`. It still prints OK. `npm test` 126/126, typecheck clean, `.mcp.json` parses.
+- The plugin copy already installed in Ozan's client keeps the real paths until the marketplace is updated.
+- No paid calls and no each::labs requests.
