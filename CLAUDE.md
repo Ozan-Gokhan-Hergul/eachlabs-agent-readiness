@@ -54,6 +54,7 @@ At the end of every session:
 ### Scope
 
 - Do not build a replacement MCP server or product. Measure, document and propose.
+- One exception, agreed with Ozan in Session 04: `src/find-models-mcp/`, a small prototype MCP server that shows the model-discovery tool design we propose, in working form. It is a proposal, not a product. It stays read-only, reads only the committed public catalog snapshot (`reports/model-catalog-slim.json`), needs no API key, makes no paid calls and uses no network at runtime. Do not grow it beyond discovery (`find_models`, `get_model_details`).
 - Keep tools small, typed and runnable with one command.
 
 ## Tech conventions

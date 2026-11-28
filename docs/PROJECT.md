@@ -31,7 +31,13 @@ A fixed set of 15–20 tasks such as "the cheapest fast text-to-image model" or 
 - Transcripts are saved to `evals/runs/`. A scorer compares the chosen model with ground truth from the public model catalog.
 - Measures: correct model chosen, constraints respected, number of steps, recovery after an error.
 
-### D. Cost reconciliation (paid, small)
+### C2. Prototype discovery tools (Session 04)
+
+A small read-only MCP server (`src/find-models-mcp/`, stdio) with two tools, `find_models` and `get_model_details`, that demonstrates the tool design we propose to each::labs: filters for task, inputs, aspect ratio, duration, resolution, language and price; prices for the requested output with their unit and basis; explicit paging; and an explicit "no match" answer with near misses. It reads only the committed catalog snapshot, needs no API key and makes no network calls at runtime.
+
+C1 and X1 are re-run against it under the same protocol (`evals/RUN_GUIDE_PROTO.md`, runs in `evals/runs-proto/`), and the scorer writes a side-by-side table. Known bias: the prototype reads the same snapshot the ground truth came from, while the each::labs MCP reads the live catalog.
+
+ (paid, small)
 
 With a small balance ($10 minimum top-up), run 10–15 cheap image or audio generations. For each, compare:
 
@@ -62,4 +68,4 @@ Add to this list only with Ozan's approval.
 
 ## Out of scope
 
-Building a competing MCP server, load-testing each::labs, or anything that could look like abuse of their API.
+Building a competing MCP server or product (the read-only prototype in C2 is a proposal in working form, not a replacement), load-testing each::labs, or anything that could look like abuse of their API.
