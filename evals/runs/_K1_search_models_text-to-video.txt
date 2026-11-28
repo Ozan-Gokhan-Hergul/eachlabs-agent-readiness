@@ -1,0 +1,4942 @@
+[
+  {
+    "id": "3d7ddb45-ab00-4b63-b47d-cdb851e6769a",
+    "slug": "minimax-h3-text-to-video",
+    "branded_slug": "minimax/minimax-h3/minimax-h3-text-to-video",
+    "name": "minimax-h3-text-to-video",
+    "title": "MiniMax H3 | Text to Video",
+    "description": "MiniMax H3 Text-to-Video turns written prompts into 5 to 15 second 2K clips with native sound, from cinematic shots to ads and stylized motion design.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/f621242805654df6b55371a7dbb5918e.jpg",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "default": 5,
+          "description": "Duration of the generated video in seconds. MiniMax H3 supports 4-15 seconds.",
+          "maximum": 15,
+          "minimum": 4,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text prompt describing the video.",
+          "maxLength": 7000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "ratio": {
+          "default": "16:9",
+          "description": "Output aspect ratio for text-to-video generation.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "2K",
+          "description": "Resolution of the generated video.",
+          "enum": [
+            "768P",
+            "2K"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 300
+  },
+  {
+    "id": "f7262882-d447-46d0-aa3f-1932891f7a5a",
+    "slug": "google-gemini-omni-flash-text-to-video",
+    "branded_slug": "google/gemini-omni-flash/google-gemini-omni-flash-text-to-video",
+    "name": "google-gemini-omni-flash-text-to-video",
+    "title": "Google | Gemini Omni Flash | Text to Video",
+    "description": "Create short text-prompted videos with synchronized audio using Gemini Omni Flash, including aspect ratio and duration controls.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/c2622c9eed3a4249a698eb920edb108b.webp",
+    "output_type": "video",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Output video aspect ratio. '16:9' is landscape (default); '9:16' is portrait/vertical.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "description": "Optional output video length, 3-10 seconds (e.g. '5s'). If omitted, the model chooses a length based on your prompt (up to 10s). Output is 720p at 24 FPS.",
+          "enum": [
+            "3s",
+            "4s",
+            "5s",
+            "6s",
+            "7s",
+            "8s",
+            "9s",
+            "10s"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text description guiding the video. Describe the scene, motion, camera work, and any dialogue, sound effects, or ambient audio. Gemini Omni Flash natively generates synchronized audio and outputs 720p at 24 FPS. You can request a length (e.g. 'a 5 second clip') directly in the prompt. Max 20000 characters.",
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 75
+  },
+  {
+    "id": "64e1e1e4-f0a5-484e-b630-7b291241dccb",
+    "slug": "bytedance-seedance-2-0-mini-text-to-video",
+    "branded_slug": "bytedance/seedance-2-0/bytedance-seedance-2-0-mini-text-to-video",
+    "name": "bytedance-seedance-2.0-mini-text-to-video",
+    "title": "ByteDance | Seedance 2.0 | Mini | Text to Video",
+    "description": "Seedance 2.0 Mini Text-to-Video generates short clips from a written prompt, with motion, camera moves, and synced audio. Low-cost AI video on each::labs.\n\"Please use this model only with AI-generated human faces, not real human faces. If you use real human faces, you accept full responsibility and liability for any consequences.\"",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/b12e19117fe945aeab4f2b4b71e77993.png",
+    "output_type": "video",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "auto",
+          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide.",
+          "enum": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "auto",
+          "description": "Duration of the video in seconds. Supports 4 to 15 seconds, or auto to let the model decide based on the prompt.",
+          "enum": [
+            "auto",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "description": "Whether to enable the safety checker on inputs and outputs. Defaults to true.",
+          "title": "Enable Safety Checker",
+          "type": "boolean"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate synchronized audio for the video, including sound effects, ambient sounds, and lip-synced speech. The cost of video generation is the same regardless of whether audio is generated or not.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "The text prompt used to generate the video",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Video resolution - 480p for faster generation, 720p for balance.",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. Note that results may still vary slightly even with the same seed.",
+          "title": "Seed",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 220
+  },
+  {
+    "id": "a8e2c598-ef41-4e9d-8de2-7e6e17cb8741",
+    "slug": "alibaba-happyhorse-1-0-text-to-video",
+    "branded_slug": "alibaba/happyhorse-1-0/alibaba-happyhorse-1-0-text-to-video",
+    "name": "alibaba-happyhorse-1.0-text-to-video",
+    "title": "Alibaba | HappyHorse 1.0 | Text to Video",
+    "description": "Creates video sequences from text descriptions with smooth motion and cinematic control, offering precise frame-level artistic direction.",
+    "thumbnail_url": "https://wiyynhivzjjgysvfgnur.supabase.co/storage/v1/object/public/media-files/1777283697994_1x1.webp",
+    "output_type": "video",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "duration": {
+          "default": 5,
+          "description": "Video duration in seconds. Range: 3-15. Each second is billed separately. Default: 5.",
+          "maximum": 15,
+          "minimum": 3,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text description of the video to generate. Supports any language. Maximum 5,000 non-Chinese characters or 2,500 Chinese characters; excess is automatically truncated.",
+          "maxLength": 5000,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "ratio": {
+          "default": "16:9",
+          "description": "Output video aspect ratio. 16:9: landscape (default). 9:16: portrait/vertical. 1:1: square. 4:3: standard. 3:4: vertical standard.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080P",
+          "description": "Output video resolution. 720P: lower cost, faster generation. 1080P: higher quality (default).",
+          "enum": [
+            "720P",
+            "1080P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Seed for reproducibility. Range [0, 2147483647]. Same seed produces similar (not identical) results because generation is probabilistic. Random if omitted.",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 200
+  },
+  {
+    "id": "74e94ce6-811a-4233-9514-5646314de556",
+    "slug": "pixverse-v6-text-to-video",
+    "branded_slug": "pixverse/pixverse-v6/pixverse-v6-text-to-video",
+    "name": "pixverse-v6-text-to-video",
+    "title": "PixVerse V6 Text to Video",
+    "description": "PixVerse V6 transforms prompts into high-quality videos with synchronized audio, supporting multiple aspect ratios, single or multi-clip storytelling, and enhanced prompt understanding for more accurate and dynamic results.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pixverse-v6-text-to-video-thumbnail.webp",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video. V6 supports: 16:9 (widescreen), 4:3, 1:1 (square), 3:4, 9:16 (portrait), 2:3, 3:2, 21:9 (cinematic). Default: 16:9.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "2:3",
+            "3:2",
+            "21:9"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Duration of the output video in seconds. V6 supports 1-15 seconds (including 1080p). Default: 5.",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio_switch": {
+          "default": false,
+          "description": "Enable automatic audio generation for the video. Default: false.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "generate_multi_clip_switch": {
+          "default": false,
+          "description": "Enable multi-clip generation mode. true: multi-clip, false: single-clip. Default: false.",
+          "title": "Generate Multi-Clip",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "quality": {
+          "default": "720p",
+          "description": "Output video resolution quality. Options: 360p, 540p, 720p, 1080p. Default: 720p.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Video resolution. Alias for quality. 720p is recommended for most use cases.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Range: 1-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "thinking_type": {
+          "default": "auto",
+          "description": "Controls the prompt reasoning enhancement. Options: enabled (always on), disabled (off), auto (model decides). Default: auto.",
+          "enum": [
+            "enabled",
+            "disabled",
+            "auto"
+          ],
+          "title": "Thinking Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "quality"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 90,
+    "p95": 200
+  },
+  {
+    "id": "574ad195-bc7d-4438-8267-b9e2200ca657",
+    "slug": "pixverse-c1-text-to-video",
+    "branded_slug": "pixverse/pixverse-c1/pixverse-c1-text-to-video",
+    "name": "pixverse-c1-text-to-video",
+    "title": "PixVerse C1 Text to Video",
+    "description": "PixVerse C1 is a cinema-quality video model that transforms prompts into visually rich and physically realistic scenes with synchronized audio. It is especially optimized for fast-paced action, combat motion, visual effects, fantasy environments, and dynamic sequences, delivering smooth motion and high visual fidelity.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pixverse-c1-text-to-video-thumbnail.webp",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video. C1 supports: 16:9 (widescreen), 4:3, 1:1 (square), 3:4, 9:16 (portrait), 2:3, 3:2, 21:9 (cinematic). Default: 16:9.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "2:3",
+            "3:2",
+            "21:9"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Duration of the output video in seconds. C1 supports 1-15 seconds (including 1080p). Default: 5.",
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio_switch": {
+          "default": false,
+          "description": "Enable automatic audio generation for the video. Default: false.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "quality": {
+          "default": "720p",
+          "description": "Output video resolution quality. Options: 360p, 540p, 720p, 1080p. Default: 720p.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Video resolution. Alias for quality. 720p is recommended for most use cases.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Range: 1-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "quality"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 110
+  },
+  {
+    "id": "e25d69bb-f343-4928-8d1d-8335c209ef4a",
+    "slug": "bytedance-seedance-2-0-text-to-video",
+    "branded_slug": "bytedance/seedance-2-0/bytedance-seedance-2-0-text-to-video",
+    "name": "bytedance-seedance-2.0-text-to-video",
+    "title": "Bytedance | Seedance 2.0 | Text to Video",
+    "description": "ByteDance’s most advanced video generation model delivers cinematic output with native audio, realistic physics, and director-level camera control, supporting text, image, audio, and video inputs. \"Please use this model only with AI-generated human faces, not real human faces. If you use real human faces, you accept full responsibility and liability for any consequences.\"",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/bytedance-seedance-2-0-text-to-video-thumb.webp",
+    "output_type": "video",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "auto",
+          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide.",
+          "enum": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "auto",
+          "description": "Video duration in seconds. Supports 4 to 15 seconds, or auto (default) to let the model pick the best length from the prompt. Longer durations consume more tokens and cost proportionally more.",
+          "enum": [
+            "auto",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether the model generates synchronized audio (voice, sound effects, ambient sound, background music) matched to the visuals. true (default) produces an audio video; false produces a silent video. Put spoken lines in double quotes in the prompt for best speech results.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the video to generate. English is always supported; Seedance 2.0 also supports Japanese, Indonesian, Spanish and Portuguese. Keep it under ~1000 words.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output resolution. 480p for fastest/cheapest generation, 720p for a balanced default. 1080p for highest quality.",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. The same seed with the same inputs yields similar (not guaranteed identical) results. Leave empty for a random seed on each run.",
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 150
+  },
+  {
+    "id": "b1960ad3-44ae-4322-8850-6be282fd6b94",
+    "slug": "bytedance-seedance-2-0-text-to-video-fast",
+    "branded_slug": "bytedance/seedance-2-0/bytedance-seedance-2-0-text-to-video-fast",
+    "name": "bytedance-seedance-2.0-text-to-video-fast",
+    "title": "Bytedance | Seedance 2.0 | Text to Video | Fast",
+    "description": "A cutting-edge video generation model delivering cinematic visuals with native audio, realistic physics, and director-level camera control, supporting text, image, audio, and video inputs. \"Please use this model only with AI-generated human faces, not real human faces. If you use real human faces, you accept full responsibility and liability for any consequences.\"",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/bytedance-seedance-2-0-text-to-video-fast-thumb.webp",
+    "output_type": "video",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "auto",
+          "description": "The aspect ratio of the generated video. Use 16:9 for landscape, 9:16 for portrait/vertical, 1:1 for square, 21:9 for ultrawide cinematic, or auto to let the model decide.",
+          "enum": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "auto",
+          "description": "Video duration in seconds. Supports 4 to 15 seconds, or auto (default) to let the model pick the best length from the prompt. Longer durations consume more tokens and cost proportionally more.",
+          "enum": [
+            "auto",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether the model generates synchronized audio (voice, sound effects, ambient sound, background music) matched to the visuals. true (default) produces an audio video; false produces a silent video. Put spoken lines in double quotes in the prompt for best speech results.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the video to generate. English is always supported; Seedance 2.0 also supports Japanese, Indonesian, Spanish and Portuguese. Keep it under ~1000 words.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output resolution. 480p for fastest/cheapest generation, 720p for a balanced default. Seedance 2.0 Fast does not support 1080p.",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. The same seed with the same inputs yields similar (not guaranteed identical) results. Leave empty for a random seed on each run.",
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 120
+  },
+  {
+    "id": "ec407b4a-3ad2-4f31-b7a8-6841679ef2be",
+    "slug": "alibaba-wan-2-7-text-to-video",
+    "branded_slug": "alibaba/wan-2-7/alibaba-wan-2-7-text-to-video",
+    "name": "alibaba-wan-2.7-text-to-video",
+    "title": "Alibaba | Wan 2.7 | Text to Video",
+    "description": "Wan 2.7 Text-to-Video generates high-quality videos from text prompts with optional audio synchronization, auto-generated background music, and intelligent prompt enhancement.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/alibaba-wan-2-7-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "URL of audio file for audio-visual synchronization (optional). Supports WAV and MP3. Duration: 3-30 seconds. Max 15 MB. If omitted, model auto-generates background music/SFX.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": 5,
+          "description": "Video duration in seconds. Range: 2-15. Each second is billed separately. Default: 5.",
+          "maximum": 15,
+          "minimum": 2,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "negative_prompt": {
+          "description": "Describe what to avoid in the generated video. Max 500 characters.",
+          "maxLength": 500,
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text description of the video to generate. Supports Chinese and English. Max 5,000 characters. For multi-shot, use natural language cues like 'Generate a multi-shot video' or timestamps.",
+          "maxLength": 5000,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_extend": {
+          "default": true,
+          "description": "Intelligent prompt rewriting for better quality. Improves results for short prompts but increases latency. Default: true.",
+          "title": "Prompt Extend",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ratio": {
+          "default": "16:9",
+          "description": "Output video aspect ratio. 16:9: landscape (default). 9:16: portrait/vertical. 1:1: square. 4:3: standard. 3:4: vertical standard.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080P",
+          "description": "Output video resolution. 720P: lower cost, faster generation. 1080P: higher quality (default).",
+          "enum": [
+            "720P",
+            "1080P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Seed for reproducibility. Same seed produces similar (not identical) results. Random if omitted.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2026-04-03",
+    "p50": 200
+  },
+  {
+    "id": "b56309eb-eeb3-487f-a585-46a49efd1f51",
+    "slug": "veo-3-1-lite-text-to-video",
+    "branded_slug": "google/veo3-1/veo-3-1-lite-text-to-video",
+    "name": "veo-3.1-lite-text-to-video",
+    "title": "Veo 3.1 | Lite | Text to Video",
+    "description": "Google Veo 3.1 Lite Text to Video is a fast, cost-efficient text-to-video generation model by Google DeepMind that creates visually coherent short video clips from natural language descriptions. It brings Google's video generation quality to high-throughput workflows without the compute overhead of full-scale Veo models. Well suited for content automation, rapid video prototyping, and platforms requiring real-time or batch video generation from text prompts.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/veo-3-1-lite-text-to-video--thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video.",
+          "enum": [
+            "16:9",
+            "9:16",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": 8,
+          "description": "Duration of the generated video in seconds. 1080p resolution requires 8.",
+          "enum": [
+            4,
+            6,
+            8,
+            null
+          ],
+          "title": "Duration",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate audio for the video.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "default": null,
+          "description": "Describe what to avoid in the generated video.",
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text description of the video to generate.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output resolution. 1080p requires duration=8s.",
+          "enum": [
+            "720p",
+            "1080p",
+            null
+          ],
+          "title": "Resolution",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seed": {
+          "default": null,
+          "description": "Random seed for reproducibility.",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 60
+  },
+  {
+    "id": "7a8be747-50a3-41fa-b94b-8d47f62e8887",
+    "slug": "kling-v3-standard-text-to-video",
+    "branded_slug": "kling/kling-v3/kling-v3-standard-text-to-video",
+    "name": "kling-v3-standard-text-to-video",
+    "title": "Kling | v3 | Standard | Text to Video",
+    "description": "Creates AI videos from text prompts using Kling O3 Standard a faster, cost-efficient option for generating cinematic clips up to 15 seconds with native audio generation.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/kling-v3-standard-text-to-video-thumbb.webm",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video frame",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cfg_scale": {
+          "default": 0.5,
+          "description": "The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cfg Scale",
+          "type": "number"
+        },
+        "duration": {
+          "default": "5",
+          "description": "The duration of the generated video in seconds",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper nouns, use uppercase.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_prompt": {
+          "description": "List of prompts for multi-shot video generation. If provided, overrides the single prompt and divides the video into multiple shots with specified prompts and durations.",
+          "items": {
+            "properties": {
+              "duration": {
+                "default": "5",
+                "description": "The duration of the generated video in seconds",
+                "enum": [
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15"
+                ],
+                "title": "Duration",
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Prompt for this storyboard. Max 512 characters.",
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "title": "Multi Prompt",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "default": "blur, distort, and low quality",
+          "description": "Negative text prompt to exclude unwanted elements.",
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt for video generation. Either prompt or multi_prompt must be provided, but not both.",
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shot_type": {
+          "default": "customize",
+          "description": "The type of multi-shot video generation",
+          "enum": [
+            "customize",
+            "intelligent",
+            null
+          ],
+          "title": "Shot Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_ids": {
+          "description": "Optional Voice IDs for video generation. Reference voices in your prompt with <<<voice_1>>> and <<<voice_2>>> (maximum 2 voices per task). Get voice IDs from the kling video create-voice endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Voice Ids",
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2026-02-14",
+    "p50": 90,
+    "p95": 190
+  },
+  {
+    "id": "f366a8ec-2ebf-456f-9e94-20bf2bf807a0",
+    "slug": "kling-v3-pro-text-to-video",
+    "branded_slug": "kling/kling-v3/kling-v3-pro-text-to-video",
+    "name": "kling-v3-pro-text-to-video",
+    "title": "Kling | v3 | Pro | Text to Video",
+    "description": "Kling 3.0 Pro delivers premium text-to-video generation with cinematic visuals, smooth motion, native audio, and support for multi-shot sequences.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/kling-v3-pro-text-to-video-thumb.webm",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video frame",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cfg_scale": {
+          "default": 0.5,
+          "description": "The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cfg Scale",
+          "type": "number"
+        },
+        "duration": {
+          "default": "5",
+          "description": "The duration of the generated video in seconds",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper nouns, use uppercase.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_prompt": {
+          "description": "List of prompts for multi-shot video generation. If provided, overrides the single prompt and divides the video into multiple shots with specified prompts and durations.",
+          "items": {
+            "properties": {
+              "duration": {
+                "description": "Duration of this storyboard in seconds. Must be >= 1 and sum of all must equal total duration.",
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Prompt for this storyboard. Max 512 characters.",
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "title": "Multi Prompt",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "default": "blur, distort, and low quality",
+          "description": "Negative text prompt to exclude unwanted elements. Max 2500 characters.",
+          "maxLength": 2500,
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt for video generation. Either prompt or multi_prompt must be provided, but not both.",
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shot_type": {
+          "default": "customize",
+          "description": "The type of multi-shot video generation",
+          "enum": [
+            "customize",
+            "intelligent",
+            null
+          ],
+          "title": "Shot Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_ids": {
+          "description": "Optional Voice IDs for video generation. Reference voices in your prompt with <<<voice_1>>> and <<<voice_2>>> (maximum 2 voices per task). Get voice IDs from the kling video create-voice endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Voice Ids",
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2026-02-14",
+    "p50": 130,
+    "p95": 220
+  },
+  {
+    "id": "b30fd9a5-e381-453c-9c29-eeccbf8ec31f",
+    "slug": "kling-v2-6-pro-text-to-video",
+    "branded_slug": "kling/kling-v2-6/kling-v2-6-pro-text-to-video",
+    "name": "kling-v2.6-pro-text-to-video",
+    "title": "Kling | v2.6 | Pro | Text to Video",
+    "description": "Cutting edge text to video generation delivering cinematic shots, lifelike motion dynamics, and seamless native audio all from a single prompt.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/kling-v2-6-pro-text-to-video-thumbnaill.webm",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video frame",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cfg_scale": {
+          "default": 0.5,
+          "description": "The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Cfg Scale",
+          "type": "number"
+        },
+        "duration": {
+          "default": "10",
+          "description": "The duration of the generated video in seconds",
+          "enum": [
+            "5",
+            "10"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the video. Supports Chinese and English voice output. Other languages are automatically translated to English. For English speech, use lowercase letters; for acronyms or proper nouns, use uppercase.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "default": "blur, distort, and low quality",
+          "description": "Negative text prompt to exclude unwanted elements. Max 2500 characters.",
+          "maxLength": 2500,
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Positive text prompt describing the desired video. Max 2500 characters.",
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-12-03",
+    "p50": 120,
+    "p95": 250
+  },
+  {
+    "id": "060bd671-8c81-4279-98b9-ac1203684fc3",
+    "slug": "pixverse-v5-5-text-to-video",
+    "branded_slug": "pixverse/pixverse-v5-5/pixverse-v5-5-text-to-video",
+    "name": "pixverse-v5.5-text-to-video",
+    "title": "Pixverse v5.5 | Text to Video",
+    "description": "PixVerse v5.5 generates high-quality video clips directly from text prompts, delivering smooth motion, sharp details.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pixverse-v5-5-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video. Options: 16:9 (widescreen), 4:3, 1:1 (square), 3:4, 9:16 (portrait). Default: 16:9.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Duration of the output video in seconds. Options: 5, 8, or 10. Default: 5. Note: 1080p quality cannot use duration 10.",
+          "enum": [
+            "5",
+            "8",
+            "10"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio_switch": {
+          "default": false,
+          "description": "Enable automatic audio generation for the video. Default: false.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "generate_multi_clip_switch": {
+          "default": false,
+          "description": "Enable multi-clip generation mode, producing multiple video clips from the prompt. Default: false.",
+          "title": "Generate Multi Clip",
+          "type": "boolean"
+        },
+        "negative_prompt": {
+          "description": "Text describing elements to avoid in the generated video. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "quality": {
+          "default": "720p",
+          "description": "Output video resolution quality. Options: 360p, 540p, 720p, 1080p. Default: 720p. Note: 1080p cannot use duration 10.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Video resolution. Alias for quality. 720p is recommended for most use cases.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Range: 1-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "style": {
+          "description": "Visual style preset for the video. Options: anime, 3d_animation, clay, comic, cyberpunk. If not set, no style preset is applied.",
+          "enum": [
+            "anime",
+            "3d_animation",
+            "clay",
+            "comic",
+            "cyberpunk"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "thinking_type": {
+          "default": "auto",
+          "description": "Controls the thinking/reasoning mode for video generation. Options: enabled (always use thinking), disabled (never use thinking), auto (model decides). Default: auto.",
+          "enum": [
+            "enabled",
+            "disabled",
+            "auto"
+          ],
+          "title": "Thinking Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "quality"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-12-04",
+    "p50": 60
+  },
+  {
+    "id": "a0ae387a-7b89-4676-96fa-cbb6e1cfabb1",
+    "slug": "wan-v2-6-text-to-video",
+    "branded_slug": "alibaba/wan-v2-6/wan-v2-6-text-to-video",
+    "name": "wan-v2.6-text-to-video",
+    "title": "Wan | v2.6 | Text to Video",
+    "description": "Wan 2.6 is a text-to-video model that generates high-quality videos with smooth motion and cinematic detail.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/wan-v2-6-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Video aspect ratio.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "audio_url": {
+          "description": "URL of the audio file for audio-visual synchronization. Supports WAV and MP3. Duration: 3-30 seconds. Max 15MB.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": "5",
+          "description": "Video duration in seconds. Accepts 5 (default), 10, or 15.",
+          "enum": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "enable_prompt_expansion": {
+          "default": true,
+          "description": "Enable LLM-based prompt rewriting for better video quality. Default: true.",
+          "title": "Enable Prompt Expansion",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_shots": {
+          "default": true,
+          "description": "Enable multiple shots with scene transitions. Requires enable_prompt_expansion to be true. Default: true.",
+          "title": "Multi Shots",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "description": "Text describing content to avoid in the generated video. Max 500 characters.",
+          "maxLength": 500,
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Supports Chinese and English. Max 1500 characters.",
+          "maxLength": 1500,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "description": "Video output resolution. 720p: lower resolution, faster generation. 1080p: higher quality output (default).",
+          "enum": [
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. Range: 0-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-12-16",
+    "p50": 270
+  },
+  {
+    "id": "34a75576-17d0-4a69-a949-3c382ef47cb2",
+    "slug": "pika-v2-2-text-to-video",
+    "branded_slug": "pika/pika-v2-2/pika-v2-2-text-to-video",
+    "name": "pika-v2.2-text-to-video",
+    "title": "Pika | v2.2 | Text to Video",
+    "description": "Pika v2.2 generates high-quality videos directly from text prompts with stunning visual detail.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pika-v2-2-text-to-video-thumbnaill.webm",
+    "output_type": "video",
+    "provider_name": "Pika",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Output video aspect ratio. Default: 16:9.",
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Output video duration in seconds. Default: 5.",
+          "enum": [
+            5,
+            10
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "negative_prompt": {
+          "default": "ugly, bad, terrible",
+          "description": "Text describing what to avoid in the output. Default: ugly, bad, terrible.",
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution. Default: 720p.",
+          "enum": [
+            "1080p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Leave empty for random output.",
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 100
+  },
+  {
+    "id": "73236f4d-df21-4d0b-9770-2d6c9c56a48b",
+    "slug": "minimax-hailuo-v2-3-pro-text-to-video",
+    "branded_slug": "minimax/hailuo-v2-3/minimax-hailuo-v2-3-pro-text-to-video",
+    "name": "minimax-hailuo-v2.3-pro-text-to-video",
+    "title": "Minimax Hailuo V2.3 | Pro | Text to Video",
+    "description": "Create high resolution, long duration cinematic scenes faithful to your script by simply entering text prompts with minimax hailuo v2 3 pro text to video.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/minimax-hailuo-2.3-pro-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_optimizer": {
+          "default": true,
+          "description": "Enable prompt optimization for better results. Default: true.",
+          "title": "Prompt Optimizer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-10-28",
+    "p50": 230
+  },
+  {
+    "id": "a5395d36-d7c2-4811-aa7a-4d98d82eb50b",
+    "slug": "minimax-hailuo-v2-3-standard-text-to-video",
+    "branded_slug": "minimax/hailuo-v2-3/minimax-hailuo-v2-3-standard-text-to-video",
+    "name": "minimax-hailuo-v2.3-standard-text-to-video",
+    "title": "Minimax Hailuo V2.3 | Standard | Text to Video",
+    "description": "Transform text into cinematic stories with fluid motion and visual accuracy. Hailuo-2.3 Standard Text to Video generates 768p sequences that bring your ideas to life.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/minimax-hailuo-2.3-standard-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "duration": {
+          "default": 6,
+          "description": "Output video duration in seconds. Default: 6.",
+          "enum": [
+            6,
+            10
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_optimizer": {
+          "default": true,
+          "description": "Enable prompt optimization for better results. Default: true.",
+          "title": "Prompt Optimizer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-10-28",
+    "p50": 90,
+    "p95": 140
+  },
+  {
+    "id": "20bedbb2-57ad-45a6-a1fb-a5118a093a04",
+    "slug": "seedance-v1-pro-fast-text-to-video",
+    "branded_slug": "bytedance/seedance-v1/seedance-v1-pro-fast-text-to-video",
+    "name": "seedance-v1-pro-fast-text-to-video",
+    "title": "Seedance V1 | Pro | Fast | Text to Video",
+    "description": "Generate cinematic, high-fidelity videos from text prompts with Seedance 1.0 Pro Fast — a next-generation model built for exceptional speed, fluid motion, and cost-efficient production. ",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/seedance-v1-pro-fast-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "3:4",
+            "1:1",
+            "9:16",
+            "21:9"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "camera_fixed": {
+          "default": false,
+          "description": "Fix the camera position.",
+          "title": "Camera Fixed",
+          "type": "boolean"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Duration of the output video in seconds (2-12).",
+          "maximum": 12,
+          "minimum": 2,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "description": "Output video resolution.",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. -1 for random.",
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 45,
+    "p95": 80
+  },
+  {
+    "id": "7ef8dde5-f567-4d2f-b3a3-8b750f85c2a3",
+    "slug": "veo3-1-text-to-video-fast",
+    "branded_slug": "google/veo3-1/veo3-1-text-to-video-fast",
+    "name": "veo3.1-text-to-video-fast",
+    "title": "Veo 3.1 | Text to Video | Fast",
+    "description": "A faster and more cost efficient edition of Veo 3.1. Delivers quick, high-quality text-to-video generations ideal for social media content or ad prototypes.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/google/fast-text-to-video.webp",
+    "output_type": "video",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The video's aspect ratio. 16:9 for landscape (default), 9:16 for portrait.",
+          "enum": [
+            "16:9",
+            "9:16",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": 8,
+          "description": "Length of the generated video in seconds. Must be 8 when using 1080p or 4k resolution.",
+          "enum": [
+            4,
+            6,
+            8,
+            null
+          ],
+          "title": "Duration",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate audio with the video. Set to false for silent video output.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text description of the video to generate. Supports dialogue, sound effects, and ambient noise cues for native audio generation.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution. 1080p and 4k only support 8-second duration.",
+          "enum": [
+            "720p",
+            "1080p",
+            "4k",
+            null
+          ],
+          "title": "Resolution",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-10-15",
+    "p50": 70,
+    "p95": 140
+  },
+  {
+    "id": "62f5e06f-f64c-4572-b7ad-6f21f5fb455f",
+    "slug": "veo3-1-text-to-video",
+    "branded_slug": "google/veo3-1/veo3-1-text-to-video",
+    "name": "veo3.1-text-to-video",
+    "title": "Veo 3.1 | Text to Video",
+    "description": "The most advanced video generation model by Google DeepMind. Creates realistic scenes, natural sounds, and physically consistent motion from a single text prompt. Perfect for storytelling, cinematic ads, and short films.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/google/text-to-video.webp",
+    "output_type": "video",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The video's aspect ratio. 16:9 for landscape (default), 9:16 for portrait.",
+          "enum": [
+            "16:9",
+            "9:16",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": 8,
+          "description": "Length of the generated video in seconds. Must be 8 when using 1080p or 4k resolution.",
+          "enum": [
+            4,
+            6,
+            8,
+            null
+          ],
+          "title": "Duration",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate audio with the video. Set to false for silent video output.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text description of the video to generate. Supports dialogue, sound effects, and ambient noise cues for native audio generation.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution. 1080p and 4k only support 8-second duration.",
+          "enum": [
+            "720p",
+            "1080p",
+            "4k",
+            null
+          ],
+          "title": "Resolution",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "release_date": "2025-10-15",
+    "p50": 85
+  },
+  {
+    "id": "aaec2b9c-d44a-48db-892e-7a0877413ddf",
+    "slug": "sora-2-text-to-video-pro",
+    "branded_slug": "openai/sora-2/sora-2-text-to-video-pro",
+    "name": "sora-2-text-to-video-pro",
+    "title": "Sora 2 | Text to Video | Pro",
+    "description": "Sora 2 Text to Video Pro is a next-generation model that turns written descriptions into ultra-realistic, physically accurate videos. It captures natural motion, lighting, and depth with cinematic precision, delivering smooth, lifelike results from simple text prompts.\n",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/sora-2-pro-text-to-video-thumb.webm",
+    "output_type": "video",
+    "provider_name": "OpenAI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "character_id": {
+          "description": "Optional character asset ID (char_xxx) uploaded via the Characters API. The character's name must appear verbatim in the prompt.",
+          "title": "Character ID",
+          "type": "string"
+        },
+        "duration": {
+          "default": 4,
+          "description": "Duration of the generated video in seconds.",
+          "enum": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "The text prompt describing the video you want to generate.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "The resolution of the generated video.",
+          "enum": [
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 250
+  },
+  {
+    "id": "8f4600e0-fae3-4d77-9ffc-ded6a703aeef",
+    "slug": "sora-2-text-to-video",
+    "branded_slug": "openai/sora-2/sora-2-text-to-video",
+    "name": "sora-2-text-to-video",
+    "title": "Sora 2 | Text to Video",
+    "description": "Sora 2 is an advanced text-to-video model that creates ultra-realistic, naturally moving scenes from text prompts.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/sora-2-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "OpenAI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "The aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "character_id": {
+          "description": "Optional character asset ID (char_xxx) uploaded via the Characters API. The character's name must appear verbatim in the prompt.",
+          "title": "Character ID",
+          "type": "string"
+        },
+        "duration": {
+          "default": 4,
+          "description": "Duration of the generated video in seconds.",
+          "enum": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "The text prompt describing the video you want to generate.",
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 110,
+    "p95": 300
+  },
+  {
+    "id": "d61ba4c2-cc7d-47ea-8403-b73c5680070f",
+    "slug": "wan-2-5-preview-text-to-video",
+    "branded_slug": "alibaba/wan-2-5/wan-2-5-preview-text-to-video",
+    "name": "wan-2-5-preview-text-to-video",
+    "title": "Wan | 2.5 | Preview | Text to Video",
+    "description": "Wan 2.5 Preview is a model designed to generate realistic videos directly from text. It transforms short descriptions into cinematic visuals with natural motion, smooth camera work, and high-quality output. The “Preview” version is optimized for quick tests and experiments, making it easy to visualize ideas before moving into full production.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/wan-2-5-preview-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Video aspect ratio.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "audio_url": {
+          "description": "URL of the audio file for audio-visual synchronization. Supports WAV and MP3. Duration: 3-30 seconds. Max 15MB.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": "5",
+          "description": "Video duration in seconds. Seconds 3-10",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "enable_prompt_expansion": {
+          "default": true,
+          "description": "Enable LLM-based prompt rewriting for better video quality. Default: true.",
+          "title": "Enable Prompt Expansion",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "negative_prompt": {
+          "description": "Text describing content to avoid in the generated video. Max 500 characters.",
+          "maxLength": 500,
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Supports Chinese and English. Max 1500 characters.",
+          "maxLength": 1500,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "description": "Video output resolution. 480p: lowest, fastest. 720p: medium. 1080p: highest quality (default).",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. Range: 0-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 180
+  },
+  {
+    "id": "3fcdfea1-907b-4460-a942-f341db2f5e98",
+    "slug": "kling-v2-5-turbo-pro-text-to-video",
+    "branded_slug": "kling/kling-v2-5/kling-v2-5-turbo-pro-text-to-video",
+    "name": "kling-v2-5-turbo-pro-text-to-video",
+    "title": "Kling v2.5 | Turbo | Pro | Text to Video",
+    "description": "Kling v2.5 Turbo Pro Text to Video is a next-generation text-to-video model designed for high-quality, cinematic video generation. It transforms written prompts into smooth, realistic videos with advanced motion control, detailed lighting, and lifelike textures. Optimized for speed and performance, it supports longer clips, sharper visuals, and precise scene composition — making it ideal for creative storytelling, marketing content, and professional video production.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/opt-new/kling-v-2.5-turbo-pro-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video frame.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cfg_scale": {
+          "default": 0.5,
+          "description": "Flexibility in video generation. Higher value means lower model flexibility and stronger relevance to the prompt. Range: 0–1.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "CFG Scale",
+          "type": "number"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Video duration in seconds.",
+          "enum": [
+            "5",
+            "10"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "default": "blur, distort, and low quality",
+          "description": "Negative text prompt to exclude unwanted elements. Max 2500 characters.",
+          "maxLength": 2500,
+          "title": "Negative Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Positive text prompt describing the desired video. Max 2500 characters.",
+          "maxLength": 2500,
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 90,
+    "p95": 210
+  },
+  {
+    "id": "540cf6ae-0d47-4ad4-9d26-bd41a2d707ca",
+    "slug": "pixverse-v5-text-to-video",
+    "branded_slug": "pixverse/pixverse-v5/pixverse-v5-text-to-video",
+    "name": "pixverse-v5-text-to-video",
+    "title": "Pixverse v5 | Text to Video",
+    "description": "Convert written text directly into a video. Describe your scene and let AI generate moving content.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/opt-new/pixverse-v5-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video. Options: 16:9 (widescreen), 4:3, 1:1 (square), 3:4, 9:16 (portrait). Default: 16:9.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Duration of the output video in seconds. Options: 5 or 8. Default: 5. Note: 1080p quality cannot use duration 8.",
+          "enum": [
+            "5",
+            "8"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "lip_sync_switch": {
+          "default": false,
+          "description": "Enable lip sync with text-to-speech for characters in the video. Default: false.",
+          "title": "Lip Sync",
+          "type": "boolean"
+        },
+        "lip_sync_tts_content": {
+          "description": "Text content for lip sync text-to-speech. Approximately 140 UTF-8 characters max. Only used when lip_sync_switch is enabled.",
+          "title": "Lip Sync TTS Content",
+          "type": "string"
+        },
+        "lip_sync_tts_speaker_id": {
+          "description": "Speaker voice ID for lip sync TTS. Options: auto (automatic selection), or 1-14 for specific voices. Only used when lip_sync_switch is enabled.",
+          "enum": [
+            "auto",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "title": "Lip Sync Speaker",
+          "type": "string"
+        },
+        "motion_mode": {
+          "default": "normal",
+          "description": "Motion intensity. Only normal mode is supported for v5. fast mode is available on v4/v4.5 models only.",
+          "enum": [
+            "normal"
+          ],
+          "title": "Motion Mode",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "description": "Text describing elements to avoid in the generated video. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "quality": {
+          "default": "540p",
+          "description": "Output video resolution quality. Options: 360p, 540p, 720p, 1080p. Default: 540p. Note: 1080p cannot use duration 8.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Range: 1-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "sound_effect_content": {
+          "description": "Description of the desired sound effect to generate. Only used when sound_effect_switch is enabled.",
+          "title": "Sound Effect Content",
+          "type": "string"
+        },
+        "sound_effect_switch": {
+          "default": false,
+          "description": "Enable automatic sound effect generation for the video. Default: false.",
+          "title": "Sound Effect",
+          "type": "boolean"
+        },
+        "style": {
+          "description": "Visual style preset for the video. Options: anime, 3d_animation, clay, comic, cyberpunk. If not set, no style preset is applied.",
+          "enum": [
+            "anime",
+            "3d_animation",
+            "clay",
+            "comic",
+            "cyberpunk"
+          ],
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "quality"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 45
+  },
+  {
+    "id": "2bcfcb77-8820-4139-a4b0-9770f0828fed",
+    "slug": "minimax-hailuo-v2-standard-text-to-video",
+    "branded_slug": "minimax/hailuo-v2/minimax-hailuo-v2-standard-text-to-video",
+    "name": "minimax-hailuo-v2-standard-text-to-video",
+    "title": "Minimax Hailuo V2 | Standard | Text to Video",
+    "description": "Minimax Hailuo V2 Standard Text to Video is a text-to-video model that turns written prompts into realistic, high-quality video content.\n\n",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/opt-new/minimax-hailuo-standard-t2v-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "duration": {
+          "default": 6,
+          "description": "Output video duration in seconds. Default: 6.",
+          "enum": [
+            6,
+            10
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_optimizer": {
+          "default": true,
+          "description": "Enable prompt optimization for better results. Default: true.",
+          "title": "Prompt Optimizer",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 160
+  },
+  {
+    "id": "53c7b61a-9af2-4ef2-aebd-15b64a7ff01c",
+    "slug": "seedance-v1-pro-text-to-video",
+    "branded_slug": "bytedance/seedance-v1/seedance-v1-pro-text-to-video",
+    "name": "seedance-v1-pro-text-to-video",
+    "title": "Seedance V1 | Pro | Text to Video",
+    "description": "Seedance V1 Pro Text to Video is a high-quality text-to-video generation model developed by Bytedance, designed for creating cinematic and visually compelling video content. \n\n",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/opt-new/seedance-v1-pro-t2v-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "description": "Aspect ratio of the output video.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "3:4",
+            "1:1",
+            "9:16",
+            "21:9"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "camera_fixed": {
+          "default": false,
+          "description": "Fix the camera position.",
+          "title": "Camera Fixed",
+          "type": "boolean"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Duration of the output video in seconds (2-12).",
+          "maximum": 12,
+          "minimum": 2,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution.",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. 1 for random.",
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 80
+  },
+  {
+    "id": "ca9d617f-ac67-4a9a-94ed-b1400b01ba76",
+    "slug": "pixverse-v4-5-text-to-video",
+    "branded_slug": "pixverse/pixverse-v4-5/pixverse-v4-5-text-to-video",
+    "name": "pixverse-v4-5-text-to-video",
+    "title": "PixVerse v4.5 | Text to Video",
+    "description": "Turn your imagined scenes into text with pixverse v4 5 text to video; obtain cinema quality video outputs with enhanced lighting and texture details.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pixverse_t2v.webp",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video. Options: 16:9 (widescreen), 4:3, 1:1 (square), 3:4, 9:16 (portrait). Default: 16:9.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "camera_movement": {
+          "description": "Camera movement style for the video. Options include: horizontal_left, horizontal_right, vertical_up, vertical_down, zoom_in, zoom_out, auto_camera, crane_up, quickly_zoom_in, quickly_zoom_out, smooth_zoom_in, camera_rotation, robo_arm, super_dolly_out, whip_pan, hitchcock, left_follow, right_follow, pan_left, pan_right, fix_bg. If not set, no camera movement is applied.",
+          "enum": [
+            "horizontal_left",
+            "horizontal_right",
+            "vertical_up",
+            "vertical_down",
+            "zoom_in",
+            "zoom_out",
+            "auto_camera",
+            "crane_up",
+            "quickly_zoom_in",
+            "quickly_zoom_out",
+            "smooth_zoom_in",
+            "camera_rotation",
+            "robo_arm",
+            "super_dolly_out",
+            "whip_pan",
+            "hitchcock",
+            "left_follow",
+            "right_follow",
+            "pan_left",
+            "pan_right",
+            "fix_bg"
+          ],
+          "title": "Camera Movement",
+          "type": "string"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Duration of the output video in seconds. Options: 5 or 8. Default: 5. Note: 1080p quality cannot use duration 8.",
+          "enum": [
+            "5",
+            "8"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "lip_sync_switch": {
+          "default": false,
+          "description": "Enable lip sync with text-to-speech for characters in the video. Default: false.",
+          "title": "Lip Sync",
+          "type": "boolean"
+        },
+        "lip_sync_tts_content": {
+          "description": "Text content for lip sync text-to-speech. Approximately 140 UTF-8 characters max. Only used when lip_sync_switch is enabled.",
+          "title": "Lip Sync TTS Content",
+          "type": "string"
+        },
+        "lip_sync_tts_speaker_id": {
+          "description": "Speaker voice ID for lip sync TTS. Options: auto (automatic selection), or 1-14 for specific voices. Only used when lip_sync_switch is enabled.",
+          "enum": [
+            "auto",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "title": "Lip Sync Speaker",
+          "type": "string"
+        },
+        "motion_mode": {
+          "default": "normal",
+          "description": "Controls the speed of motion in the video. Options: normal, fast. Default: normal. Fast is only available when duration is 5 and quality is not 1080p.",
+          "enum": [
+            "normal",
+            "fast"
+          ],
+          "title": "Motion Mode",
+          "type": "string"
+        },
+        "negative_prompt": {
+          "description": "Text describing elements to avoid in the generated video. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "quality": {
+          "default": "540p",
+          "description": "Output video resolution quality. Options: 360p, 540p, 720p, 1080p. Default: 540p. Note: 1080p cannot use duration 8 or motion_mode fast.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Range: 1-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "sound_effect_content": {
+          "description": "Description of the desired sound effect to generate. Only used when sound_effect_switch is enabled.",
+          "title": "Sound Effect Content",
+          "type": "string"
+        },
+        "sound_effect_switch": {
+          "default": false,
+          "description": "Enable automatic sound effect generation for the video. Default: false.",
+          "title": "Sound Effect",
+          "type": "boolean"
+        },
+        "style": {
+          "description": "Visual style preset for the video. Options: anime, 3d_animation, clay, comic, cyberpunk. If not set, no style preset is applied.",
+          "enum": [
+            "anime",
+            "3d_animation",
+            "clay",
+            "comic",
+            "cyberpunk"
+          ],
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "quality"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 45
+  },
+  {
+    "id": "2bc6878e-0598-44c0-a535-44820b5b87fd",
+    "slug": "ltx-2-3-text-to-video",
+    "branded_slug": "ltx/ltx-v2-3/ltx-2-3-text-to-video",
+    "name": "ltx-2.3-text-to-video",
+    "title": "Ltx v2.3 | Text to Video",
+    "description": "LTX 2.3 Text-to-Video generates 4K AI video clips up to 20 seconds from text prompts with synced audio, vertical framing, and selectable 24 or 48 FPS.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/d1f970599ea649a9abedc2ee5b490e87.webp",
+    "output_type": "video",
+    "provider_name": "LTX",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video. Default: 16:9.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 6,
+          "description": "Duration of the generated video in seconds. Default: 6.",
+          "enum": [
+            6,
+            8,
+            10
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "fps": {
+          "default": 25,
+          "description": "Frames per second of the generated video. Default: 25.",
+          "enum": [
+            24,
+            25,
+            48,
+            50
+          ],
+          "title": "Frames per Second",
+          "type": "integer"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate audio for the video. Default: true.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text description of the desired video.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "description": "Resolution of the generated video. Default: 1080p.",
+          "enum": [
+            "1080p",
+            "1440p",
+            "2160p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 100
+  },
+  {
+    "id": "488e89cb-799f-41dd-bd03-cefa45d8d7c6",
+    "slug": "kling-o3-standard-text-to-video",
+    "branded_slug": "kling/kling-o3/kling-o3-standard-text-to-video",
+    "name": "kling-o3-standard-text-to-video",
+    "title": "Kling | o3 | Standard | Text to Video",
+    "description": "Generates cinematic AI videos from text prompts using Kling O3 Standard, a faster, cost-efficient option for producing multi-shot clips up to 15 seconds with native audio sync and structured storyboarding.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/kling-o3-standard-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": "8",
+          "description": "Video duration in seconds (3-15s).",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate native audio for the video.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_prompt": {
+          "description": "List of prompts for multi-shot video generation.",
+          "items": {
+            "properties": {
+              "duration": {
+                "description": "Duration of this storyboard in seconds. Must be >= 1 and sum of all must equal total duration.",
+                "enum": [
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15"
+                ],
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Prompt for this storyboard. Max 512 characters.",
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "title": "Multi Prompt",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt for video generation. Required unless multi_prompt is provided.",
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shot_type": {
+          "default": "customize",
+          "description": "The type of multi-shot video generation.",
+          "title": "Shot Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_ids": {
+          "description": "Optional Voice IDs for video generation. Reference voices in your prompt with <<<voice_1>>> and <<<voice_2>>> (maximum 2 voices per task). Get voice IDs from the kling video create-voice endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Voice Ids",
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 250
+  },
+  {
+    "id": "9a094d30-fe9b-41f9-a55b-8d6719f4137e",
+    "slug": "kling-o3-pro-text-to-video",
+    "branded_slug": "kling/kling-o3/kling-o3-pro-text-to-video",
+    "name": "kling-o3-pro-text-to-video",
+    "title": "Kling | o3 | Pro | Text to Video",
+    "description": "Kling O3 generates realistic, high-quality videos with smooth motion and strong visual coherence.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/kling-o3-pro-text-to-video-thumb.webm",
+    "output_type": "video",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "9:16",
+            "1:1",
+            null
+          ],
+          "title": "Aspect Ratio",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": "5",
+          "description": "Video duration in seconds (3-15s).",
+          "enum": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": false,
+          "description": "Whether to generate native audio for the video.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "multi_prompt": {
+          "description": "List of prompts for multi-shot video generation.",
+          "items": {
+            "properties": {
+              "duration": {
+                "default": "5",
+                "description": "Video duration in seconds (3-15s).",
+                "enum": [
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15"
+                ],
+                "title": "Duration",
+                "type": "string"
+              },
+              "prompt": {
+                "description": "Prompt for this storyboard. Max 512 characters.",
+                "maxLength": 512,
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "title": "Multi Prompt",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt for video generation. Required unless multi_prompt is provided.",
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shot_type": {
+          "default": "customize",
+          "description": "The type of multi-shot video generation.",
+          "title": "Shot Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_ids": {
+          "description": "Optional Voice IDs for video generation. Reference voices in your prompt with <<<voice_1>>> and <<<voice_2>>> (maximum 2 voices per task). Get voice IDs from the kling video create-voice endpoint.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Voice Ids",
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 130,
+    "p95": 160
+  },
+  {
+    "id": "368f7472-5c3c-480a-9b4a-8859be882d77",
+    "slug": "pixverse-v5-6-text-to-video",
+    "branded_slug": "pixverse/pixverse-v5-6/pixverse-v5-6-text-to-video",
+    "name": "pixverse-v5.6-text-to-video",
+    "title": "Pixverse v5.6 | Text to Video",
+    "description": "Pixverse v5.6 is a powerful text-to-video model that transforms your prompts into high-quality, cinematic videos.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pixverse-v5-6-text-to-video-thumbnail.webm",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video. Options: 16:9 (widescreen), 4:3, 1:1 (square), 3:4, 9:16 (portrait). Default: 16:9.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Duration of the output video in seconds. Options: 5, 8, or 10. Default: 5. Note: 1080p quality cannot use duration 10.",
+          "enum": [
+            "5",
+            "8",
+            "10"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio_switch": {
+          "default": false,
+          "description": "Enable automatic audio generation for the video. Default: false.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "negative_prompt": {
+          "description": "Text describing elements to avoid in the generated video. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Negative Prompt",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video content. Max 2048 characters.",
+          "maxLength": 2048,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "quality": {
+          "default": "720p",
+          "description": "Output video resolution quality. Options: 360p, 540p, 720p, 1080p. Default: 720p. Note: 1080p cannot use duration 10.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Video resolution. Alias for quality. 720p is recommended for most use cases.",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducible results. Range: 1-2147483647. If not provided, a random seed is chosen.",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "style": {
+          "description": "Visual style preset for the video. Options: anime, 3d_animation, clay, comic, cyberpunk. If not set, no style preset is applied.",
+          "enum": [
+            "anime",
+            "3d_animation",
+            "clay",
+            "comic",
+            "cyberpunk"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "thinking_type": {
+          "default": "auto",
+          "description": "Controls the thinking/reasoning mode for video generation. Options: enabled (always use thinking), disabled (never use thinking), auto (model decides). Default: auto.",
+          "enum": [
+            "enabled",
+            "disabled",
+            "auto"
+          ],
+          "title": "Thinking Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "aspect_ratio",
+        "duration",
+        "quality"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 100
+  },
+  {
+    "id": "e0fcb0f5-49b6-4b72-a139-abb36dcd00f0",
+    "slug": "xai-grok-imagine-text-to-video",
+    "branded_slug": "xai/grok-imagine/xai-grok-imagine-text-to-video",
+    "name": "xai-grok-imagine-text-to-video",
+    "title": "XAI | Grok Imagine | Text to Video",
+    "description": "Create high-quality videos with synchronized audio directly from text prompts using the Grok Imagine Video model.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/xai-grok-imagine-video-text-to-video-thumbnail.webp",
+    "output_type": "video",
+    "provider_name": "xAI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "3:2",
+            "1:1",
+            "2:3",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 6,
+          "description": "Duration of the generated video in seconds (1-15).",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            null
+          ],
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Duration",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Generate audio track for the video.",
+          "title": "Generate Audio",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt describing the video to generate.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution.",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 50,
+    "p95": 130
+  },
+  {
+    "id": "5b9fdadc-3465-4fe1-a4da-767aea4d488a",
+    "slug": "magi-2-text-to-video",
+    "branded_slug": "sand-ai/magi-2/magi-2-text-to-video",
+    "name": "MAGI-2 Text to Video",
+    "title": "MAGI-2 Text to Video",
+    "description": "MAGI-2 Text to Video generates 1080p clips from text prompts with optional sound. Create 4–30 second clips for storyboards, concept tests, and short-form video.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/192a807f5442494cb69a51328a93aeb9.png",
+    "output_type": "video",
+    "provider_name": "Sand AI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the output video.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Video duration in seconds (4-30).",
+          "enum": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Generate sound for the video.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text description of the video to generate.",
+          "maxLength": 15000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Seed for reproducible results.",
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "74390ecd-b36a-4803-bc89-6d06ca9b2e2b",
+    "slug": "bytedance-seedance-2-5-flash-text-to-video",
+    "branded_slug": "bytedance/seedance-2-5/bytedance-seedance-2-5-flash-text-to-video",
+    "name": "bytedance-seedance-2.5-flash-text-to-video",
+    "title": "Bytedance | Seedance 2.5 Flash | Text to Video",
+    "description": "Seedance 2.5 Flash Text to Video generates videos from prompts with optional audio. Create social clips, ads and story concepts in 480p or 720p.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/507af7587abb468597f4b339162f8158.png",
+    "output_type": "video",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "auto",
+          "description": "Aspect ratio of the generated video. auto (default) maps to BytePlus adaptive selection and lets the model choose from the prompt. 16:9 landscape, 9:16 portrait/vertical, 1:1 square, 21:9 ultrawide cinematic, 4:3 and 3:4 classic.",
+          "enum": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": "auto",
+          "description": "Video duration in seconds. Seedance 2.5 Flash supports 4 to 30 seconds, or auto (default) to let the model pick the best length from the prompt. Longer durations consume more tokens and cost proportionally more.",
+          "enum": [
+            "auto",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether the model generates synchronized audio (voice, sound effects, ambient sound, background music) matched to the visuals. true (default) produces an audio video; false produces a silent video. The cost is the same either way.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the video to generate. Recommended under 1000 words. English always supported; Seedance 2.5 Flash also supports Spanish, Indonesian, Portuguese, Japanese, Malay, Thai, Arabic, Vietnamese and Korean. Put spoken lines in double quotes for best speech results.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output resolution. 480p for faster/cheaper generation, 720p (default) for balanced quality. Higher resolutions consume more tokens and cost proportionally more.",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 150,
+    "p95": 150
+  },
+  {
+    "id": "e367c918-3d12-49be-aa4e-cbfbb64186fd",
+    "slug": "minimax-official-h3-max-text-to-video",
+    "branded_slug": "minimax/minimax-h3/minimax-official-h3-max-text-to-video",
+    "name": "minimax-official-h3-max-text-to-video",
+    "title": "MiniMax Official | H3 Max | Text to Video",
+    "description": "MiniMax H3 Max generates short videos from text prompts at 480P or 768P. Create 5–15 second clips for storyboards, social content and concept exploration.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/9731b956ae864be3991af6493cc6812d.webp",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "default": 5,
+          "description": "Duration of the generated video in seconds. MiniMax H3 Max supports 5-15 seconds.",
+          "maximum": 15,
+          "minimum": 5,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text prompt describing the video.",
+          "maxLength": 7000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_expansion_mode": {
+          "default": "balanced",
+          "description": "How much MiniMax expands the prompt before generation. balanced is the default; quality prioritizes expansion quality; disabled sends the prompt as written.",
+          "enum": [
+            "disabled",
+            "balanced",
+            "quality"
+          ],
+          "title": "Prompt Expansion",
+          "type": "string"
+        },
+        "ratio": {
+          "default": "16:9",
+          "description": "Output aspect ratio for text-to-video generation.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "768P",
+          "description": "Resolution of the generated video.",
+          "enum": [
+            "480P",
+            "768P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "81160d55-7fb1-48ab-8802-5ff679d79752",
+    "slug": "google-gemini-omni-1-2-flash-text-to-video",
+    "branded_slug": "google/gemini-omni-flash/google-gemini-omni-1-2-flash-text-to-video",
+    "name": "google-gemini-omni-1-2-flash-text-to-video",
+    "title": "Google | Gemini Omni 1.2 Flash | Text to Video",
+    "description": "Gemini Omni 1.2 Flash Text to Video turns prompts into videos with synchronized audio. Create 3-15 second landscape or portrait clips for creative workflows.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/3713c685de9545bb81ee676670860054.png",
+    "output_type": "video",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Output video aspect ratio. 16:9 is landscape; 9:16 is portrait.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "description": "Optional output video length, 3-15 seconds. If omitted, the model chooses a length based on the prompt.",
+          "enum": [
+            "3s",
+            "4s",
+            "5s",
+            "6s",
+            "7s",
+            "8s",
+            "9s",
+            "10s",
+            "11s",
+            "12s",
+            "13s",
+            "14s",
+            "15s"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text description guiding the video. Describe the scene, motion, camera work, dialogue, sound effects, or ambient audio. Gemini Omni 1.2 Flash generates synchronized audio with video. Max 20000 characters.",
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution. Gemini Omni 1.2 Flash supports 360p, 720p, 1080p, and 4k. Defaults to 720p if omitted.",
+          "enum": [
+            "360p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 50
+  },
+  {
+    "id": "bb66c3f5-89f9-4d8b-a35b-370e2a13119c",
+    "slug": "heygen-video-1-text-to-video",
+    "branded_slug": "heygen/heygen/heygen-video-1-text-to-video",
+    "name": "heygen-video-1-text-to-video",
+    "title": "HeyGen Video 1 | Text to Video",
+    "description": "HeyGen Video 1 Text to Video generates short videos with sound from written prompts, with selectable duration, resolution and aspect ratio for creative projects.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/7cc4c5f8d72b45fe812bb4909df8f4cb.png",
+    "output_type": "video",
+    "provider_name": "HeyGEN",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Output video duration in seconds.",
+          "maximum": 15,
+          "minimum": 5,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Describe the video to generate.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_enhancement": {
+          "default": "quality",
+          "description": "How the prompt is expanded before generation: turbo (fastest), quality (balanced), ultraquality (highest quality, slowest) or disabled (prompt used exactly as written).",
+          "enum": [
+            "turbo",
+            "quality",
+            "ultraquality",
+            "disabled"
+          ],
+          "title": "Prompt Enhancement",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "768p",
+          "enum": [
+            "480p",
+            "768p",
+            "2K"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Optional generation seed; determinism is not guaranteed.",
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "511cc48c-a0c0-49f3-9135-dcc20ba18a9e",
+    "slug": "minimax-h3-lite-text-to-video",
+    "branded_slug": "minimax/minimax-h3/minimax-h3-lite-text-to-video",
+    "name": "MiniMax H3 Lite | Text to Video",
+    "title": "MiniMax H3 Lite | Text to Video",
+    "description": "MiniMax H3 Lite | Text to Video generates 4–15 second clips from prompts for creators developing social videos, campaign concepts and storyboards.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/9bde53aca1954a10ab6425445f4c89bd.png",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "duration": {
+          "default": 5,
+          "description": "Output video duration in seconds. Billing is based on this duration.",
+          "maximum": 15,
+          "minimum": 4,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Describe the video to generate, up to 7000 characters.",
+          "maxLength": 7000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "ratio": {
+          "default": "16:9",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "768P",
+          "enum": [
+            "480P",
+            "768P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "61bcc0b2-6f9c-4f4f-9ea7-52b3dc63860e",
+    "slug": "minimax-h3-highspeed-text-to-video",
+    "branded_slug": "minimax/minimax-h3/minimax-h3-highspeed-text-to-video",
+    "name": "MiniMax H3 Highspeed | Text to Video",
+    "title": "MiniMax H3 Highspeed | Text to Video",
+    "description": "MiniMax H3 Highspeed | Text to Video generates 4–15 second clips from prompts for creators making social videos, campaign concepts and storyboards.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/bbd8285078294ac6adf91ee0a8fd7aa5.png",
+    "output_type": "video",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "duration": {
+          "default": 5,
+          "description": "Output video duration in seconds. Billing is based on this duration.",
+          "maximum": 15,
+          "minimum": 4,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Describe the video to generate, up to 7000 characters.",
+          "maxLength": 7000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "ratio": {
+          "default": "16:9",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "768P",
+          "enum": [
+            "768P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "069b70d3-8fd7-416d-8ac9-f3dfcf8af9f0",
+    "slug": "flux-3-max-text-to-video",
+    "branded_slug": "black-forest-labs/flux-3/flux-3-max-text-to-video",
+    "name": "FLUX 3 Max Text to Video",
+    "title": "FLUX 3 Max Text to Video",
+    "description": "FLUX 3 Max Text-to-Video turns text prompts into 720p or 1080p videos with optional audio. Create 5–20-second clips for stories, concepts, and social media.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/fe130ca18ec643c0b9e3abd81d30a432.png",
+    "output_type": "video",
+    "provider_name": "Black Forest Labs",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "auto",
+          "description": "Aspect ratio of the generated video. `auto` uses 16:9 for text prompts and follows the first image otherwise.",
+          "enum": [
+            "auto",
+            "21:9",
+            "2:1",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Duration of the generated video in seconds.",
+          "enum": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate audio for the video.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "The text prompt describing the video you want to generate.",
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "reasoning_level": {
+          "default": "high",
+          "description": "How much effort the harness spends reasoning about the given prompt. Higher reasoning effort means slower generation time.",
+          "enum": [
+            "low",
+            "high"
+          ],
+          "title": "Reasoning Level",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Resolution of the generated video.",
+          "enum": [
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "The seed to use for the generation. Random when not provided.",
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "27059680-800a-4691-baf5-7f4d5a3a29e5",
+    "slug": "xai-grok-imagine-video-1-5-lite-text-to-video",
+    "branded_slug": "xai/grok-imagine/xai-grok-imagine-video-1-5-lite-text-to-video",
+    "name": "Grok Imagine Video 1.5 Lite – Text to Video",
+    "title": "Grok Imagine Video 1.5 Lite – Text to Video",
+    "description": "Grok Imagine Video 1.5 Lite generates video from text prompts for visual storytelling. Turn scene ideas into short clips for creative projects and content.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/9408f99107324dcdb6e67a227be289a5.png",
+    "output_type": "video",
+    "provider_name": "xAI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "4:3",
+            "3:2",
+            "1:1",
+            "2:3",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 6,
+          "description": "Duration of the generated video in seconds (1-15).",
+          "maximum": 15,
+          "minimum": 1,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Generate audio track for the video.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the video to generate.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "480p",
+          "description": "Output video resolution.",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "8573af77-a1d0-4bdc-8ce1-797b8af26967",
+    "slug": "koix-video-pro-text-to-video",
+    "branded_slug": "koix/koix/koix-video-pro-text-to-video",
+    "name": "koix-video-pro-text-to-video",
+    "title": "KoiX Video Pro | Text to Video",
+    "description": "KoiX Video Pro | Text to Video generates short videos with original sound from written prompts, giving creators length, resolution and framing controls.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/f7fb4c18de9645859598460cf064bc08.png",
+    "output_type": "video",
+    "provider_name": "KoiX",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "default": 5,
+          "enum": [
+            5,
+            10,
+            15
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "orientation": {
+          "default": "landscape",
+          "enum": [
+            "landscape",
+            "portrait"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": 720,
+          "enum": [
+            480,
+            720,
+            1080
+          ],
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    }
+  },
+  {
+    "id": "79db8055-36e9-4a27-805e-0365927f25c4",
+    "slug": "minimax-h3-max-turbo-text-to-video",
+    "branded_slug": "fal/minimax-h3-max/minimax-h3-max-turbo-text-to-video",
+    "name": "minimax-h3-max-turbo-text-to-video",
+    "title": "MiniMax | H3 | Max | Turbo | Text to Video",
+    "description": "H3 Max Turbo Text-to-Video creates prompt-led AI video clips with duration, aspect ratio, and resolution controls for creative workflows.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/cbe178b36bbb4e96bf36a4ce90c668f6.png",
+    "output_type": "video",
+    "provider_name": "fal",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video. Default: 16:9.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Output video duration in seconds. Default: 5.",
+          "maximum": 15,
+          "minimum": 5,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "description": "Enable fal's safety checker. Default: true.",
+          "title": "Enable Safety Checker",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt for video generation.",
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_expansion_mode": {
+          "default": "balanced",
+          "description": "How much effort to spend rewriting the prompt before generation. Default: balanced.",
+          "enum": [
+            "disabled",
+            "balanced",
+            "quality"
+          ],
+          "title": "Prompt Expansion Mode",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "768P",
+          "description": "Native generation resolution of the video. Default: 768P.",
+          "enum": [
+            "480P",
+            "768P",
+            "1080P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Optional random seed. A random seed is selected when omitted.",
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt",
+        "prompt_expansion_mode"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 300
+  },
+  {
+    "id": "fb7d1082-0a42-4f25-9258-f713cbba12b5",
+    "slug": "google-gemini-omni-1-1-flash-text-to-video",
+    "branded_slug": "google/gemini-omni-flash/google-gemini-omni-1-1-flash-text-to-video",
+    "name": "google-gemini-omni-1-1-flash-text-to-video",
+    "title": "Google | Gemini Omni 1.1 Flash | Text to Video",
+    "description": "Gemini Omni 1.1 Flash Text-to-Video animates a source image into a short AI video with prompt-guided motion, synchronized audio, portrait or landscape framing, and selectable resolution up to 4k.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/f636a67b957744c39791c81b79b84d78.webp",
+    "output_type": "video",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Output video aspect ratio. 16:9 is landscape; 9:16 is portrait.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "description": "Optional output video length, 3-10 seconds. If omitted, the model chooses a length based on the prompt.",
+          "enum": [
+            "3s",
+            "4s",
+            "5s",
+            "6s",
+            "7s",
+            "8s",
+            "9s",
+            "10s"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text description guiding the video. Describe the scene, motion, camera work, dialogue, sound effects, or ambient audio. Gemini Omni 1.1 Flash generates synchronized audio with video. Max 20000 characters.",
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution. Gemini Omni 1.1 Flash supports 360p, 720p, 1080p, and 4k. Defaults to 720p if omitted.",
+          "enum": [
+            "360p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 75
+  },
+  {
+    "id": "1c1b6256-52bc-4e7b-90f7-20719a2217f3",
+    "slug": "minimax-h3-max-text-to-video",
+    "branded_slug": "fal/minimax-h3-max/minimax-h3-max-text-to-video",
+    "name": "minimax-h3-max-text-to-video",
+    "title": "MiniMax | H3 | Max | Text to Video",
+    "description": "MiniMax H3 Max Text to Video generates prompt-based videos with duration, resolution, aspect ratio, and prompt expansion controls for creative production.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/9731b956ae864be3991af6493cc6812d.webp",
+    "output_type": "video",
+    "provider_name": "fal",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video. Default: 16:9.",
+          "enum": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "duration": {
+          "default": 5,
+          "description": "Output video duration in seconds. Default: 5.",
+          "maximum": 15,
+          "minimum": 5,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "enable_safety_checker": {
+          "default": true,
+          "description": "Enable provider safety checking. Default: true.",
+          "title": "Enable Safety Checker",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_expansion_mode": {
+          "default": "balanced",
+          "description": "Prompt rewriting mode before generation. Default: balanced.",
+          "enum": [
+            "disabled",
+            "balanced",
+            "quality"
+          ],
+          "title": "Prompt Expansion Mode",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "768P",
+          "description": "Native generation resolution. Default: 768P.",
+          "enum": [
+            "480P",
+            "768P",
+            "1080P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed. A random seed is selected when omitted.",
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "prompt",
+        "prompt_expansion_mode"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 60
+  },
+  {
+    "id": "e6730e44-45cf-47b9-81e7-9d7c6c575783",
+    "slug": "alibaba-wan-3-0-prime-text-to-video",
+    "branded_slug": "alibaba/wan-3-0/alibaba-wan-3-0-prime-text-to-video",
+    "name": "alibaba-wan-3-0-prime-text-to-video",
+    "title": "Alibaba | Wan | 3.0 | Prime | Text to Video",
+    "description": "Alibaba Wan 3.0 Prime Text-to-Video generates prompt-led AI video with aspect ratio, audio, seed, duration, and 480P-1080P output video controls.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/391b346dc17d47819d34e5e8cf70d4ce.png",
+    "output_type": "video",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "default": true,
+          "description": "Whether to generate an audio track for the output video.",
+          "title": "Audio",
+          "type": "boolean"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Generated video duration. Select Auto to let the model determine the duration automatically.",
+          "enum": [
+            "auto",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          "enumNames": [
+            "Auto",
+            "2 seconds",
+            "3 seconds",
+            "4 seconds",
+            "5 seconds",
+            "6 seconds",
+            "7 seconds",
+            "8 seconds",
+            "9 seconds",
+            "10 seconds",
+            "11 seconds",
+            "12 seconds",
+            "13 seconds",
+            "14 seconds",
+            "15 seconds",
+            "16 seconds",
+            "17 seconds",
+            "18 seconds",
+            "19 seconds",
+            "20 seconds",
+            "21 seconds",
+            "22 seconds",
+            "23 seconds",
+            "24 seconds",
+            "25 seconds",
+            "26 seconds",
+            "27 seconds",
+            "28 seconds",
+            "29 seconds",
+            "30 seconds"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_extend": {
+          "default": true,
+          "description": "Enable automatic prompt rewriting. Enabled by default. Disabling it may reduce latency but can reduce generation quality.",
+          "title": "Prompt Extend",
+          "type": "boolean"
+        },
+        "ratio": {
+          "default": "adaptive",
+          "description": "Output video aspect ratio. Select adaptive to let the model choose a suitable ratio based on the prompt.",
+          "enum": [
+            "adaptive",
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080P",
+          "description": "Output video resolution.",
+          "enum": [
+            "480P",
+            "720P",
+            "1080P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. The same seed may produce similar, but not identical, results.",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 200
+  },
+  {
+    "id": "59e0b390-1648-429c-82d9-4856de1f8c3b",
+    "slug": "alibaba-wan-3-0-text-to-video",
+    "branded_slug": "alibaba/wan-3-0/alibaba-wan-3-0-text-to-video",
+    "name": "alibaba-wan-3-0-text-to-video",
+    "title": "Alibaba | Wan | 3.0 | Text to Video",
+    "description": "Alibaba Wan 3.0 Text-to-Video generates AI video from prompts with duration, aspect ratio, audio, seed, and 480P-1080P output controls for teams.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/cfebe31aa8564a1b9792a6918c8ae811.png",
+    "output_type": "video",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "default": true,
+          "description": "Whether to generate an audio track for the output video.",
+          "title": "Audio",
+          "type": "boolean"
+        },
+        "duration": {
+          "default": "5",
+          "description": "Generated video duration. Select Auto to let the model determine the duration automatically.",
+          "enum": [
+            "auto",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          "enumNames": [
+            "Auto",
+            "2 seconds",
+            "3 seconds",
+            "4 seconds",
+            "5 seconds",
+            "6 seconds",
+            "7 seconds",
+            "8 seconds",
+            "9 seconds",
+            "10 seconds",
+            "11 seconds",
+            "12 seconds",
+            "13 seconds",
+            "14 seconds",
+            "15 seconds",
+            "16 seconds",
+            "17 seconds",
+            "18 seconds",
+            "19 seconds",
+            "20 seconds",
+            "21 seconds",
+            "22 seconds",
+            "23 seconds",
+            "24 seconds",
+            "25 seconds",
+            "26 seconds",
+            "27 seconds",
+            "28 seconds",
+            "29 seconds",
+            "30 seconds"
+          ],
+          "title": "Duration",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Text prompt describing the desired video.",
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "prompt_extend": {
+          "default": true,
+          "description": "Enable automatic prompt rewriting. Enabled by default. Disabling it may reduce latency but can reduce generation quality.",
+          "title": "Prompt Extend",
+          "type": "boolean"
+        },
+        "ratio": {
+          "default": "adaptive",
+          "description": "Output video aspect ratio. Select adaptive to let the model choose a suitable ratio based on the prompt.",
+          "enum": [
+            "adaptive",
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080P",
+          "description": "Output video resolution.",
+          "enum": [
+            "480P",
+            "720P",
+            "1080P"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Random seed for reproducibility. The same seed may produce similar, but not identical, results.",
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 200
+  },
+  {
+    "id": "a71df9d7-ef95-4d7e-8fa2-5bb8f5be26ca",
+    "slug": "ltx-2-5-text-to-video-fast",
+    "branded_slug": "ltx/ltx-v2-5/ltx-2-5-text-to-video-fast",
+    "name": "ltx-2.5-text-to-video-fast",
+    "title": "Ltx v2.5 | Text to Video | Fast",
+    "description": "LTX 2.5 Text-to-Video Fast generates video from text prompts with synchronized audio, flexible duration, and up to 4K output.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/f6390db0c09e435088efeb12a43652fa.webp",
+    "output_type": "video",
+    "provider_name": "LTX",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "16:9",
+          "description": "Aspect ratio of the generated video.",
+          "enum": [
+            "16:9",
+            "9:16"
+          ],
+          "title": "Aspect Ratio",
+          "type": "string"
+        },
+        "camera_motion": {
+          "description": "Optional camera motion applied to the generated video.",
+          "enum": [
+            "dolly_in",
+            "dolly_out",
+            "dolly_left",
+            "dolly_right",
+            "jib_up",
+            "jib_down",
+            "static",
+            "focus_shift",
+            null
+          ],
+          "title": "Camera Motion",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "duration": {
+          "default": 6,
+          "description": "Duration of the generated video in seconds.",
+          "enum": [
+            6,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20
+          ],
+          "title": "Duration",
+          "type": "integer"
+        },
+        "fps": {
+          "default": 25,
+          "description": "Frames per second of the generated video.",
+          "enum": [
+            24,
+            25,
+            48,
+            50
+          ],
+          "title": "Frames Per Second",
+          "type": "integer"
+        },
+        "generate_audio": {
+          "default": true,
+          "description": "Whether to generate audio for the video.",
+          "title": "Generate Audio",
+          "type": "boolean"
+        },
+        "prompt": {
+          "description": "Text prompt describing the generated video.",
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "description": "Output video resolution.",
+          "enum": [
+            "720p",
+            "1080p",
+            "1440p",
+            "2160p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-video",
+      "Name": "Text to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 7,
+      "ModelCount": 0
+    },
+    "p50": 60
+  }
+]
