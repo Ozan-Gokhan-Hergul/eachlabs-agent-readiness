@@ -22,8 +22,10 @@ const PROTO_DIR = "evals/runs-proto";
 
 export async function scoreFolder(dir: string, tasks: TaskFile, catalog: ReadonlySet<string>): Promise<{ setup: Setup; runs: RunMeta[]; scores: Score[] }> {
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md") : [];
-  const setup: Setup = files.includes("_setup.md")
-    ? { file: `${dir}/_setup.md`, frontmatter: parseFrontmatter(await readFile(path.join(dir, "_setup.md"), "utf8")).frontmatter }
+  // The prototype guide says `_setup.md`; the template is named `_setup-proto.md`, and either may be saved.
+  const setupName = ["_setup.md", "_setup-proto.md"].find((f) => files.includes(f));
+  const setup: Setup = setupName
+    ? { file: `${dir}/${setupName}`, frontmatter: parseFrontmatter(await readFile(path.join(dir, setupName), "utf8")).frontmatter }
     : { file: null, frontmatter: {} };
 
   const known = new Set(tasks.tasks.map((t) => t.id));
