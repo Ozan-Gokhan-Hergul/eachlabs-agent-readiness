@@ -138,7 +138,7 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
     - Scope change: one small read-only prototype MCP server is now in scope, as a proposal in working form (`CLAUDE.md`, `docs/PROJECT.md` part C2).
 - Housekeeping:
     - `evals/runs/*` and `_setup.md` committed as Ozan left them. The only edit is the one Ozan asked for: in `_setup.md`, "Changes during the runs" now links the follow-up file.
-    - `evals/templates/preamble.txt`: Ozan's uncommitted edit (a post-run tool-list question) was removed. The file is back to the version committed in Session 03 (ff518d3, identical to the preamble in `RUN_GUIDE.md`). The preamble is not in the pre-registration commit 669df10, which froze only `tasks.json`. The question moved to `evals/templates/followup-toollist.txt`, which is referenced in `RUN_GUIDE.md` (a new "Follow-up" step) and `_setup.md`. It was sent as a separate message after the final answer was copied, from K3 onwards.
+    - `evals/templates/preamble.txt`: Ozan's uncommitted edit (a post-run tool-list question) was removed. The file is back to the version committed in Session 03 (e1bd19f, identical to the preamble in `RUN_GUIDE.md`). The preamble is not in the pre-registration commit e58d16c, which froze only `tasks.json`. The question moved to `evals/templates/followup-toollist.txt`, which is referenced in `RUN_GUIDE.md` (a new "Follow-up" step) and `_setup.md`. It was sent as a separate message after the final answer was copied, from K3 onwards.
     - `npm run eval:score` was run once and the report committed: **pass 6, needs_review 1 (K3), not_run 8**, fail 0, format_fail 0. Later re-runs that changed only the timestamp were reverted. `REPORT.md` not written yet.
     - `npm run eval:truth`: no drift, so the frozen answers still match the snapshot. Its output file was reverted (timestamp only).
 - `src/find-models-mcp/` (stdio, `@modelcontextprotocol/sdk` 1.32.2 and `zod` 4, the first runtime dependencies; the SDK needs zod for tool schemas):
@@ -159,3 +159,9 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
 - Findings from the runs: new F-034 to F-039. F-011 updated with Ozan's timed setup (360 s; the dashboard path only partly works). `search_models_returns_cost` is now answered: 12 of the 13 saved responses carry `cost` on every entry; one (the setup query) has none (F-037).
 - Tests: 126 vitest cases (89 before). `tsc --noEmit` is clean.
 - No paid or authenticated calls, and no each::labs requests at all. `docs/BUDGET.md` is unchanged.
+
+### Session 04b, 2026-11-28: commit author identity
+
+- Rewrote the author and committer email on every commit in all branches from a former work address to `ozan@ozanhergul.com.tr`, so GitHub attributes the commits to the FSOzan account. All branches were force-pushed; every commit hash changed.
+- Updated the two commit hashes quoted in the Session 04 log above (`ff518d3` → `e1bd19f`, `669df10` → `e58d16c`).
+- No code, findings or budget changes. Next task is unchanged.
