@@ -158,11 +158,21 @@ export function priceFor(m: SlimModel, spec: CostSpec): Price {
   // usage_based models carry min/max; fixed models carry only `amount` (min/max null).
   const rate = c.min ?? c.amount;
   if (rate === null || !Number.isFinite(rate)) return { kind: "unpriceable", reason: "no `cost.min` or `cost.amount`" };
+  return priceAtRate(rate, c.unit, spec);
+}
+
+/**
+ * Turn one listed rate in `unit` into the price of one output as `spec` defines it.
+ * Shared by the eval ground truth (lowest rate) and the find-models prototype (lowest, highest
+ * and matched rows), so both price the same way.
+ */
+export function priceAtRate(rate: number, unit: string, spec: CostSpec): Price {
+  if (UNPRICEABLE_UNITS.has(unit)) return { kind: "unpriceable", reason: `priced per ${unit}` };
   const r = (usd: number, basis: string): Price => ({ kind: "priced", usd: round6(usd), basis });
-  switch (c.unit) {
+  switch (unit) {
     case "execution":
     case "generation":
-      return r(rate, `${rate} per ${c.unit}, 1 ${c.unit}`);
+      return r(rate, `${rate} per ${unit}, 1 ${unit}`);
     case "image":
       return spec.per === "image" ? r(rate, `${rate} per image × 1`) : { kind: "unpriceable", reason: "priced per image, task asks for a clip" };
     case "second":
@@ -170,7 +180,7 @@ export function priceFor(m: SlimModel, spec: CostSpec): Price {
     case "minute":
       return spec.per === "clip" && spec.seconds ? r((rate * spec.seconds) / 60, `${rate} per minute × ${spec.seconds}/60`) : { kind: "unpriceable", reason: "priced per minute, task has no length" };
     default:
-      return { kind: "unpriceable", reason: `priced per ${c.unit}` };
+      return { kind: "unpriceable", reason: `priced per ${unit}` };
   }
 }
 
