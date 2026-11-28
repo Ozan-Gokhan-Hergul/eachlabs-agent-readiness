@@ -1,0 +1,10 @@
+{
+  "name": "find-models-proto",
+  "version": "0.1.0",
+  "description": "Prototype each::labs model-discovery tools (find_models, get_model_details). Read-only, reads the committed catalog snapshot reports/model-catalog-slim.json, no API key, no network, no paid calls. Part of an independent review; not affiliated with each::labs.",
+  "author": {
+    "name": "Ozan Hergül"
+  },
+  "repository": "https://github.com/Ozan-Gokhan-Hergul/eachlabs-agent-readiness",
+  "keywords": ["mcp", "prototype", "model-discovery"]
+}

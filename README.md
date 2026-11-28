@@ -78,7 +78,7 @@ It also reads the prototype runs in `evals/runs-proto/` and writes [`reports/eva
 - `get_model_details`: required inputs, the options that matter and all cost rows. An unknown slug gets close suggestions.
 - Every invalid argument returns an error that lists the valid values.
 
-`npm run proto:smoke` starts the server as an MCP client would, lists its tools and calls `find_models` once. To connect it to Claude for Windows, see [`evals/RUN_GUIDE_PROTO.md`](evals/RUN_GUIDE_PROTO.md).
+`npm run proto:smoke` starts the server as an MCP client would, lists its tools and calls `find_models` once. To connect it to Claude for Windows, add this repo folder as a local plugin marketplace (`.claude-plugin/marketplace.json`, plugin `plugins/find-models-proto/`, whose `.mcp.json` holds absolute paths for this machine); see [`evals/RUN_GUIDE_PROTO.md`](evals/RUN_GUIDE_PROTO.md).
 
 ### Tests
 

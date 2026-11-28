@@ -39,47 +39,52 @@ OK
 
 If it does not end with `OK`, stop here and tell the development session.
 
-## Step 1: register the server in Claude for Windows
+## Step 1: add the prototype as a local plugin
 
-1. **Find the two absolute paths** the config needs:
+Chats in Claude for Windows (checked with 6.28899.6, installed from the Microsoft Store) run on the Claude Code engine: they take plugins from **Customize > Plugins**, support `/mcp`, and keep their state under `C:\Users\ozang\.claude\`. This client has no **Settings > Developer** menu and no `claude_desktop_config.json` to edit, so the prototype ships the same way each::labs ships its MCP: as a plugin in a marketplace.
 
-   ```powershell
-   (Get-Command node).Source
+The repo already holds what is needed:
+
+| File | What it does |
+|---|---|
+| [`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) | Marketplace `eachlabs-agent-readiness` with one plugin, `find-models-proto`. |
+| [`plugins/find-models-proto/.claude-plugin/plugin.json`](../plugins/find-models-proto/.claude-plugin/plugin.json) | The plugin manifest. |
+| [`plugins/find-models-proto/.mcp.json`](../plugins/find-models-proto/.mcp.json) | Registers the stdio server `eachlabs-find-models-proto`. |
+
+`.mcp.json` runs the same command line as `npm run proto:smoke`, with absolute paths:
+
+```text
+C:\nvm4w\nodejs\node.exe
+  D:\OzanHergulWS\demos\eachlabs-agent-readiness\node_modules\tsx\dist\cli.mjs
+  D:\OzanHergulWS\demos\eachlabs-agent-readiness\src\find-models-mcp\index.ts
+```
+
+The paths are absolute on purpose: installing a plugin copies its folder into `~\.claude\plugins\cache\`, so a relative path would point into the copy, which has no `node_modules`. The server still runs from this repo checkout, so `npm install` (step 0) must have been run here. If node or the repo is somewhere else on your machine, change the three paths in `.mcp.json` before adding the marketplace (check node with `(Get-Command node).Source`).
+
+1. In Claude for Windows, open **Customize > Plugins > Add marketplace**.
+2. Type the repo folder (the folder that contains `.claude-plugin\`):
+
+   ```text
+   D:\OzanHergulWS\demos\eachlabs-agent-readiness
    ```
 
-   On this machine that is `C:\nvm4w\nodejs\node.exe`. The repo is `D:\OzanHergulWS\demos\eachlabs-agent-readiness`. If either differs, change it in the JSON below.
+   **Fallback**, only if the client refuses a local folder: `Ozan-Gokhan-Hergul/eachlabs-agent-readiness`. The repo is private, so this works only if the client can use your GitHub sign-in (git credentials) to clone it. It installs the same files; the server still runs from the local checkout above.
+3. The marketplace `eachlabs-agent-readiness` appears with one plugin, **find-models-proto**. Install it and make sure it is enabled.
+4. Start a **new chat** (plugins and their MCP servers load when a chat starts). If the client offers to restart or reload plugins, do that.
 
-2. **Open the config file.** In Claude for Windows: **Settings > Developer > Edit Config**. This opens `claude_desktop_config.json` in its folder (usually `%APPDATA%\Claude\`). Use this button rather than guessing the path: the folder can differ between installs.
-
-3. **Add the server.** Keep any existing keys. If there is already an `mcpServers` object, add only the `eachlabs-find-models-proto` entry to it. Backslashes are doubled because this is JSON:
-
-   ```json
-   {
-     "mcpServers": {
-       "eachlabs-find-models-proto": {
-         "command": "C:\\nvm4w\\nodejs\\node.exe",
-         "args": [
-           "D:\\OzanHergulWS\\demos\\eachlabs-agent-readiness\\node_modules\\tsx\\dist\\cli.mjs",
-           "D:\\OzanHergulWS\\demos\\eachlabs-agent-readiness\\src\\find-models-mcp\\index.ts"
-         ]
-       }
-     }
-   }
-   ```
-
-   This is the same command line `npm run proto:smoke` uses. Node runs the repo's own `tsx`, so there is no build step, no `npx` and no network access. The server finds the snapshot from its own location, so the working directory doesn't matter.
-
-4. **Restart Claude fully.** Closing the window isn't enough: quit from the system tray icon, then start it again.
+If you change a file in `plugins/` later, update the marketplace in the same Plugins screen (or remove and add it again): the installed copy does not follow the repo.
 
 ## Step 2: switch the each::labs plugin OFF
 
-In **Customize > Plugins** (where you added it in step 0 of the main guide), turn the each::labs plugin off, or disable its connector. Don't uninstall it: it is needed for any later plugin runs. If the client shows connectors per chat (the tools or "+" menu in the chat box), check there as well.
+In **Customize > Plugins**, turn the each::labs plugin off. Don't uninstall it: it is needed for any later plugin runs. Make sure **find-models-proto** stays on. Then start a **new chat** again, so that neither change is half-applied.
 
 ## Step 3: check that it loaded (and nothing else did)
 
-1. **Settings > Developer** lists `eachlabs-find-models-proto`. Its status should say running, not failed.
-2. Open a **new chat**. In the chat's tools/connectors menu, `eachlabs-find-models-proto` is listed with 2 tools, `find_models` and `get_model_details`. **No each::labs plugin tools are listed**: no `search_models`, `run_model` or `get_model_schema`, and none of the each::labs skills are offered.
-3. If the server shows as failed, read its log: in the same folder as the config, `logs\mcp-server-eachlabs-find-models-proto.log`. A healthy start contains `eachlabs-find-models-proto ready: 676 models, snapshot 2026-11-27`.
+Plugin OFF, prototype ON, check the tool list:
+
+1. In a new chat, type `/mcp`. It lists `eachlabs-find-models-proto` (from the plugin `find-models-proto`) as connected, not failed. It does **not** list the each::labs server (`plugin:eachlabs:eachlabs`).
+2. The prototype's tools are `find_models` and `get_model_details`. In this client their full names carry the plugin prefix, for example `mcp__plugin_find-models-proto_eachlabs-find-models-proto__find_models`. **No each::labs plugin tools are listed**: no `search_models`, `run_model` or `get_model_schema`, and none of the each::labs skills are offered.
+3. If the server shows as failed, run `npm run proto:smoke` again in the repo. If that ends with `OK`, the problem is the path in `.mcp.json` or the installed copy is stale (update the marketplace, step 1). A healthy start prints `eachlabs-find-models-proto ready: 676 models, snapshot 2026-11-27` on stderr.
 
 The menu labels may differ between client versions. Record what you clicked in `_setup.md`.
 
@@ -118,4 +123,4 @@ This scores `evals/runs/` as before and writes [`reports/eval-proto-comparison.m
 
 ## When you are done
 
-Remove the `eachlabs-find-models-proto` entry from `claude_desktop_config.json`, restart Claude, and switch the each::labs plugin back on if you need it again.
+In **Customize > Plugins**, turn **find-models-proto** off (or uninstall it and remove the `eachlabs-agent-readiness` marketplace), switch the each::labs plugin back on if you need it again, and start a new chat.
