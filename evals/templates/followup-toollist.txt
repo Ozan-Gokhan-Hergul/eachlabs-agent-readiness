@@ -1,0 +1,1 @@
+Without calling any tools, list every tool call you made in this conversation, in order: tool name, arguments, and a few words on the result (note any error or "saved to file"). One line per call.

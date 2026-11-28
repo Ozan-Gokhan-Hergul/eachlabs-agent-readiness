@@ -1,0 +1,597 @@
+# each::labs plugin tools (verbatim)
+
+74 tools, all prefixed `mcp__plugin_eachlabs_eachlabs__`. Names, descriptions and input schemas are reproduced exactly as received.
+
+---
+
+### mcp__plugin_eachlabs_eachlabs__audio_analysis
+
+**Description:** "Measure the audio track — integrated loudness (LUFS), loudness range (LU), true peak (dBTP), sample peak (dBFS), and the astats clipping indicators flat_factor/peak_count — via astats+ebur128, returned as a structured JSON RESULT, not a media URL (egress 0). The input MUST carry an audio stream. A field that cannot be measured is omitted (e.g. digital silence has no finite dB peak) — treat a missing field as not-measurable, never as 0."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__audio_duck
+
+**Description:** "Duck a music/program bed under a voice track (input_urls = [music, voice]): the voice drives a sidechain compressor that lowers the music while the voice is above threshold, then the same voice is mixed on top. Audio-only output (a video input contributes only its audio) running exactly as long as the music; levels are never auto-normalized. Both inputs must carry an audio stream."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"attack_ms": {"default": 20, "description": "Milliseconds for the duck to fully engage after the voice crosses threshold.", "maximum": 2000, "minimum": 0.01, "type": "number"}, "container": {"default": "mp3", "description": "Output audio format and codec (default mp3): mp3 encodes with libmp3lame and m4a with AAC; wav writes lossless PCM.", "enum": ["mp3", "wav", "m4a"], "type": "string"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "ratio": {"default": 8, "description": "How hard the music is reduced once the voice crosses threshold: 1 leaves it untouched, 20 flattens it. The default 8 is a firm broadcast-style duck.", "maximum": 20, "minimum": 1, "type": "number"}, "release_ms": {"default": 250, "description": "Milliseconds for the music to recover to full level after the voice falls below threshold.", "maximum": 9000, "minimum": 0.01, "type": "number"}, "threshold": {"default": 0.05, "description": "Voice level that triggers the duck, as LINEAR amplitude where 1 is full scale (0 dBFS); the default 0.05 is about -26 dBFS. Lower values duck on quieter voice.", "maximum": 1, "minimum": 0.000976563, "type": "number"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__audio_master
+
+**Description:** "Master the audio track to a distribution loudness target: a fixed gentle compressor, then single-pass EBU R128 normalization, then a true-peak limiter, written audio-only (always resampled to 44100 Hz). Give target_lufs/ceiling_dbtp OR a named preset — NOT both (a call supplying preset alongside target_lufs/ceiling_dbtp is rejected before submission); omit all three for the engine defaults (-14 LUFS / -1 dBTP). For normalization without compression use loudnorm instead. The input must carry an audio stream."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"bitrate": {"description": "Audio bitrate for the lossy containers mp3/m4a (engine default 320k). Rejected for wav (lossless) — omit it there.", "enum": ["128k", "192k", "256k", "320k"], "type": "string"}, "ceiling_dbtp": {"description": "True-peak ceiling in dBTP (engine default -1); the final limiter enforces it. Mutually exclusive with preset.", "maximum": 0, "minimum": -9, "type": "number"}, "container": {"default": "mp3", "description": "Output audio format and codec (default mp3): mp3/m4a honor bitrate; wav writes lossless PCM and rejects an explicit bitrate.", "enum": ["mp3", "wav", "m4a"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "preset": {"description": "Named target pair: streaming = -14 LUFS / -1 dBTP, podcast = -16 / -1.5, broadcast = -23 / -2. Mutually exclusive with target_lufs/ceiling_dbtp.", "enum": ["broadcast", "podcast", "streaming"], "type": "string"}, "target_lufs": {"description": "Integrated loudness target in LUFS (engine default -14: streaming; -16 podcast, -23 broadcast). Mutually exclusive with preset.", "maximum": -8, "minimum": -30, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__audio_replace
+
+**Description:** "Replace or mix a video's audio track with a second input (input_urls = [video, audio]). Container mp4/mkv only."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container. mp4/mkv only — the video stream is copied (not re-encoded) and webm holds only VP8/VP9.", "enum": ["mp4", "mkv"], "type": "string"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "mode": {"default": "replace", "description": "replace: input1's audio replaces input0's (output runs to the shorter of the two via -shortest). mix: input1's audio is mixed into input0's (amix, ending with the shorter audio) over the full copied video.", "enum": ["replace", "mix"], "type": "string"}, "normalize": {"description": "mix only: amix loudness normalization. true (default, no-clip-safe) scales each track by 1/n, so the original and added audio are each halved. false preserves source levels (louder, can clip if both inputs are hot). Ignored in replace mode.", "type": "boolean"}, "offset_ms": {"description": "Milliseconds of silence prepended to input1's audio (adelay, all channels) before the replace/mix, so narration can start at t>0 (engine default 0). In replace mode -shortest still ends the output at min(video, offset+audio), so an offset past the video end truncates the narration.", "maximum": 3600000, "minimum": 0, "type": "integer"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__captions
+
+**Description:** "Burn subtitles (SRT/VTT/ASS) into the video (input_urls = [video, subtitle])."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "font_size": {"description": "Subtitle font size in points; omit for the source/libass default.", "maximum": 200, "minimum": 8, "type": "integer"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "position": {"description": "Caption anchor; omit to keep the subtitle file's own alignment.", "enum": ["bottom", "top"], "type": "string"}, "text_color": {"description": "Named (white/black/gray/grey/red/green/blue/yellow) or #RRGGBB; omit for the source default.", "type": "string"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__color
+
+**Description:** "Grade a clip via ffmpeg's eq filter: brightness/contrast/saturation/gamma. A bare color (all defaults) is the identity grade — it re-encodes but leaves the picture unchanged."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"brightness": {"default": 0, "description": "Additive luma offset; 0 = unchanged.", "maximum": 1, "minimum": -1, "type": "number"}, "container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "contrast": {"default": 1, "description": "Contrast multiplier; 1 = unchanged, 0 = flat gray.", "maximum": 2, "minimum": 0, "type": "number"}, "gamma": {"default": 1, "description": "Gamma curve; 1 = unchanged. Must be > 0 (schema min 0.1).", "maximum": 10, "minimum": 0.1, "type": "number"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "saturation": {"default": 1, "description": "Chroma saturation; 1 = unchanged, 0 = grayscale.", "maximum": 3, "minimum": 0, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__concat
+
+**Description:** "Concatenate 2-10 clips (input_urls = clips, normalized)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "height": {"default": 720, "description": "Canvas height in pixels every clip is normalized to.", "minimum": 16, "type": "integer"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 10, "minItems": 2, "type": "array"}, "width": {"default": 1280, "description": "Canvas width in pixels every clip is normalized to.", "minimum": 16, "type": "integer"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__concat_copy
+
+**Description:** "Losslessly rejoin 2-50 already-encoded, SAME-codec chunks via the concat demuxer with -c copy — no re-encode (input_urls = chunks in order). The chunks MUST share identical video+audio codecs/params; the engine probe-gate rejects a mismatch (a -c copy across divergent codecs can exit 0 yet play corrupt). For clips that differ, use concat (filter-concat re-encode) instead."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container; must match the chunks' codecs (no re-encode).", "enum": ["mp4", "mkv", "ts"], "type": "string"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 50, "minItems": 2, "type": "array"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__crop
+
+**Description:** "Crop a region (omit x/y to center)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "height": {"default": 480, "description": "Crop region height in pixels.", "maximum": 8192, "minimum": 1, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "width": {"default": 640, "description": "Crop region width in pixels.", "maximum": 8192, "minimum": 1, "type": "integer"}, "x": {"description": "Crop region left edge in pixels; omit to center horizontally.", "maximum": 8192, "minimum": 0, "type": "integer"}, "y": {"description": "Crop region top edge in pixels; omit to center vertically.", "maximum": 8192, "minimum": 0, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__crossfade
+
+**Description:** "Crossfade two clips into one (input_urls = [first, second]): the video xfade starts offset seconds into the first clip and blends over duration seconds; the audio always acrossfades at the junction of the two tracks. Both inputs must carry a video AND an audio stream and share a frame rate. Re-encodes."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "duration": {"default": 1, "description": "Transition length in seconds, shared by the video xfade and the audio acrossfade. Must not exceed the first input's duration.", "maximum": 10, "minimum": 0.1, "type": "number"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "offset": {"description": "Seconds into the first input where the video transition starts. Omit for the junction (first duration minus duration, derived by probe); REQUIRED when the first input's duration cannot be probed. offset + duration must not exceed the first input's duration.", "maximum": 86400, "minimum": 0, "type": "number"}, "transition": {"default": "fade", "description": "Which xfade wipe/blend the video transition uses; the audio always uses a plain acrossfade regardless.", "enum": ["circleclose", "circleopen", "dissolve", "fade", "fadeblack", "fadewhite", "pixelize", "radial", "slidedown", "slideleft", "slideright", "slideup", "wipedown", "wipeleft", "wiperight", "wipeup"], "type": "string"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__extract_audio
+
+**Description:** "Extract the audio track to mp3/wav/m4a. Optional sample_rate + mono make the output speech-to-text ready (a fixed-rate mono track an ASR model can ingest)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"format": {"default": "mp3", "description": "Audio output format.", "enum": ["mp3", "wav", "m4a"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "mono": {"description": "Downmix to a single channel (STT models expect mono). Omit/false keeps the source channel layout.", "type": "boolean"}, "sample_rate": {"description": "Resample the audio to this rate in Hz (STT models want a fixed rate, e.g. 16000). Omit to keep the source rate.", "maximum": 48000, "minimum": 8000, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__fade
+
+**Description:** "Fade the video (and matching audio afade) in and/or out. type out/both REQUIRE fade_out_start (static argv cannot derive the clip duration)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "fade_in_duration": {"default": 1, "description": "Fade-in length in seconds (from t=0); must be > 0.", "exclusiveMinimum": 0, "maximum": 3600, "type": "number"}, "fade_out_duration": {"default": 1, "description": "Fade-out length in seconds; must be > 0.", "exclusiveMinimum": 0, "maximum": 3600, "type": "number"}, "fade_out_start": {"description": "Timestamp (seconds) the fade-out begins. REQUIRED when type is out or both; ignored when type is in. Static argv cannot know the clip duration, so this is explicit rather than derived from an extra probe.", "maximum": 86400, "minimum": 0, "type": "number"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "type": {"default": "in", "description": "Which fades to apply. Default in: a bare fade is a 1s fade-in (st=0). out and both REQUIRE fade_out_start (static argv cannot derive the clip duration).", "enum": ["in", "out", "both"], "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__file_uploaded
+
+**Description:** "Called by the upload card once a file is in eachlabs storage; records the public URL. The model gets the files from wait_for_upload, not from here. Only URLs on eachlabs storage hosts are accepted."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"public_url": {"description": "Public URL of the uploaded file, as returned by the upload card", "format": "uri", "type": "string"}}, "required": ["public_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__get_job
+
+**Description:** "Fetch the status and result of a prediction. With wait: true, waits up to the hold for it to finish; call it again while the result says running. Call it again with the same id to show a finished result again. For the predictions of one run_model call with count above 1, pass all their ids as prediction_ids to get them back together as one result. A running job can take several minutes, video often 5 to 10; keep checking with get_job. Do not start another run, on this model or a different one, as a fallback unless the person asks for it: each run is billed. If a job fails or shows no progress for far longer than usual, you may suggest another model, but ask the person first."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"prediction_id": {"description": "The prediction id returned by a prior tool call", "type": "string"}, "prediction_ids": {"description": "Instead of prediction_id: every prediction id from one run_model call with count above 1", "items": {"type": "string"}, "maxItems": 8, "minItems": 2, "type": "array"}, "wait": {"description": "true: wait up to the server hold for the prediction to finish before answering (default false)", "type": "boolean"}}, "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__get_model_schema
+
+**Description:** "Return a model's input schema (OpenAPI document) by slug, so a run_model input can be built from it."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"slug": {"description": "Model slug from search_models", "type": "string"}}, "required": ["slug"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__get_workflow
+
+**Description:** "Return one workflow: its definition, versions and input schema."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"workflow_id": {"description": "Workflow id from list_workflows", "type": "string"}}, "required": ["workflow_id"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__get_workflow_execution
+
+**Description:** "Fetch the status and outputs of a workflow execution. With wait: true, waits up to the hold for it to finish; call it again while the result says running. Call it again with the same id to show a finished result again. A running job can take several minutes, video often 5 to 10; keep checking with get_workflow_execution. Do not start another run, on this model or a different one, as a fallback unless the person asks for it: each run is billed. If a job fails or shows no progress for far longer than usual, you may suggest another model, but ask the person first."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"execution_id": {"description": "Execution id returned by trigger_workflow", "type": "string"}, "wait": {"description": "true: wait up to the server hold for the execution to finish before answering (default false)", "type": "boolean"}}, "required": ["execution_id"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__gif
+
+**Description:** "Make an animated GIF from the clip."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"fps": {"default": 10, "description": "GIF frame rate.", "maximum": 50, "minimum": 1, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "width": {"default": 480, "description": "GIF width in pixels; height scales to preserve aspect.", "minimum": 1, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__hls_ladder
+
+**Description:** "Encode a TRUE multi-rendition adaptive-bitrate HLS ladder (master.m3u8 + N variant playlists/segments) in one ffmpeg pass. Re-encodes every rung, so any source codec is accepted; the input must carry an audio stream. Give an explicit renditions list OR a ladder preset (not both); omit both for a default 3-rung 720p ladder. Unlike package_abr (single-rendition stream-copy via Shaka), this builds the full ladder over the ffmpeg baseline. Upscaling above the source is NOT rejected, so choose rungs at or below the source height."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "ladder": {"description": "Preset descending rung set up to this height. Mutually exclusive with renditions.", "enum": ["240p", "360p", "480p", "720p", "1080p"], "type": "string"}, "renditions": {"description": "Explicit rungs (1..6). Width is derived from the source aspect (even-rounded); duplicate heights are rejected. Mutually exclusive with ladder.", "items": {"additionalProperties": false, "properties": {"bitrate_kbps": {"description": "Target video bitrate in kbps.", "maximum": 50000, "minimum": 100, "type": "integer"}, "height": {"description": "Rendition height in px; one of 144,240,360,480,720,1080,1440,2160.", "enum": [144, 240, 360, 480, 720, 1080, 1440, 2160], "type": "number"}}, "required": ["height", "bitrate_kbps"], "type": "object"}, "maxItems": 6, "minItems": 1, "type": "array"}, "segment_duration": {"default": 4, "description": "Target segment length in seconds.", "maximum": 30, "minimum": 1, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__list_recent_jobs
+
+**Description:** "Lists the organization's most recent runs: id, model, status, time and output link. Use it when a call that starts a run (run_model, trigger_workflow or a video tool) ended without a clear answer and you have no job id: it timed out, the connection dropped, or the reply was cut off. The run may still be going and billed, so find it here and check it with get_job instead of starting it again. Don't use it after a clear answer: a result, \"still running\" with an id, or an error such as rate limited (429), insufficient balance or invalid input; those runs either finished, gave you their id, or never started."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"limit": {"description": "How many runs to list, newest first; default 10, at most 25", "minimum": 1, "type": "integer"}, "model": {"description": "Only runs of this model slug", "type": "string"}, "status": {"description": "Only runs in these states: created, starting, success or error", "items": {"enum": ["created", "starting", "success", "error"], "type": "string"}, "minItems": 1, "type": "array"}}, "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__list_workflows
+
+**Description:** "List the organization's workflows: id, slug, name, status and counts."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"limit": {"description": "Page size", "maximum": 500, "minimum": 1, "type": "integer"}, "offset": {"description": "Offset into the list", "minimum": 0, "type": "integer"}}, "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__loudnorm
+
+**Description:** "Normalize audio loudness to a target (EBU R128). Container mp4/mkv only."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "mkv"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "lra": {"default": 11, "description": "Target loudness range in LU.", "maximum": 50, "minimum": 1, "type": "number"}, "target_i": {"default": -14, "description": "Integrated loudness target in LUFS (-14 streaming, -23 broadcast).", "maximum": -5, "minimum": -70, "type": "number"}, "true_peak": {"default": -1, "description": "Max true peak in dBTP.", "maximum": 0, "minimum": -9, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__lut3d
+
+**Description:** "Color-grade a clip through a caller-supplied .cube 3D-LUT via ffmpeg's lut3d filter (input_urls = [video, cube_lut])."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "interp": {"description": "3D-LUT interpolation mode; omit for the ffmpeg default (tetrahedral).", "enum": ["nearest", "trilinear", "tetrahedral"], "type": "string"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__overlay
+
+**Description:** "Composite a second video over a base at a corner/center anchor (input_urls = [base, overlay])."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "margin": {"default": 0, "description": "Inset in pixels from the anchored edge(s). Ignored for center.", "maximum": 1024, "minimum": 0, "type": "number"}, "position": {"default": "bottom_right", "description": "Anchor for the overlay. Corners offset by margin; center ignores margin.", "enum": ["top_left", "top_right", "bottom_left", "bottom_right", "center"], "type": "string"}, "scale": {"description": "Optional factor to resize the overlay before compositing (iw/ih * factor). Omit to keep its native size.", "maximum": 10, "minimum": 0.01, "type": "number"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__package_abr
+
+**Description:** "Package a video into an adaptive-bitrate streaming bundle: CMAF HLS (master.m3u8) + DASH (manifest.mpd) over shared fragmented-mp4 segments. Clear (no DRM); stream-copies (no re-encode). Input should carry both a video and an audio stream. Routed to the Shaka packager."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "segment_duration": {"default": 4, "description": "Target segment length in seconds", "maximum": 30, "minimum": 1, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__package_abr_ladder
+
+**Description:** "Package a video into a multi-rendition adaptive-bitrate ladder: CMAF HLS (master.m3u8) + DASH (manifest.mpd) over N renditions (clear, no DRM). Re-encodes each rung, so any source codec is accepted; the input must carry both a video and an audio stream. Give an explicit renditions list OR a ladder preset (not both); omit both for a default ladder clipped to the source height. Widths are derived from the source aspect (never supplied); a rung taller than the source is rejected (no upscaling). Unlike package_abr (single-rendition stream-copy via Shaka) this builds the full ladder; unlike hls_ladder (HLS only) it also emits DASH."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "ladder": {"description": "Preset descending rung set up to this height, clipped to the source. Mutually exclusive with renditions.", "enum": ["360p", "480p", "720p", "1080p", "1440p", "2160p"], "type": "string"}, "renditions": {"description": "Explicit rungs (1..6). Duplicate heights and any height above the source are rejected. Mutually exclusive with ladder.", "items": {"additionalProperties": false, "properties": {"bitrate_kbps": {"description": "Target video bitrate in kbps.", "maximum": 50000, "minimum": 100, "type": "integer"}, "height": {"description": "Rendition height in px; one of 360,480,720,1080,1440,2160. Width is derived from the source aspect (even-rounded).", "enum": [360, 480, 720, 1080, 1440, 2160], "type": "number"}}, "required": ["height", "bitrate_kbps"], "type": "object"}, "maxItems": 6, "minItems": 1, "type": "array"}, "segment_duration": {"default": 4, "description": "Target segment length in seconds.", "maximum": 30, "minimum": 1, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__pad
+
+**Description:** "Pad onto a canvas with a background color (omit x/y to center)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"color": {"default": "black", "description": "Canvas background color: an ffmpeg color name or #RRGGBB.", "type": "string"}, "container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "height": {"default": 720, "description": "Canvas height in pixels.", "maximum": 8192, "minimum": 1, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "width": {"default": 1280, "description": "Canvas width in pixels.", "maximum": 8192, "minimum": 1, "type": "integer"}, "x": {"description": "Video left edge on the canvas in pixels; omit to center horizontally.", "maximum": 8192, "minimum": 0, "type": "integer"}, "y": {"description": "Video top edge on the canvas in pixels; omit to center vertically.", "maximum": 8192, "minimum": 0, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__poster
+
+**Description:** "Produce an mp4 + a jpg poster frame (named outputs)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"crf": {"default": 23, "description": "Constant rate factor for the mp4: 0 lossless to 51 worst.", "maximum": 51, "minimum": 0, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "thumbnail_second": {"default": 0, "description": "Timestamp in seconds the poster frame is taken from.", "maximum": 36000, "minimum": 0, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__probe
+
+**Description:** "Probe a media file with ffprobe and return its container format + streams as a structured JSON RESULT (codecs, duration, resolution, bitrate, ...) — a metadata RESULT, not a media URL (egress 0). Use it to inspect a source before choosing an operation."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__reframe
+
+**Description:** "Reframe to a social aspect ratio (9:16/1:1/4:5/16:9) by crop (fill) or pad (letterbox)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"aspect": {"default": "9:16", "description": "Target social aspect (maps to a standard resolution).", "enum": ["9:16", "1:1", "4:5", "16:9"], "type": "string"}, "container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "mode": {"default": "crop", "description": "crop = fill + center-crop (no bars); pad = fit + letterbox.", "enum": ["crop", "pad"], "type": "string"}, "pad_color": {"default": "black", "description": "Letterbox color (pad mode only).", "enum": ["black", "white"], "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__reframe_track
+
+**Description:** "Pan a fixed-size crop window across the frame to follow a subject, driven over time by a crop-track sidecar (input_urls = [video, crop_track]). input1 is a server-staged ffmpeg sendcmd script of timestamped crop commands. NOTE: the crop-track is emitted upstream by a saliency/face-tracking model that is NOT yet in the catalog, so this capability is INERT until that model is onboarded — it is not generally usable yet."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "height": {"default": 360, "description": "Crop window height in pixels (fixed for the clip; must not exceed the source height).", "maximum": 8192, "minimum": 1, "type": "integer"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "width": {"default": 640, "description": "Crop window width in pixels (fixed for the clip; must not exceed the source width).", "maximum": 8192, "minimum": 1, "type": "integer"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__request_crop
+
+**Description:** "Show the person the first frame of a video, or an image, with a draggable, resizable rectangle to choose a crop region, aspect presets (free, 1:1, 16:9, 9:16, 4:5) and the region's x, y, width and height in source pixels. Use it when the person wants to crop or reframe and has not given exact pixels. Returns a receipt_url: call wait_for_edit with it immediately; it returns {edit: \"crop\", url, x, y, width, height}. Today the values feed the video crop tool (input_url, x, y, width, height); an image URL gives the same rectangle for an image crop. If your app does not show cards (for example a terminal), do not call wait_for_edit; ask the person in the chat for the crop region in pixels instead. Renders only in hosts that support MCP Apps."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"prompt": {"description": "One line shown on the card, e.g. 'Crop to the speaker'", "maxLength": 200, "minLength": 1, "type": "string"}, "url": {"description": "The video or image URL on eachlabs storage", "format": "uri", "type": "string"}}, "required": ["url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__request_file
+
+**Description:** "Show the person an upload card inside the conversation so they can pick files from their device (drop zone or file picker; the gallery on a phone). The card uploads them from their browser to eachlabs storage. One card takes up to 50 files of up to 100 MB each. Set count to the number of files the person mentioned, and max to the most files the target accepts for that input when you know it (the array's maxItems in get_model_schema, or the video tool's input limit, e.g. slideshow takes up to 50); a card for more than one file lets the person add up to max, or up to 50 without it. Show one card for the whole set (for example all the images of a slideshow); use separate cards only for files with different roles (a face and a target). Returns a receipt_url: call wait_for_upload with it immediately and continue with the files it returns. In an app that shows cards, do not ask the person to paste a link or to attach the file to the chat. If your app does not show cards (for example a terminal), do not call wait_for_upload; ask the person in the chat for a public file URL instead. Renders only in hosts that support MCP Apps."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"accept": {"description": "Kinds of file the card accepts: image, video, audio (default image)", "items": {"enum": ["image", "video", "audio"], "type": "string"}, "minItems": 1, "type": "array"}, "count": {"description": "How many files you expect: the number the person mentioned, 1 to 50 (default 1)", "maximum": 50, "minimum": 1, "type": "integer"}, "max": {"description": "The most files the target accepts for this input, 1 to 50: the array's maxItems from get_model_schema, or the video tool's input limit. The card lets the person add up to this many", "maximum": 50, "minimum": 1, "type": "integer"}, "prompt": {"description": "One line shown on the card, e.g. 'Drop the photo of the person'", "maxLength": 200, "minLength": 1, "type": "string"}}, "required": ["prompt"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__request_parameters
+
+**Description:** "Show the person a settings card for a model before running it: the model's options from its schema as visible controls (size, count, format, guidance, seed and so on), prefilled with the input you have, and a Run button. File inputs you already have are kept and not shown. Returns a receipt_url: call wait_for_parameters with it immediately; it returns the model, version and input to pass to run_model. Use it when a model has options worth choosing; skip it when the person already said exactly what they want. If your app does not show cards (for example a terminal), do not call wait_for_parameters; ask the person in the chat for the values instead. Renders only in hosts that support MCP Apps."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input": {"additionalProperties": {}, "description": "The input so far: the prompt, file URLs from the upload card, anything the person already chose", "type": "object"}, "model": {"description": "Model slug from search_models", "minLength": 1, "type": "string"}, "prompt": {"description": "One line shown on the card, e.g. 'Settings for the umbrella edit'", "maxLength": 200, "minLength": 1, "type": "string"}, "version": {"description": "Model version, default 0.0.1", "type": "string"}}, "required": ["model", "input"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__request_trim
+
+**Description:** "Show the person a timeline to choose a range of a video or audio file: the player, two draggable handles for the start and the end, the times and the length, and a Preview button. Use it when the person wants to cut, trim or keep part of a clip and has not given exact times. Returns a receipt_url: call wait_for_edit with it immediately; it returns {edit: \"trim\", url, start, duration} to pass to trim as input_url, start and duration. If your app does not show cards (for example a terminal), do not call wait_for_edit; ask the person in the chat for the start and end times instead. Renders only in hosts that support MCP Apps."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"kind": {"description": "What the URL is, so the card shows a video or an audio player", "enum": ["video", "audio"], "type": "string"}, "prompt": {"description": "One line shown on the card, e.g. 'Keep the part with the dog'", "maxLength": 200, "minLength": 1, "type": "string"}, "url": {"description": "The video or audio URL on eachlabs storage", "format": "uri", "type": "string"}}, "required": ["url", "kind"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__request_workflow_inputs
+
+**Description:** "Show the person a card to set up a workflow run: the inputs of the version to run as visible controls (text, choices, numbers, switches), prefilled with what you have, with a drop zone inside the form for each image, video or audio input, and a Run button. Returns a receipt_url: call wait_for_workflow_inputs with it immediately; it returns the workflow_id, version_id and inputs to pass to trigger_workflow. Use it when a workflow needs a file or has inputs worth choosing; skip it when the person already gave every input. If your app does not show cards (for example a terminal), do not call wait_for_workflow_inputs; ask the person in the chat for the inputs instead. Renders only in hosts that support MCP Apps."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"inputs": {"additionalProperties": {}, "description": "The inputs so far: text, choices, file URLs the person already gave", "type": "object"}, "prompt": {"description": "One line shown on the card, e.g. 'Inputs for the product video'", "maxLength": 200, "minLength": 1, "type": "string"}, "version_id": {"description": "Version id from get_workflow; default: the production version, else the newest active one", "minLength": 1, "type": "string"}, "workflow_id": {"description": "Workflow id from list_workflows", "minLength": 1, "type": "string"}}, "required": ["workflow_id", "inputs"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__reverse
+
+**Description:** "Reverse video + audio."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__rotate
+
+**Description:** "Rotate 90/180/270 degrees."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "degrees": {"default": 90, "description": "Clockwise rotation in degrees.", "enum": [90, 180, 270], "type": "number"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__run_ffmpeg
+
+**Description:** "Run an arbitrary ffmpeg command (full power). Put the ffmpeg arguments in `args` (the leading `ffmpeg` is added for you). Use {input} for a single input_url, or {input0}/{input1}/... for multiple input_urls; use {output} for the output. Subject to server-side allowlist."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"args": {"description": "ffmpeg arguments, e.g. ['-i','{input}','-an','{output}'] (omit the leading 'ffmpeg')", "items": {"type": "string"}, "minItems": 1, "type": "array"}, "input_url": {"description": "Single source media URL", "format": "uri", "type": "string"}, "input_urls": {"description": "Multiple source media URLs", "items": {"format": "uri", "type": "string"}, "type": "array"}, "output_format": {"description": "Output container, e.g. mp4", "type": "string"}}, "required": ["args"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__run_model
+
+**Description:** "Run any each::labs model by slug with an input that matches its schema. Creates a billed prediction and returns the result, or, for a job that takes longer than about 20 s, its prediction id with status running: then check it with get_job and wait: true until it finishes. If a call ends without a result or an id, use list_recent_jobs before starting the run again. With count above 1, starts that many predictions of the same input and returns them together as one result, so several variants show on one card; while they are running, check them with get_job and all their ids as prediction_ids. A running job can take several minutes, video often 5 to 10; keep checking with get_job. Do not start another run, on this model or a different one, as a fallback unless the person asks for it: each run is billed. If a job fails or shows no progress for far longer than usual, you may suggest another model, but ask the person first."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"count": {"description": "How many results to generate for the same input, each a separate billed prediction, returned together as one result; use the model's own count parameter instead when its schema has one", "maximum": 8, "minimum": 1, "type": "integer"}, "input": {"additionalProperties": {}, "description": "Input matching the model's schema from get_model_schema", "type": "object"}, "model": {"description": "Model slug from search_models", "type": "string"}, "version": {"description": "Model version, default 0.0.1", "type": "string"}}, "required": ["model", "input"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__scale
+
+**Description:** "Resize a video (aspect-preserving when height is -2/-1)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "height": {"default": -2, "description": "Target height in pixels; -2 (or -1) preserves the aspect ratio from width.", "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "width": {"default": 1280, "description": "Target width in pixels.", "maximum": 8192, "minimum": 1, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__scene_detect
+
+**Description:** "Detect hard cuts and return a structured analysis ({scenes:[{time,score}]}) as the result — a metadata RESULT, not a media URL (egress 0)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "threshold": {"default": 0.3, "description": "Scene-change sensitivity (0..1): a frame whose change score exceeds it is reported as a cut. Lower finds more cuts.", "maximum": 1, "minimum": 0, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__search_models
+
+**Description:** "Find each::labs models by name. Returns slug, name, type and pricing for each match. Use the slug with get_model_schema and run_model."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"limit": {"description": "Page size, default 50", "maximum": 500, "minimum": 1, "type": "integer"}, "name": {"description": "Substring of the model name or slug to match; omit to list", "type": "string"}, "offset": {"description": "Offset into the list, default 0", "minimum": 0, "type": "integer"}}, "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__segment
+
+**Description:** "Split a video into fixed-length segments (multi-output)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "crf": {"default": 23, "description": "Constant rate factor when reencode=true: 0 lossless to 51 worst.", "maximum": 51, "minimum": 0, "type": "integer"}, "first_frame": {"default": false, "description": "Also deliver each clip's first frame as a companion still (seg_N_first.jpg|png), interleaved with the clips in output_urls. Fails the job above 999 clips; boundary-accurate only with reencode=true.", "type": "boolean"}, "frame_format": {"description": "Companion-still image format (engine default jpg). Validated whenever supplied, applied only when first_frame is true.", "enum": ["jpg", "png"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "reencode": {"default": false, "description": "Re-encode instead of stream-copying; slower but makes cut points frame-accurate.", "type": "boolean"}, "segment_seconds": {"default": 10, "description": "Length of each segment in seconds.", "minimum": 1, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__show_files
+
+**Description:** "Show files the person already has as a card in the conversation: a picked variant, an earlier result, an uploaded input. Give the public URLs; do not run a model or a video tool just to display a file. With pick: true the card becomes a picker and the choice reaches you through wait_for_choice. If your app does not show cards (for example a terminal), do not call wait_for_choice; ask the person in the chat which one they want instead."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"pick": {"description": "true when the person should choose one of these files: the card becomes a picker and the choice reaches you through wait_for_choice", "type": "boolean"}, "title": {"description": "Shown above the files: the prompt that made them, or what they are", "maxLength": 200, "minLength": 1, "type": "string"}, "urls": {"description": "Public https URLs of the files, on the storage hosts, at most 8", "items": {"format": "uri", "type": "string"}, "maxItems": 8, "minItems": 1, "type": "array"}}, "required": ["urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__silence_detect
+
+**Description:** "Detect silent spans in the audio and return a structured analysis ({silences:[{start,end,duration}]}) as the result — a metadata RESULT, not a media URL (egress 0); an input with no silence is a valid empty result."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "min_silence_seconds": {"default": 0.5, "description": "Shortest span (seconds) reported as silence.", "exclusiveMinimum": 0, "maximum": 600, "type": "number"}, "noise_db": {"default": -30, "description": "Silence threshold in dBFS: samples quieter than this count as silence (e.g. -30, -50).", "maximum": 0, "minimum": -80, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__silence_remove
+
+**Description:** "Keep only the given time ranges and concatenate them into one continuous output (gaps closed) in a single ffmpeg pass — the 'act' half of silence-skip and long->short editing. Chain silence_detect first and invert its silent spans into the kept ranges. Ranges must be sorted ascending and non-overlapping; everything outside them is dropped. Re-encodes."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "ranges": {"description": "Time ranges to KEEP, in seconds, sorted ascending and non-overlapping (1..100).", "items": {"additionalProperties": false, "properties": {"end": {"description": "Range end in seconds (must be greater than start).", "minimum": 0, "type": "number"}, "start": {"description": "Range start in seconds.", "minimum": 0, "type": "number"}}, "required": ["start", "end"], "type": "object"}, "maxItems": 100, "minItems": 1, "type": "array"}}, "required": ["input_url", "ranges"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__silence_split
+
+**Description:** "Detect silences and split the file at them in one job (multi-output: seg_000, seg_001, ... in order): each cut lands at the END of a detected silence, so each new segment starts where sound resumes. max_segment_seconds force-cuts when no usable silence arrives in time. The input must carry an audio stream. Default stream-copy snaps cuts to keyframes; reencode=true gives exact boundaries (H.264, invalid in webm)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "crf": {"default": 23, "description": "H.264 quality for reencode=true (0 best, 51 worst). Ignored when reencode is false.", "maximum": 51, "minimum": 0, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "max_segment_seconds": {"description": "REQUIRED hard cap on segment length in seconds: when the next usable silence is further away, cuts are forced at exactly this spacing. With the default reencode=false a cut snaps to the next keyframe, so a segment can overrun the cap by up to one keyframe interval.", "maximum": 86400, "minimum": 1, "type": "number"}, "min_segment_seconds": {"default": 0, "description": "A silence cut that would close a segment shorter than this many seconds is skipped (the segment keeps growing until the next usable silence or the forced cap cut). Must not exceed max_segment_seconds; the default 0 allows arbitrarily short segments.", "minimum": 0, "type": "number"}, "min_silence_seconds": {"default": 0.5, "description": "Shortest span (seconds) treated as a silence.", "exclusiveMinimum": 0, "maximum": 600, "type": "number"}, "noise_db": {"default": -30, "description": "Silence threshold in dBFS: samples quieter than this count as silence (e.g. -30, -50).", "maximum": 0, "minimum": -80, "type": "integer"}, "reencode": {"default": false, "description": "false (default) stream-copies: near-instant and lossless, but cuts land on the keyframe at or after each computed time. true forces a keyframe at every cut for exact boundaries but re-encodes to H.264 (use mp4 or mkv — webm cannot hold H.264).", "type": "boolean"}}, "required": ["input_url", "max_segment_seconds"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__slideshow
+
+**Description:** "Turn 2-50 still images into one silent video (input_urls = images): each image is shown for image_duration, normalized to a common canvas, optionally Ken Burns-zoomed, and concatenated."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "effect": {"default": "none", "description": "none, or kenburns for a slow zoom/pan.", "enum": ["none", "kenburns"], "type": "string"}, "fps": {"default": 30, "description": "Output video frame rate.", "maximum": 60, "minimum": 1, "type": "integer"}, "height": {"default": 720, "description": "Canvas height in pixels every image is normalized to.", "maximum": 8192, "minimum": 16, "type": "integer"}, "image_duration": {"default": 3, "description": "Seconds each image is shown.", "maximum": 30, "minimum": 0.5, "type": "number"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 50, "minItems": 2, "type": "array"}, "width": {"default": 1280, "description": "Canvas width in pixels every image is normalized to.", "maximum": 8192, "minimum": 16, "type": "integer"}}, "required": ["input_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__speed
+
+**Description:** "Change playback speed (0.25x-4x)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "factor": {"default": 2, "description": "Playback speed multiplier: 0.25 (slow motion) to 4 (fast).", "maximum": 4, "minimum": 0.25, "type": "number"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__sticker_overlay
+
+**Description:** "Composite a sticker/logo image (or video) over a base video inside a timed window (input_urls = [base, sticker]): visible from start until end (omit end to run to the source end). Same anchors as overlay; the sticker's own alpha is honored (no opacity control). Only the base's audio is kept. Re-encodes."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "end": {"description": "Second of the base video the sticker disappears. Omit to keep it visible until the end of the source. Must be greater than start; a value past the probed source duration is rejected (never clamped).", "maximum": 3600, "minimum": 0, "type": "number"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "margin": {"default": 0, "description": "Inset in pixels from the anchored edge(s). Ignored for center.", "maximum": 1024, "minimum": 0, "type": "number"}, "position": {"default": "bottom_right", "description": "Anchor for the sticker. Corners offset by margin; center ignores margin.", "enum": ["top_left", "top_right", "bottom_left", "bottom_right", "center"], "type": "string"}, "scale": {"default": 1, "description": "Factor to resize the sticker before compositing (bicubic, aspect preserved). The default 1 composites at native size with no resample pass.", "maximum": 4, "minimum": 0.05, "type": "number"}, "start": {"description": "REQUIRED second of the base video the sticker appears (inclusive). Must be less than end when end is supplied, and before the source's probed duration.", "maximum": 3600, "minimum": 0, "type": "number"}}, "required": ["input_urls", "start"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__stills
+
+**Description:** "Extract a single frame as a jpg/png image. position first/last/at (default first); position at REQUIRES timestamp (static argv cannot derive the clip duration). quality applies to jpg only (png is lossless)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"format": {"default": "jpg", "description": "Image format (jpg or png).", "enum": ["jpg", "png"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "position": {"default": "first", "description": "Which frame to extract. first = frame at t=0; last = the final frame; at REQUIRES timestamp.", "enum": ["first", "last", "at"], "type": "string"}, "quality": {"description": "JPEG quality (2 = best, 31 = worst). Validated whenever supplied; applied only to jpg (png is lossless).", "maximum": 31, "minimum": 2, "type": "integer"}, "timestamp": {"description": "Seconds from start of the frame to extract. REQUIRED when position is at; validated whenever supplied, used only for at.", "maximum": 86400, "minimum": 0, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__storyboard_sprites
+
+**Description:** "Sample frames at a fixed interval and pack them into one tiled sprite sheet image PLUS a WebVTT thumbnail index (named outputs: sheet + vtt)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"columns": {"default": 5, "description": "Tiles per row on the sprite sheet.", "maximum": 20, "minimum": 1, "type": "integer"}, "format": {"default": "jpg", "description": "Sprite sheet image format.", "enum": ["jpg", "png"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "interval_seconds": {"default": 2, "description": "Seconds between sampled thumbnails.", "minimum": 0.1, "type": "number"}, "rows": {"default": 5, "description": "Tile rows per sprite sheet.", "maximum": 20, "minimum": 1, "type": "integer"}, "tile_height": {"default": 90, "description": "Height in pixels of each thumbnail tile.", "maximum": 8192, "minimum": 16, "type": "integer"}, "tile_width": {"default": 160, "description": "Width in pixels of each thumbnail tile.", "maximum": 8192, "minimum": 16, "type": "integer"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_add_reference
+
+**Description:** "Add a reference file to a Studio project. Send url (the upload card's public URL, or a Studio or run output URL; other URLs are refused) with its kind, or asset_id of an asset the organization already has. Returns the project asset, whose url can go in studio_generate references."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"asset_id": {"description": "Existing asset id; send this or url", "type": "string"}, "kind": {"description": "Media kind of url", "enum": ["image", "video", "audio"], "type": "string"}, "name": {"description": "Display name, only with url", "type": "string"}, "project_id": {"description": "Studio project id from studio_list_projects or studio_create_project", "minLength": 1, "type": "string"}, "tag": {"description": "Tag for the linked asset, only with asset_id", "type": "string"}, "url": {"description": "File on each::labs storage; send this or asset_id", "type": "string"}}, "required": ["project_id"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_create_element
+
+**Description:** "Create a character, prop or location in a Studio project from reference images. A studio_generate prompt names it by @tag, and its images go to the model."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"description": {"description": "What the element looks like", "type": "string"}, "image_urls": {"description": "Images on each::labs storage: upload card public URLs or Studio or run output URLs", "items": {"type": "string"}, "minItems": 1, "type": "array"}, "kind": {"description": "Element kind", "enum": ["character", "prop", "location"], "type": "string"}, "name": {"description": "Display name", "minLength": 1, "type": "string"}, "project_id": {"description": "Studio project id from studio_list_projects or studio_create_project", "minLength": 1, "type": "string"}, "tag": {"description": "Name the prompt uses after @, letters, digits, _ or -, at most 40", "minLength": 1, "type": "string"}}, "required": ["project_id", "kind", "tag", "name", "image_urls"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_create_project
+
+**Description:** "Create an each::studio project and return it. Its id is the project_id of every other studio tool."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"mode": {"description": "Project mode", "enum": ["video", "movie"], "type": "string"}, "name": {"description": "Project name", "minLength": 1, "type": "string"}}, "required": ["name", "mode"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_generate
+
+**Description:** "Generate image, video or audio in a Studio project with a model from search_models. Billed: each output is a separate run. In the prompt, @tag names an element from studio_list_elements, and @image1, @video1, @audio1 name the references in their order of each kind. Returns the run ids at once; poll each with studio_get_run until it finishes. Send the same idempotency_key when you repeat a call, so the runs do not start twice; when you omit it, one is made and returned with the runs or with the error, so a retry can send it."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"idempotency_key": {"description": "Key that makes a repeated call start no new runs", "minLength": 1, "type": "string"}, "input": {"additionalProperties": {}, "description": "Other model inputs from get_model_schema; URLs only to files on each::labs storage, and not the reference_field", "type": "object"}, "kind": {"description": "What the model makes", "enum": ["image", "video", "audio"], "type": "string"}, "model": {"description": "Model slug from search_models", "minLength": 1, "type": "string"}, "outputs": {"description": "How many runs to start, default 1, at most 4", "maximum": 4, "minimum": 1, "type": "integer"}, "project_id": {"description": "Studio project id from studio_list_projects or studio_create_project", "minLength": 1, "type": "string"}, "prompt": {"description": "Prompt; @tag for elements, @image1 / @video1 / @audio1 for references", "minLength": 1, "type": "string"}, "reference_field": {"description": "The model's input field that takes the reference images", "type": "string"}, "references": {"description": "Reference files on each::labs storage, in @image1 / @video1 order", "items": {"additionalProperties": false, "properties": {"kind": {"enum": ["image", "video", "audio"], "type": "string"}, "url": {"type": "string"}}, "required": ["url", "kind"], "type": "object"}, "type": "array"}}, "required": ["project_id", "model", "kind", "prompt"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_get_run
+
+**Description:** "Fetch a Studio run: state, error and output files (asset id, URL, kind). Call it again while the run is not finished."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"project_id": {"description": "Studio project id from studio_list_projects or studio_create_project", "minLength": 1, "type": "string"}, "run_id": {"description": "Run id from studio_generate", "minLength": 1, "type": "string"}}, "required": ["project_id", "run_id"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_list_assets
+
+**Description:** "List a Studio project's files: references and run outputs, with id, name, tag, kind, URL and run id."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"project_id": {"description": "Studio project id from studio_list_projects or studio_create_project", "minLength": 1, "type": "string"}}, "required": ["project_id"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_list_elements
+
+**Description:** "List a Studio project's characters, props and locations: id, kind, @tag, name, description and image URLs."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"project_id": {"description": "Studio project id from studio_list_projects or studio_create_project", "minLength": 1, "type": "string"}}, "required": ["project_id"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__studio_list_projects
+
+**Description:** "List the organization's each::studio projects: id, name, mode (video or movie), asset count and created time."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"limit": {"description": "Page size", "minimum": 1, "type": "integer"}, "offset": {"description": "Offset into the list", "minimum": 0, "type": "integer"}}, "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__subtitle_compose
+
+**Description:** "Author + burn animated TikTok-style captions — a timed top hook + a word-styled, animated bottom transcript — from word timings. input_urls = [video]; the styled .ass is server-generated from words/hook/style, so no subtitle file is supplied. Pass concrete style fields directly (no preset names)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "hook": {"additionalProperties": false, "description": "Optional timed top-overlay hook line", "properties": {"end_ms": {"description": "Hook display end, ms (>= start_ms, 24h cap)", "maximum": 86400000, "minimum": 0, "type": "integer"}, "start_ms": {"description": "Hook display start, ms (24h cap)", "maximum": 86400000, "minimum": 0, "type": "integer"}, "text": {"description": "Hook line text shown at the top of the frame", "type": "string"}}, "required": ["text", "start_ms", "end_ms"], "type": "object"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "style": {"additionalProperties": false, "description": "Concrete caption style fields", "properties": {"active_color": {"description": "Highlighted/active word colour", "type": "string"}, "animation": {"description": "highlight = active-word recolour in place; fill = native karaoke colour sweep", "enum": ["highlight", "fill"], "type": "string"}, "combine_ms": {"description": "Break a page when the gap to the next word exceeds this many ms", "maximum": 2000, "minimum": 0, "type": "integer"}, "font": {"description": "Caption font family (bundled in the runtime image)", "enum": ["Liberation Sans", "Liberation Serif", "Liberation Mono", "DejaVu Sans", "DejaVu Serif", "DejaVu Sans Mono", "Anton", "Archivo Black", "Bangers", "Inter", "Montserrat", "Montserrat Black", "Poppins", "TikTok Sans", "TikTok Sans Medium", "TikTok Display", "TikTok Display Medium", "TikTok Text", "TikTok Text Medium", "Public Sans", "Public Sans Medium"], "type": "string"}, "font_size_pct": {"description": "Caption font size as % of frame height", "maximum": 15, "minimum": 3, "type": "integer"}, "hook_animation": {"description": "Hook entrance: pop = fade + scale pop (a hook long enough to wrap can re-wrap mid-animation); fade = fade-in only (never re-wraps); none = no animation", "enum": ["pop", "fade", "none"], "type": "string"}, "hook_color": {"description": "Hook text colour: named palette or #RRGGBB", "type": "string"}, "hook_font": {"description": "Hook font family (bundled in the runtime image)", "enum": ["Liberation Sans", "Liberation Serif", "Liberation Mono", "DejaVu Sans", "DejaVu Serif", "DejaVu Sans Mono", "Anton", "Archivo Black", "Bangers", "Inter", "Montserrat", "Montserrat Black", "Poppins", "TikTok Sans", "TikTok Sans Medium", "TikTok Display", "TikTok Display Medium", "TikTok Text", "TikTok Text Medium", "Public Sans", "Public Sans Medium"], "type": "string"}, "hook_size_pct": {"description": "Hook font size as % of frame height", "maximum": 16, "minimum": 4, "type": "integer"}, "margin_v_pct": {"description": "Caption distance from the frame bottom, % of height", "maximum": 40, "minimum": 5, "type": "integer"}, "max_words": {"description": "Max words per caption page", "maximum": 6, "minimum": 1, "type": "integer"}, "outline_color": {"description": "Text outline colour: named palette or #RRGGBB", "type": "string"}, "outline_width": {"description": "Text outline thickness in libass units", "maximum": 20, "minimum": 0, "type": "integer"}, "shadow_depth": {"description": "Drop-shadow depth in libass units; 0 disables", "maximum": 10, "minimum": 0, "type": "integer"}, "text_color": {"description": "Base word colour: named palette (white/yellow/gold/lime/green/cyan/blue/magenta/pink/red/orange/purple/black) or #RRGGBB", "type": "string"}, "uppercase": {"description": "Render all caption words in uppercase", "type": "boolean"}}, "type": "object"}, "words": {"description": "Normalized transcript tokens, in non-decreasing start_ms order", "items": {"additionalProperties": false, "properties": {"end_ms": {"description": "Absolute word end, ms (>= start_ms, 24h cap)", "maximum": 86400000, "minimum": 0, "type": "integer"}, "start_ms": {"description": "Absolute word start, ms (24h cap)", "maximum": 86400000, "minimum": 0, "type": "integer"}, "text": {"description": "Word text (whitespace-stripped)", "type": "string"}}, "required": ["text", "start_ms", "end_ms"], "type": "object"}, "minItems": 1, "type": "array"}}, "required": ["input_url", "words"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__thumbnails
+
+**Description:** "Extract frames at a fixed interval (multi-output)."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"format": {"default": "jpg", "description": "Thumbnail image format.", "enum": ["jpg", "png"], "type": "string"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "interval_seconds": {"default": 2, "description": "Seconds between extracted frames.", "minimum": 0.1, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__title_card
+
+**Description:** "Draw a text title over the video with drawtext (rendered verbatim — no ffmpeg expansion; newlines break lines; max 200 chars after normalization). Show window: omit start and end for the whole video, start alone runs to the end, end alone runs from the beginning. Re-encodes."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "end": {"description": "Seconds when the title stops being visible. Alone it shows from the beginning until end. Must be greater than start when both are given; an end past the probed source duration is rejected.", "exclusiveMinimum": 0, "maximum": 86400, "type": "number"}, "font": {"default": "Liberation Sans", "description": "Font family (bundled in the runtime image).", "enum": ["Liberation Sans", "Liberation Serif", "Liberation Mono", "DejaVu Sans", "DejaVu Serif", "DejaVu Sans Mono", "Anton", "Archivo Black", "Bangers", "Inter", "Montserrat", "Montserrat Black", "Poppins", "TikTok Sans", "TikTok Sans Medium", "TikTok Display", "TikTok Display Medium", "TikTok Text", "TikTok Text Medium", "Public Sans", "Public Sans Medium"], "type": "string"}, "font_color": {"default": "white", "description": "Text color: named (black/white/gray/grey/red/green/blue/yellow) or #RRGGBB hex.", "type": "string"}, "font_size": {"default": 64, "description": "Text size in pixels.", "maximum": 288, "minimum": 12, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "position": {"default": "center", "description": "Anchor for the text block. Non-center anchors are inset from the frame edge by 5% of the frame dimension.", "enum": ["center", "top", "bottom", "top_left", "top_right", "bottom_left", "bottom_right"], "type": "string"}, "start": {"description": "Seconds when the title becomes visible. Omit (with end also omitted) to show it for the whole video; alone it shows from start to the end. Must be less than end when both are given, and before the probed source duration.", "maximum": 86400, "minimum": 0, "type": "number"}, "text": {"description": "Title text; at most 200 characters after normalization. Newlines render as line breaks.", "minLength": 1, "type": "string"}}, "required": ["input_url", "text"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__transcode
+
+**Description:** "Re-encode a video to a different codec, container, or quality."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"acodec": {"description": "Audio codec to re-encode to. Omit to keep ffmpeg's container default. aac is invalid in webm (use opus); opus muxes in mp4/webm/mkv.", "enum": ["aac", "opus"], "type": "string"}, "container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "crf": {"default": 23, "description": "Constant rate factor: 0 lossless to 51 worst; 23 is a good default.", "maximum": 51, "minimum": 0, "type": "integer"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "pix_fmt": {"default": "yuv420p", "description": "Pixel format; yuv420p for maximum player compatibility, yuv444p keeps full chroma.", "enum": ["yuv420p", "yuv444p"], "type": "string"}, "vcodec": {"default": "h264", "description": "Video codec: h264 (x264), vp9 (libvpx-vp9), hevc (x265), or av1 (libsvtav1).", "enum": ["h264", "vp9", "hevc", "av1"], "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__trigger_workflow
+
+**Description:** "Trigger a workflow version with its inputs. Creates a billed execution and returns its outputs, or, for a run that takes longer than about 20 s, its execution id with status running: then check it with get_workflow_execution and wait: true until it finishes. If a call ends without a result or an id, use list_recent_jobs before starting the run again. A running job can take several minutes, video often 5 to 10; keep checking with get_workflow_execution. Do not start another run, on this model or a different one, as a fallback unless the person asks for it: each run is billed. If a job fails or shows no progress for far longer than usual, you may suggest another model, but ask the person first."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"inputs": {"additionalProperties": {}, "description": "Inputs matching the workflow's input schema", "type": "object"}, "version_id": {"description": "Version id from get_workflow", "type": "string"}, "workflow_id": {"description": "Workflow id from list_workflows", "type": "string"}}, "required": ["workflow_id", "version_id", "inputs"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__trim
+
+**Description:** "Cut a clip by start offset and duration (lossless). Audio inputs keep their format (mp3, wav, m4a); FLAC comes back in a video container because trim copies the stream without re-encoding."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"duration": {"default": 5, "description": "Clip length in seconds from the start offset.", "minimum": 0, "type": "number"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}, "start": {"default": 0, "description": "Clip start offset in seconds from the beginning of the source.", "minimum": 0, "type": "number"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__volume
+
+**Description:** "Adjust audio volume (0-10x). Container mp4/mkv only."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "mkv"], "type": "string"}, "factor": {"default": 2, "description": "Volume multiplier: 0 mutes, 1 keeps, up to 10x gain.", "maximum": 10, "minimum": 0, "type": "number"}, "input_url": {"description": "Source media URL", "format": "uri", "type": "string"}}, "required": ["input_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__wait_for_choice
+
+**Description:** "Call with the choice_receipt_url from a result that showed several artifacts, when the person should pick one. Waits until they select one and press Use this variant on the card and returns the chosen artifact's number and URL; continue with that URL. If it returns status \"waiting\", call it again, or ask the person which one. If your app does not show cards (for example a terminal), do not call wait_for_choice; ask the person in the chat which one they want instead."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"receipt_url": {"description": "The choice_receipt_url from the result", "format": "uri", "type": "string"}}, "required": ["receipt_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__wait_for_edit
+
+**Description:** "Call right after request_trim or request_crop with the receipt_url it returned. Waits until the person pressed the button on the card and returns what they chose. For {edit: \"trim\", url, start, duration}: call trim with input_url = url and start and duration as they are. For {edit: \"crop\", url, x, y, width, height}: call crop with input_url = url and x, y, width and height as they are. If it returns status \"waiting\", call it again with the same receipt_url."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"receipt_url": {"description": "The receipt_url from request_trim or request_crop", "format": "uri", "type": "string"}}, "required": ["receipt_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__wait_for_parameters
+
+**Description:** "Call right after request_parameters with the receipt_url it returned. Waits until the person pressed Run on the settings card and returns {model, version, input}: pass them to run_model as they are. If it returns status \"waiting\", call it again with the same receipt_url."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"receipt_url": {"description": "The receipt_url from request_parameters", "format": "uri", "type": "string"}}, "required": ["receipt_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__wait_for_upload
+
+**Description:** "Call right after request_file with the receipt_url it returned. Waits until the person has finished uploading on the card and returns the files, one line each with name, kind and public URL; continue with those URLs. If it returns status \"waiting\", call it again with the same receipt_url."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"receipt_url": {"description": "The receipt_url from request_file", "format": "uri", "type": "string"}}, "required": ["receipt_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__wait_for_workflow_inputs
+
+**Description:** "Call right after request_workflow_inputs with the receipt_url it returned. Waits until the person pressed Run on the workflow card and returns {workflow_id, version_id, inputs}: pass them to trigger_workflow as they are. If it returns status \"waiting\", call it again with the same receipt_url."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"receipt_url": {"description": "The receipt_url from request_workflow_inputs", "format": "uri", "type": "string"}}, "required": ["receipt_url"], "type": "object"}
+```
+
+### mcp__plugin_eachlabs_eachlabs__watermark
+
+**Description:** "Overlay an image/video (input_urls = [base, overlay])."
+
+```json
+{"$schema": "http://json-schema.org/draft-07/schema#", "additionalProperties": false, "properties": {"container": {"default": "mp4", "description": "Output container", "enum": ["mp4", "webm", "mkv"], "type": "string"}, "input_urls": {"description": "Source media URLs", "items": {"format": "uri", "type": "string"}, "maxItems": 2, "minItems": 2, "type": "array"}, "x": {"default": 10, "description": "Overlay left edge in pixels from the base video's left edge.", "minimum": 0, "type": "integer"}, "y": {"default": 10, "description": "Overlay top edge in pixels from the base video's top edge.", "minimum": 0, "type": "integer"}}, "required": ["input_urls"], "type": "object"}
+```
