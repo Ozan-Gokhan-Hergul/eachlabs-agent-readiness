@@ -1,13 +1,20 @@
 # each::labs agent readiness review
 
-An independent, evidence-based review of how ready [each::labs](https://www.eachlabs.ai) is for its two kinds of users:
+An independent, evidence-based review by Ozan Hergül of how ready [each::labs](https://www.eachlabs.ai) is for its two kinds of users:
 
 1. **Developers**: the first five minutes from signup to a first generation, and whether costs shown in the API, dashboard and billing agree.
 2. **AI agents**: whether an agent using the each::labs MCP server, or reading only the docs, picks the right model, stays within budget and recovers from errors.
 
-Findings, with their status (verified / hypothesis / positive) and evidence, are in [`docs/FINDINGS.md`](docs/FINDINGS.md). Scope and method are in [`docs/PROJECT.md`](docs/PROJECT.md).
+**Unofficial.** This is an outside review, not affiliated with or endorsed by each::labs. It uses only public docs, the public model catalog, a few free read-only API calls and two zero-balance prediction requests. No money was spent.
 
-This is an outside review. It is not affiliated with each::labs.
+## Result
+
+Agents connected to the each::labs MCP plugin completed all 7 tasks that were run (6 passed the scorer; K3 passed on human review). The cost was high: 5 to 18 tool calls and 1 to 5 tool errors per task, search results too large for the client to show (155,000–945,000 characters), shell and Python or PowerShell to read them, and gaps filled from general knowledge. The main causes are on the tool side. `search_models` returns full schemas for every match, silently caps pages at 200, and can only search by name. A small read-only prototype of the proposed tool design ran the same two tasks (C1, X1) with 4 and 5 tool calls instead of 11 and 18, with no tool errors. The prototype also found a cheaper flat-price model that the name search had hidden. That comparison favours the prototype, which reads the same snapshot as the ground truth. The report states this and the other limitations.
+
+- **Report (one page):** [`REPORT.md`](REPORT.md)
+- **All findings** with status and evidence: [`docs/FINDINGS.md`](docs/FINDINGS.md)
+- **Eval results:** [`reports/eval-results.md`](reports/eval-results.md) (plugin, 7 tasks) and [`reports/eval-proto-comparison.md`](reports/eval-proto-comparison.md) (plugin vs. prototype)
+- **Scope and method:** [`docs/PROJECT.md`](docs/PROJECT.md)
 
 ## Setup
 
@@ -18,7 +25,20 @@ npm install
 cp .env.example .env   # set EACHLABS_API_KEY; only auth:check and predict:check read it
 ```
 
-## Tools
+## Tools at a glance
+
+| Command | What it does | Network |
+|---|---|---|
+| `npm run docs:check` | Maps where the public docs disagree (auth header, polling status literals, base URLs) and llms.txt coverage. | Public docs, cached |
+| `npm run auth:check` | Seven free read-only calls: which auth headers work and what the error bodies say. | API, needs key |
+| `npm run catalog:snapshot` | Snapshots the public model catalog (676 models) with capabilities and cost. | Public API, no key, cached |
+| `npm run predict:check` | Two prediction requests sent only at an exactly $0 balance, so they cannot spend. | API, needs key |
+| `npm run eval:truth` | Derives each eval task's expected answers from the snapshot and reports drift. | None |
+| `npm run eval:score` | Scores the recorded agent runs and writes the plugin vs. prototype comparison. | None |
+| `npm run proto:mcp` / `proto:smoke` | Runs / smoke-tests the prototype discovery MCP server (`find_models`, `get_model_details`). | None |
+| `npm test` / `npm run typecheck` | Unit tests and type check. | None |
+
+## Tool details
 
 ### `npm run docs:check`: docs consistency checker
 

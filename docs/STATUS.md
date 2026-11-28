@@ -2,7 +2,7 @@
 
 ## Top candidates for the report
 
-Ozan's shortlist (Session 02) for `REPORT.md`. Details and evidence are in `docs/FINDINGS.md`.
+Ozan's shortlist (Session 02) for `REPORT.md`. **Session 05: `REPORT.md` is written with five findings chosen by Ozan: F-034, F-021 + F-035, F-036 + F-040 (+ F-037), F-013, F-004.** Details and evidence are in `docs/FINDINGS.md`.
 
 - **F-013**: polling examples wait for `"error"`; the OpenAPI enum says `"failed"`. Code built from those examples may poll forever (docs verified; API behaviour still to confirm in Session 05).
 - **F-019**: every 401 has an empty `{}` body instead of the documented error message, so nothing tells a developer or an agent what to fix.
@@ -34,25 +34,23 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
     - Built the prototype discovery server `src/find-models-mcp/` (`npm run proto:mcp`, `npm run proto:smoke`) and the comparison protocol `evals/RUN_GUIDE_PROTO.md`.
 - No money spent. Balance: $0.00.
 
-## Next task: Session 05, prototype runs (Ozan) and comparison review
+## Next task: Ozan, pre-publication review (no Claude session needed)
 
-1. **Ozan:** follow [`evals/RUN_GUIDE_PROTO.md`](../evals/RUN_GUIDE_PROTO.md).
-    - Run `npm run proto:smoke` first, and stop if it doesn't print `OK`.
-    - Add this repo folder as a local plugin marketplace (**Customize > Plugins > Add marketplace**), install `find-models-proto`, switch the each::labs plugin off, and check with `/mcp` that only the prototype's two tools are visible.
-    - Save `evals/runs-proto/_setup.md`, then run C1 and X1 into `evals/runs-proto/` with the same preamble, model and settings as the plugin runs. Send the follow-up tool-list question after copying each final answer.
-2. **Session 05 (Claude):**
-    - Run `npm run eval:score` and read `reports/eval-proto-comparison.md`. Check the prototype's tool calls against `src/find-models-mcp/` behaviour, and note any description that misled the agent.
-    - Settle K3's `needs_review` with Ozan (`patientdesk-alania-2-text-to-speech`). Write the verdict in the run file's notes **only if Ozan agrees to edit that file**; otherwise in STATUS.
-    - Turn the comparison into findings, with the snapshot-bias limitation attached to every claim.
-3. Follow the end-of-session protocol in `CLAUDE.md`.
+`REPORT.md` and the new `README.md` are written (Session 05). Before making the repo public, Ozan decides on each item of the pre-publication list in the Session 05 log below:
+
+1. Local paths in three committed files (keep, or replace with placeholders).
+2. Old work email on the commits of merged PRs #1 to #4 on GitHub (PR refs keep the pre-rewrite commits).
+3. Screenshots that show name, email, avatar or the key name `video-test-key` (a05, a08, a10, a01–a04).
+4. Revoke `video-test-key` if it still exists (a08 shows it; its last four characters do not match the current key).
+
+Repo visibility is Ozan's to change. If any fix needs a Claude session, it is a small housekeeping session; otherwise the project is complete apart from the optional paid Session 06 below.
 
 ## Backlog (in order)
 
-- Session 06: cost reconciliation (paid; needs approval for each batch).
+- Session 06 (optional): cost reconciliation (paid; needs approval for each batch).
     - Include one deliberately failing prediction to confirm the real failure status (F-013).
     - Re-send the F-030 snippet body once there is a balance. A body missing required fields should be rejected without cost, but confirm first.
     - Check whether the docs describe the two `cost` shapes (F-033).
-- Session 07: `REPORT.md`. Include the prototype comparison with its limitation, and the 8 tasks not run, by decision.
 - Before the final report:
     - Re-run `npm run docs:check -- --refresh` and `npm run catalog:snapshot -- --refresh --details all`, because docs and catalog change (F-012's evidence page disappeared within a day).
     - Then run `npm run eval:truth` to see whether the frozen eval answers drifted.
@@ -174,3 +172,41 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
 - Verified: the manifests parse, the plugin names match, every path in `.mcp.json` exists, and the server starts with exactly that command from an unrelated working folder and lists `find_models` and `get_model_details`. `npm run proto:smoke` OK, `npm test` 126/126, `npm run typecheck` clean.
 - Not verified: that this client accepts a local folder in **Add marketplace** and loads the plugin's stdio server. No `claude` CLI is on PATH, so `claude plugin validate` was not run. Ozan checks this in step 1 to 3 of the guide.
 - No paid calls, no findings changed (the missing Developer menu is a Claude client matter, not an each::labs one). Next task is unchanged apart from the setup wording.
+
+### Session 05, 2026-11-28: prototype runs, final report, pre-publication check
+
+- Housekeeping:
+    - Committed `evals/runs-proto/C1.md`, `X1.md` and `_setup-proto.md` unchanged.
+    - The scorer looked only for `_setup.md`, so the prototype setup showed as "not recorded". `src/eval-score/index.ts` now also reads `_setup-proto.md` (the template's name); the run files were not touched.
+    - `npm run eval:score`: plugin pass 6, needs_review 1 (K3, passed on Ozan's human review in the run notes), not_run 8. Prototype: C1 pass (`flux-schnell`, 4 calls, 0 errors), X1 pass (no model, 5 calls, 0 errors). Plugin: C1 11 calls / 3 errors, X1 18 / 5.
+    - `npm test` 126/126, `npm run typecheck` clean.
+- F-040 (new, medium):
+    - Verified: the plugin's `name: "text-to-image"` search (C1, 307 results over 2 pages; and K2's 200) left out 20 of the 106 text-to-image models, including `flux-schnell` (flat $0.003). 221 of the 307 results were from other categories.
+    - Hypothesis: the cause. Ozan's first explanation (the slug lacks "text-to-image") was checked and does not hold: `p-image-ideogram` and 22 other returned models lack it too. Descriptions are not in the local catalog, so it could not be tested offline.
+    - The plugin agent's answer was correct as written (it told the user to set `thinking: "very low"`). The risk is that the pick depends on an easy-to-miss non-default setting ($0.015 at default, 5×).
+    - The "12 of 13 saved responses carry `cost`" point stays in F-037 as it was.
+- `README.md`: purpose and an unofficial / not-affiliated note, the one-paragraph result, a one-line-per-tool table, links to the report, findings and eval reports. The detailed tool sections are kept below as "Tool details".
+- `REPORT.md`: one page, structured as Ozan specified. About 650 words of prose (801 by `wc -w`, with the table and link markup).
+- Pre-publication check:
+    - Clean:
+        - The `.env` key is in no commit and in no file in the working tree (12-character fragment check over `git log --all -p` and all tracked files; 0 hits). `.env` was never tracked.
+        - The only key-like strings are docs placeholders (`YOUR_API_KEY`) and fake test fixtures.
+        - No tokens, cookies or account IDs in `evidence/*.json`.
+        - Commit authors on all local branches: `ozan@ozanhergul.com.tr` (plus Claude's noreply co-author line).
+        - a07's key is covered by red marker.
+    - For Ozan to decide:
+        - **Old email on GitHub:** merged PRs #1–#4 still list commits authored with the former work address, because GitHub keeps PR refs to the pre-rewrite commits. Only GitHub support can purge those refs, or Ozan can accept it.
+        - **Local paths (unchanged, as asked):**
+            - `plugins/find-models-proto/.mcp.json` L5, L7, L8 (`C:\nvm4w\nodejs\node.exe`, `D:\OzanHergulWS\demos\eachlabs-agent-readiness\...`)
+            - `evals/RUN_GUIDE_PROTO.md` L57–59, L68
+            - `evals/runs-proto/_setup-proto.md` L26
+            - Older versions of the same text are in the history.
+        - **Screenshots:**
+            - a01–a04 show the full name in the publisher field.
+            - a05 shows the name and an avatar photo at the bottom left; a second line under the name is cut off, so check it at full size.
+            - a08 and a10 show `ozan@ozanhergul.com.tr`. a10 also shows Türkiye as the billing country.
+            - a08 shows the key name `video-test-key` and its masked suffix. That suffix does not match the current key, so it is a different key, probably revoked; confirm in the dashboard.
+            - a05 also shows each::labs' own promotional workflow thumbnails with people's faces (their content, shown as captured).
+            - a07: check the red marker at full size; nothing readable was visible at normal view.
+        - **Minor:** `evidence/auth-check/*.json` keep Cloudflare `cf-ray` headers ending in `-SOF` (the edge location, Sofia).
+- No paid or authenticated calls, and no requests to each::labs at all. `docs/BUDGET.md` is unchanged.
