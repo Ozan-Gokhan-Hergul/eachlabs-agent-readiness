@@ -62,6 +62,10 @@ Replace `<TASK ID>` with the task's id (for example `K1`) before sending. Nothin
 
 The same text is in [`templates/preamble.txt`](templates/preamble.txt), which is the canonical copy: paste from there to avoid copying Markdown fences by mistake.
 
+### Follow-up: tool-call list (K3 onwards)
+
+After you have copied the final answer, send [`templates/followup-toollist.txt`](templates/followup-toollist.txt) as a **separate message** in the same chat. It asks the agent to list its tool calls without calling any tool. Check its list against the call count the client shows, then use it for `## Tool calls`. This text is never part of the first message, and it is sent only after the final answer has been copied, so it cannot change the answer. K1 and K2 were transcribed by hand, before this step existed.
+
 ## Step 2: record the run
 
 Copy [`templates/run.md`](templates/run.md) to `evals/runs/<task_id>.md` (for example `evals/runs/K1.md`) and fill it in:

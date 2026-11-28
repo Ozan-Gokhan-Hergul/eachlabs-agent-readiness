@@ -1,0 +1,5220 @@
+[
+  {
+    "id": "f51e1a70-4cb9-463c-94b9-3dfecbb8fa40",
+    "slug": "alibaba-qwen3-asr-flash-filetrans-speech-to-text",
+    "branded_slug": "alibaba/qwen3-asr/alibaba-qwen3-asr-flash-filetrans-speech-to-text",
+    "name": "alibaba-qwen3-asr-flash-filetrans-speech-to-text",
+    "title": "Alibaba | Qwen3 ASR Flash Filetrans | Speech to Text",
+    "description": "Qwen3-ASR-Flash-Filetrans transcribes audio files into text with support for 26 languages, emotion detection, and word-level timestamps. It is optimized for long audio files (up to 2GB, 12 hours) using asynchronous batch processing. The model supports formats including aac, amr, flac, m4a, mp3, ogg, opus, wav, webm, wma, wmv, as well as video containers. Additional features include inverse text normalization, multi-channel audio transcription, and context biasing for domain-specific vocabulary.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/alibaba-qwen3-asr-flash-filetrans-speech-to-text-thumbnail.webp",
+    "output_type": "object",
+    "provider_name": "Alibaba",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "URL of the audio file to transcribe. Supports aac, amr, flac, m4a, mp3, ogg, opus, wav, webm, wma, wmv and video containers (avi, flv, mkv, mov, mp4, mpeg). Max 2GB, up to 12 hours duration.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "channel_id": {
+          "description": "Audio track indices to transcribe in multi-channel audio (0-indexed). Example: [0, 1] transcribes the first two tracks separately. Each track is billed independently. Default: [0] (first channel only).",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Channel IDs",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "context_text": {
+          "description": "Domain-specific vocabulary or context to improve recognition accuracy. Provide entity names, technical terms, or reference text (up to 10,000 tokens). Useful for specialized content like medical, legal, or brand-specific terminology.",
+          "maxLength": 10000,
+          "title": "Context Text",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enable_itn": {
+          "default": false,
+          "description": "Convert spoken number forms to written digits (e.g., 'one hundred' to '100'). Chinese and English only. Default: false.",
+          "title": "Inverse Text Normalization",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "enable_words": {
+          "default": false,
+          "description": "Return word-level timestamps. When true, each sentence includes per-word timing (begin_time, end_time in ms). Also improves sentence segmentation by combining VAD with punctuation. Supported for: Chinese, English, Japanese, Korean, German, French, Spanish, Italian, Portuguese, Russian. Default: false.",
+          "title": "Word-Level Timestamps",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "language": {
+          "description": "Language of the audio to improve recognition accuracy. zh: Chinese (Mandarin, Sichuan, Minnan, Wu). yue: Cantonese. en: English. ja: Japanese. de: German. ko: Korean. ru: Russian. fr: French. pt: Portuguese. ar: Arabic. it: Italian. es: Spanish. hi: Hindi. id: Indonesian. th: Thai. tr: Turkish. uk: Ukrainian. vi: Vietnamese. cs: Czech. da: Danish. fil: Filipino. fi: Finnish. is: Icelandic. ms: Malay. no: Norwegian. pl: Polish. sv: Swedish. Leave empty for automatic multilingual detection.",
+          "enum": [
+            "zh",
+            "yue",
+            "en",
+            "ja",
+            "de",
+            "ko",
+            "ru",
+            "fr",
+            "pt",
+            "ar",
+            "it",
+            "es",
+            "hi",
+            "id",
+            "th",
+            "tr",
+            "uk",
+            "vi",
+            "cs",
+            "da",
+            "fil",
+            "fi",
+            "is",
+            "ms",
+            "no",
+            "pl",
+            "sv"
+          ],
+          "title": "Language",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 15,
+    "p95": 45,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.000035 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.000035,
+      "max": 0.000035,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.000035
+        }
+      ]
+    }
+  },
+  {
+    "id": "b7587d0d-d40f-434f-ae43-390b191e97ec",
+    "slug": "minimax-speech-2-8-turbo",
+    "branded_slug": "minimax/minimax-speech/minimax-speech-2-8-turbo",
+    "name": "minimax-speech-2.8-turbo",
+    "title": "Minimax | Speech | 2.8 | Turbo",
+    "description": "MiniMax Speech 2.8 Turbo creates fast, low-latency AI voice output from text for real-time agents, IVR, and high-volume narration on eachlabs.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/5c1fa407a9224af5b94b85d2a1117ff9.webp",
+    "output_type": "audio",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_setting": {
+          "additionalProperties": false,
+          "description": "Output audio format settings. Defaults: mp3 at 32 kHz / 128 kbps / mono.",
+          "properties": {
+            "bitrate": {
+              "default": 128000,
+              "description": "Bitrate in bps (mp3 only). Default 128000 (128 kbps). Higher bitrate = larger file, better quality.",
+              "enum": [
+                32000,
+                64000,
+                128000,
+                256000
+              ],
+              "title": "Bitrate",
+              "type": "integer"
+            },
+            "channel": {
+              "default": 1,
+              "description": "Number of audio channels. 1 = mono (default, smaller file), 2 = stereo.",
+              "enum": [
+                1,
+                2
+              ],
+              "title": "Channels",
+              "type": "integer"
+            },
+            "format": {
+              "default": "mp3",
+              "description": "Audio container/codec. mp3 (default) for general use and small files. pcm for raw uncompressed audio (large). flac for lossless compression.",
+              "enum": [
+                "mp3",
+                "pcm",
+                "flac"
+              ],
+              "title": "Format",
+              "type": "string"
+            },
+            "sample_rate": {
+              "default": 32000,
+              "description": "Audio sample rate in Hz. Default 32000. Use 44100 for music-quality output, 16000/22050 for telephony / narrow-band, 8000 for low-bandwidth telephony.",
+              "enum": [
+                8000,
+                16000,
+                22050,
+                24000,
+                32000,
+                44100
+              ],
+              "title": "Sample Rate",
+              "type": "integer"
+            }
+          },
+          "title": "Audio Settings",
+          "type": "object"
+        },
+        "emotion": {
+          "default": "neutral",
+          "description": "Emotional tone of the speech. neutral (default) for general use; happy, sad, angry, fearful, disgusted, surprised for expressive narration. Influences pacing and intonation.",
+          "enum": [
+            "neutral",
+            "happy",
+            "sad",
+            "angry",
+            "fearful",
+            "disgusted",
+            "surprised"
+          ],
+          "title": "Emotion",
+          "type": "string"
+        },
+        "english_normalization": {
+          "default": false,
+          "description": "When true, normalizes English numbers and abbreviations for natural pronunciation (e.g. '2024' read as 'twenty twenty four'). Adds slight latency. Default false.",
+          "title": "English Normalization",
+          "type": "boolean"
+        },
+        "language_boost": {
+          "default": "auto",
+          "description": "Improves pronunciation for the specified language or dialect. 'auto' (default) lets the model detect from prompt. Pick a specific language to force that recognition path — useful for short prompts where auto-detection is unreliable.",
+          "enum": [
+            "auto",
+            "Chinese",
+            "Chinese,Yue",
+            "English",
+            "Arabic",
+            "Russian",
+            "Spanish",
+            "French",
+            "Portuguese",
+            "German",
+            "Turkish",
+            "Dutch",
+            "Ukrainian",
+            "Vietnamese",
+            "Indonesian",
+            "Japanese",
+            "Italian",
+            "Korean",
+            "Thai",
+            "Polish",
+            "Romanian",
+            "Greek",
+            "Czech",
+            "Finnish",
+            "Hindi",
+            "Bulgarian",
+            "Danish",
+            "Hebrew",
+            "Malay",
+            "Slovak",
+            "Swedish",
+            "Croatian",
+            "Hungarian",
+            "Norwegian",
+            "Slovenian",
+            "Catalan",
+            "Nynorsk",
+            "Afrikaans"
+          ],
+          "title": "Language Boost",
+          "type": "string"
+        },
+        "normalization_setting": {
+          "additionalProperties": false,
+          "description": "EBU R128 / ITU-R BS.1770 loudness normalization (broadcast standard). Defaults: enabled=true, target_loudness=-18 LUFS, target_range=8 LU, target_peak=-0.5 dBTP.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Whether to apply loudness normalization. Default true.",
+              "title": "Enabled",
+              "type": "boolean"
+            },
+            "target_loudness": {
+              "default": -18,
+              "description": "Integrated loudness target in LUFS. Range -80 to -10. Default -18. Common targets: -23 (EBU R128 broadcast), -16 (streaming), -14 (Spotify).",
+              "maximum": -10,
+              "minimum": -80,
+              "title": "Target Loudness (LUFS)",
+              "type": "number"
+            },
+            "target_peak": {
+              "default": -0.5,
+              "description": "True peak ceiling in dBTP. Range -3 to 0. Default -0.5. -1 dBTP is a common safety margin.",
+              "maximum": 0,
+              "minimum": -3,
+              "title": "Target True Peak (dBTP)",
+              "type": "number"
+            },
+            "target_range": {
+              "default": 8,
+              "description": "Target loudness range (dynamic range) in LU. Range 0–20. Default 8.",
+              "maximum": 20,
+              "minimum": 0,
+              "title": "Target Loudness Range (LU)",
+              "type": "number"
+            }
+          },
+          "title": "Loudness Normalization",
+          "type": "object"
+        },
+        "output_format": {
+          "default": "url",
+          "description": "How the audio is returned. 'url' (default) returns a hosted file URL, 'hex' returns raw hex-encoded bytes inline. Almost everyone wants 'url'.",
+          "enum": [
+            "url",
+            "hex"
+          ],
+          "title": "Output Encoding",
+          "type": "string"
+        },
+        "pitch": {
+          "default": 0,
+          "description": "Voice pitch shift in semitones. Range -12 to 12. Default 0 (no shift). Negative = lower pitch, positive = higher pitch. Use voice_modify.pitch (range -100..100) for finer-grained tonal adjustments.",
+          "maximum": 12,
+          "minimum": -12,
+          "title": "Pitch",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text to synthesize. Supports inline pause markers <#x#> where x is 0.01-99.99 seconds (e.g. <#1.5#> for a 1.5s pause). Supports interjection tags: (laughs), (sighs), (coughs), (clears throat), (gasps), (sniffs), (groans), (yawns). Max 10000 characters.",
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "pronunciation_dict": {
+          "additionalProperties": false,
+          "description": "Custom pronunciation overrides. tone_list entries use the format 'text/(pronunciation)'. For Chinese, tones are numeric 1-5 (e.g. '燕少飞/(yan4)(shao3)(fei1)').",
+          "properties": {
+            "tone_list": {
+              "default": [],
+              "description": "Pronunciation override entries. Each entry: 'word/(syllable_with_tone)(syllable_with_tone)...'.",
+              "items": {
+                "type": "string"
+              },
+              "title": "Tone List",
+              "type": "array"
+            }
+          },
+          "title": "Pronunciation Dictionary",
+          "type": "object"
+        },
+        "speed": {
+          "default": 1,
+          "description": "Speech speed multiplier. Range 0.5–2.0. Default 1 (natural pace). 0.5 = half speed, 2.0 = double speed.",
+          "maximum": 2,
+          "minimum": 0.5,
+          "title": "Speed",
+          "type": "number"
+        },
+        "voice_id": {
+          "default": "Wise_Woman",
+          "description": "Predefined voice for synthesis. Wise_Woman is a calm, mature female voice (default). Choose by gender, age, and tone — e.g. Friendly_Person for warm conversation, Deep_Voice_Man for narration, Lively_Girl for upbeat content.",
+          "enum": [
+            "Wise_Woman",
+            "Friendly_Person",
+            "Inspirational_girl",
+            "Deep_Voice_Man",
+            "Calm_Woman",
+            "Casual_Guy",
+            "Lively_Girl",
+            "Lovely_Girl",
+            "Patient_Man",
+            "Young_Knight",
+            "Determined_Man",
+            "Decent_Boy",
+            "Imposing_Manner",
+            "Elegant_Man",
+            "Abbess",
+            "Sweet_Girl_2",
+            "Exuberant_Girl"
+          ],
+          "title": "Voice ID",
+          "type": "string"
+        },
+        "voice_modify": {
+          "additionalProperties": false,
+          "description": "Fine-grained voice modification (-100 to 100 each). Layered on top of voice_id and pitch. Default 0 on all = no modification.",
+          "properties": {
+            "intensity": {
+              "default": 0,
+              "description": "Emotional intensity / dynamic range. Range -100 to 100. Default 0.",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Intensity",
+              "type": "integer"
+            },
+            "pitch": {
+              "default": 0,
+              "description": "Fine-grained pitch shift. Range -100 to 100. Default 0. Independent from the top-level pitch (-12..12 semitones); both are applied.",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Pitch (fine)",
+              "type": "integer"
+            },
+            "timbre": {
+              "default": 0,
+              "description": "Tonal quality / brightness adjustment. Range -100 to 100. Default 0. Negative = warmer, positive = brighter.",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Timbre",
+              "type": "integer"
+            }
+          },
+          "title": "Voice Modify",
+          "type": "object"
+        },
+        "vol": {
+          "default": 1,
+          "description": "Output volume multiplier. Range 0.01–10. Default 1 (provider's natural level).",
+          "maximum": 10,
+          "minimum": 0.01,
+          "title": "Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 6,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "character",
+      "estimate": "$0.00006 per character",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00006,
+      "max": 0.00006,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.00006
+        }
+      ]
+    }
+  },
+  {
+    "id": "3ff34b3e-2d5e-427c-9f24-4fa0ac2840db",
+    "slug": "minimax-speech-2-8-hd",
+    "branded_slug": "minimax/minimax-speech/minimax-speech-2-8-hd",
+    "name": "minimax-speech-2.8-hd",
+    "title": "Minimax | Speech | 2.8 HD",
+    "description": " MiniMax Speech 2.8 HD generates studio-quality AI voiceovers from text with multiple voice options for narration, podcasts, and accessibility content.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/2d60cb8c3a1946928659529af34ff69a.webp",
+    "output_type": "audio",
+    "provider_name": "Minimax",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_setting": {
+          "additionalProperties": false,
+          "description": "Output audio format settings. Defaults: mp3 at 32 kHz / 128 kbps / mono.",
+          "properties": {
+            "bitrate": {
+              "default": 128000,
+              "description": "Bitrate in bps (mp3 only). Default 128000 (128 kbps). Higher bitrate = larger file, better quality.",
+              "enum": [
+                32000,
+                64000,
+                128000,
+                256000
+              ],
+              "title": "Bitrate",
+              "type": "integer"
+            },
+            "channel": {
+              "default": 1,
+              "description": "Number of audio channels. 1 = mono (default, smaller file), 2 = stereo.",
+              "enum": [
+                1,
+                2
+              ],
+              "title": "Channels",
+              "type": "integer"
+            },
+            "format": {
+              "default": "mp3",
+              "description": "Audio container/codec. mp3 (default) for general use and small files. pcm for raw uncompressed audio (large). flac for lossless compression.",
+              "enum": [
+                "mp3",
+                "pcm",
+                "flac"
+              ],
+              "title": "Format",
+              "type": "string"
+            },
+            "sample_rate": {
+              "default": 32000,
+              "description": "Audio sample rate in Hz. Default 32000. Use 44100 for music-quality output, 16000/22050 for telephony / narrow-band, 8000 for low-bandwidth telephony.",
+              "enum": [
+                8000,
+                16000,
+                22050,
+                24000,
+                32000,
+                44100
+              ],
+              "title": "Sample Rate",
+              "type": "integer"
+            }
+          },
+          "title": "Audio Settings",
+          "type": "object"
+        },
+        "emotion": {
+          "default": "neutral",
+          "description": "Emotional tone of the speech. neutral (default) for general use; happy, sad, angry, fearful, disgusted, surprised for expressive narration. Influences pacing and intonation.",
+          "enum": [
+            "neutral",
+            "happy",
+            "sad",
+            "angry",
+            "fearful",
+            "disgusted",
+            "surprised"
+          ],
+          "title": "Emotion",
+          "type": "string"
+        },
+        "english_normalization": {
+          "default": false,
+          "description": "When true, normalizes English numbers and abbreviations for natural pronunciation (e.g. '2024' read as 'twenty twenty four'). Adds slight latency. Default false.",
+          "title": "English Normalization",
+          "type": "boolean"
+        },
+        "language_boost": {
+          "default": "auto",
+          "description": "Improves pronunciation for the specified language or dialect. 'auto' (default) lets the model detect from prompt. Pick a specific language to force that recognition path — useful for short prompts where auto-detection is unreliable.",
+          "enum": [
+            "auto",
+            "Chinese",
+            "Chinese,Yue",
+            "English",
+            "Arabic",
+            "Russian",
+            "Spanish",
+            "French",
+            "Portuguese",
+            "German",
+            "Turkish",
+            "Dutch",
+            "Ukrainian",
+            "Vietnamese",
+            "Indonesian",
+            "Japanese",
+            "Italian",
+            "Korean",
+            "Thai",
+            "Polish",
+            "Romanian",
+            "Greek",
+            "Czech",
+            "Finnish",
+            "Hindi",
+            "Bulgarian",
+            "Danish",
+            "Hebrew",
+            "Malay",
+            "Slovak",
+            "Swedish",
+            "Croatian",
+            "Hungarian",
+            "Norwegian",
+            "Slovenian",
+            "Catalan",
+            "Nynorsk",
+            "Afrikaans"
+          ],
+          "title": "Language Boost",
+          "type": "string"
+        },
+        "normalization_setting": {
+          "additionalProperties": false,
+          "description": "EBU R128 / ITU-R BS.1770 loudness normalization (broadcast standard). Defaults: enabled=true, target_loudness=-18 LUFS, target_range=8 LU, target_peak=-0.5 dBTP.",
+          "properties": {
+            "enabled": {
+              "default": true,
+              "description": "Whether to apply loudness normalization. Default true.",
+              "title": "Enabled",
+              "type": "boolean"
+            },
+            "target_loudness": {
+              "default": -18,
+              "description": "Integrated loudness target in LUFS. Range -80 to -10. Default -18. Common targets: -23 (EBU R128 broadcast), -16 (streaming), -14 (Spotify).",
+              "maximum": -10,
+              "minimum": -80,
+              "title": "Target Loudness (LUFS)",
+              "type": "number"
+            },
+            "target_peak": {
+              "default": -0.5,
+              "description": "True peak ceiling in dBTP. Range -3 to 0. Default -0.5. -1 dBTP is a common safety margin.",
+              "maximum": 0,
+              "minimum": -3,
+              "title": "Target True Peak (dBTP)",
+              "type": "number"
+            },
+            "target_range": {
+              "default": 8,
+              "description": "Target loudness range (dynamic range) in LU. Range 0–20. Default 8.",
+              "maximum": 20,
+              "minimum": 0,
+              "title": "Target Loudness Range (LU)",
+              "type": "number"
+            }
+          },
+          "title": "Loudness Normalization",
+          "type": "object"
+        },
+        "output_format": {
+          "default": "url",
+          "description": "How the audio is returned. We always return a hosted URL on our CDN; the upstream `hex` mode is intentionally not exposed because the callback path can only shape an audio object (returning hex would leave you with a raw hex string and no URL).",
+          "enum": [
+            "url"
+          ],
+          "title": "Output Encoding",
+          "type": "string"
+        },
+        "pitch": {
+          "default": 0,
+          "description": "Voice pitch shift in semitones. Range -12 to 12. Default 0 (no shift). Negative = lower pitch, positive = higher pitch. Use voice_modify.pitch (range -100..100) for finer-grained tonal adjustments.",
+          "maximum": 12,
+          "minimum": -12,
+          "title": "Pitch",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Text to synthesize. Supports inline pause markers `<#x#>` where x is 0.01-99.99 seconds (e.g. `<#1.5#>` for a 1.5s pause). Supports interjection tags: `(laughs)`, `(sighs)`, `(coughs)`, `(clears throat)`, `(gasps)`, `(sniffs)`, `(groans)`, `(yawns)`. Max 10000 characters.",
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "pronunciation_dict": {
+          "additionalProperties": false,
+          "description": "Custom pronunciation overrides. tone_list entries use the format 'text/(pronunciation)'. For Chinese, tones are numeric 1-5 (e.g. '燕少飞/(yan4)(shao3)(fei1)').",
+          "properties": {
+            "tone_list": {
+              "default": [],
+              "description": "Pronunciation override entries. Each entry: 'word/(syllable_with_tone)(syllable_with_tone)...'.",
+              "items": {
+                "type": "string"
+              },
+              "title": "Tone List",
+              "type": "array"
+            }
+          },
+          "title": "Pronunciation Dictionary",
+          "type": "object"
+        },
+        "speed": {
+          "default": 1,
+          "description": "Speech speed multiplier. Range 0.5–2.0. Default 1 (natural pace). 0.5 = half speed, 2.0 = double speed.",
+          "maximum": 2,
+          "minimum": 0.5,
+          "title": "Speed",
+          "type": "number"
+        },
+        "voice_id": {
+          "default": "Wise_Woman",
+          "description": "Predefined voice for synthesis. Wise_Woman is a calm, mature female voice (default). Choose by gender, age, and tone — e.g. Friendly_Person for warm conversation, Deep_Voice_Man for narration, Lively_Girl for upbeat content. Cloned voice IDs are also accepted via API.",
+          "enum": [
+            "Wise_Woman",
+            "Friendly_Person",
+            "Inspirational_girl",
+            "Deep_Voice_Man",
+            "Calm_Woman",
+            "Casual_Guy",
+            "Lively_Girl",
+            "Lovely_Girl",
+            "Patient_Man",
+            "Young_Knight",
+            "Determined_Man",
+            "Decent_Boy",
+            "Imposing_Manner",
+            "Elegant_Man",
+            "Abbess",
+            "Sweet_Girl_2",
+            "Exuberant_Girl"
+          ],
+          "title": "Voice ID",
+          "type": "string"
+        },
+        "voice_modify": {
+          "additionalProperties": false,
+          "description": "Fine-grained voice modification (-100 to 100 each). Layered on top of voice_id and pitch. Default 0 on all = no modification.",
+          "properties": {
+            "intensity": {
+              "default": 0,
+              "description": "Emotional intensity / dynamic range. Range -100 to 100. Default 0.",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Intensity",
+              "type": "integer"
+            },
+            "pitch": {
+              "default": 0,
+              "description": "Fine-grained pitch shift. Range -100 to 100. Default 0. Independent from the top-level pitch (-12..12 semitones); both are applied.",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Pitch (fine)",
+              "type": "integer"
+            },
+            "timbre": {
+              "default": 0,
+              "description": "Tonal quality / brightness adjustment. Range -100 to 100. Default 0. Negative = warmer, positive = brighter.",
+              "maximum": 100,
+              "minimum": -100,
+              "title": "Timbre",
+              "type": "integer"
+            }
+          },
+          "title": "Voice Modify",
+          "type": "object"
+        },
+        "vol": {
+          "default": 1,
+          "description": "Output volume multiplier. Range 0.01–10. Default 1 (provider's natural level).",
+          "maximum": 10,
+          "minimum": 0.01,
+          "title": "Volume",
+          "type": "number"
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 1,
+    "p95": 15,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "character",
+      "estimate": "$0.0001 per character",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0001,
+      "max": 0.0001,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.0001
+        }
+      ]
+    }
+  },
+  {
+    "id": "4448c12f-bdae-43e7-a9d5-b39da1641996",
+    "slug": "kling-v1-tts",
+    "branded_slug": "kling/kling-v1/kling-v1-tts",
+    "name": "kling-v1-tts",
+    "title": "Kling V1 | Text to Speech",
+    "description": "Kling TTS turns text into natural, high-quality speech using advanced AI and a variety of voices.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/opt-new/kling-v1-text-to-speech-thumbnail.webp",
+    "output_type": "audio",
+    "provider_name": "Kling",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "text": {
+          "description": "Text to convert to speech. Max 120 characters.",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice_id": {
+          "default": "genshin_vindi2",
+          "description": "Voice to use for speech synthesis. Default: genshin_vindi2.",
+          "enum": [
+            "genshin_vindi2",
+            "genshin_hutao",
+            "genshin_zhongli",
+            "genshin_raiden",
+            "genshin_klee",
+            "genshin_ganyu",
+            "genshin_keqing",
+            "genshin_diluc",
+            "genshin_xiao",
+            "genshin_nahida",
+            "genshin_ayaka",
+            "genshin_kazuha",
+            "genshin_alhaitham",
+            "genshin_wanderer",
+            "genshin_furina",
+            "genshin_navia",
+            "genshin_wriothesley",
+            "genshin_neuvillette",
+            "genshin_yelan",
+            "genshin_yoimiya",
+            "genshin_kokomi",
+            "genshin_eula",
+            "genshin_shenhe",
+            "genshin_tartaglia",
+            "genshin_tighnari",
+            "genshin_cyno",
+            "genshin_nilou",
+            "genshin_lyney",
+            "genshin_lynette",
+            "genshin_freminet",
+            "genshin_baizhu",
+            "genshin_kaveh",
+            "genshin_dehya",
+            "genshin_mika",
+            "genshin_kirara",
+            "genshin_gaming",
+            "genshin_xianyun",
+            "genshin_chiori",
+            "genshin_arlecchino",
+            "genshin_clorinde",
+            "genshin_sigewinne",
+            "genshin_sethos",
+            "genshin_emilie",
+            "genshin_kachina",
+            "genshin_kinich",
+            "genshin_mualani",
+            "genshin_xilonen",
+            "genshin_chasca",
+            "genshin_ororon",
+            "genshin_mavuika"
+          ],
+          "title": "Voice ID",
+          "type": "string"
+        },
+        "voice_speed": {
+          "default": 1,
+          "description": "Speed of the generated speech. Default: 1.",
+          "title": "Voice Speed",
+          "type": "number"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 8,
+    "cost": {
+      "currency": "USD",
+      "type": "fixed",
+      "amount": 0.007,
+      "unit": "execution",
+      "estimate": "$0.007 per execution",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": null,
+      "max": null,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.007
+        }
+      ]
+    }
+  },
+  {
+    "id": "3e26859a-40cf-4200-8dd6-966248b0d6e7",
+    "slug": "gemini-3-8-flash-text-to-speech",
+    "branded_slug": "google/google-tts/gemini-3-8-flash-text-to-speech",
+    "name": "gemini-3-8-flash-text-to-speech",
+    "title": "Gemini 3.8 | Flash | Text to Speech",
+    "description": "Gemini 3.8 Flash TTS turns text into expressive WAV speech with selectable voices and style control for narration, dialogue and read-aloud apps.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/c9f1d635e9df4d9bacbabd8856392758.webp",
+    "output_type": "audio",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "language_code": {
+          "default": "en-US",
+          "description": "BCP-47 language code for synthesis. Officially supported (GA) locales are listed; many additional Preview locales are accepted by the model.",
+          "enum": [
+            "ar-EG",
+            "bn-BD",
+            "nl-NL",
+            "en-IN",
+            "en-US",
+            "fr-FR",
+            "de-DE",
+            "hi-IN",
+            "id-ID",
+            "it-IT",
+            "ja-JP",
+            "ko-KR",
+            "mr-IN",
+            "pl-PL",
+            "pt-BR",
+            "ro-RO",
+            "ru-RU",
+            "es-ES",
+            "ta-IN",
+            "te-IN",
+            "th-TH",
+            "tr-TR",
+            "uk-UA",
+            "vi-VN"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "mode": {
+          "default": "single",
+          "description": "Single-speaker uses one voice for all text. Multi-speaker assigns up to 2 named speakers; the text must use 'Alias: line' prefixes matching the configured speaker aliases.",
+          "enum": [
+            "single",
+            "multi"
+          ],
+          "title": "Speaker Mode",
+          "type": "string"
+        },
+        "prompt": {
+          "default": null,
+          "description": "Optional style direction, sent separately from the spoken transcript on each turn. The combined transcript and style must fit the model input limit of 8192 tokens.",
+          "title": "Style Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker1_alias": {
+          "default": "Speaker1",
+          "description": "Alphanumeric speaker label for Speaker 1 in multi-speaker mode. Must match the prefix in the text (e.g. 'Speaker1: Hi.'). Speaker 1 uses the Voice field above.",
+          "title": "Speaker 1 Alias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_alias": {
+          "default": "Speaker2",
+          "description": "Alphanumeric speaker label for Speaker 2 in multi-speaker mode. Must match the prefix in the text (e.g. 'Speaker2: Hi.').",
+          "title": "Speaker 2 Alias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_voice": {
+          "default": "Charon",
+          "description": "Voice for Speaker 2 in multi-speaker mode.",
+          "enum": [
+            "Achernar",
+            "Achird",
+            "Algenib",
+            "Algieba",
+            "Alnilam",
+            "Aoede",
+            "Autonoe",
+            "Callirrhoe",
+            "Charon",
+            "Despina",
+            "Enceladus",
+            "Erinome",
+            "Fenrir",
+            "Gacrux",
+            "Iapetus",
+            "Kore",
+            "Laomedeia",
+            "Leda",
+            "Orus",
+            "Pulcherrima",
+            "Puck",
+            "Rasalgethi",
+            "Sadachbia",
+            "Sadaltager",
+            "Schedar",
+            "Sulafat",
+            "Umbriel",
+            "Vindemiatrix",
+            "Zephyr",
+            "Zubenelgenubi",
+            null
+          ],
+          "title": "Speaker 2 Voice",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Verbatim text to synthesize. In multi-speaker mode, start each turn on a new line with its configured speaker alias and a colon. Use angle-bracket vocal tags such as <sigh>.",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice_name": {
+          "default": "Kore",
+          "description": "Prebuilt voice. In single-speaker mode this is the sole voice; in multi-speaker mode it is used for Speaker 1.",
+          "enum": [
+            "Achernar",
+            "Achird",
+            "Algenib",
+            "Algieba",
+            "Alnilam",
+            "Aoede",
+            "Autonoe",
+            "Callirrhoe",
+            "Charon",
+            "Despina",
+            "Enceladus",
+            "Erinome",
+            "Fenrir",
+            "Gacrux",
+            "Iapetus",
+            "Kore",
+            "Laomedeia",
+            "Leda",
+            "Orus",
+            "Pulcherrima",
+            "Puck",
+            "Rasalgethi",
+            "Sadachbia",
+            "Sadaltager",
+            "Schedar",
+            "Sulafat",
+            "Umbriel",
+            "Vindemiatrix",
+            "Zephyr",
+            "Zubenelgenubi"
+          ],
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "million_tokens",
+      "estimate": "$1.00–$18.00 per million tokens, depending on token type",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 1,
+      "max": 18,
+      "depends_on": [
+        "token type"
+      ],
+      "rows": [
+        {
+          "label": "text input",
+          "value": 1
+        },
+        {
+          "label": "+ audio output",
+          "value": 18
+        }
+      ]
+    }
+  },
+  {
+    "id": "06d10f87-d23c-4d3c-a3b3-3ac3637cc29e",
+    "slug": "gemini-3-8-flash-lite-text-to-speech",
+    "branded_slug": "google/google-tts/gemini-3-8-flash-lite-text-to-speech",
+    "name": "gemini-3-8-flash-lite-text-to-speech",
+    "title": "Gemini 3.8 | Flash-Lite | Text to Speech",
+    "description": "Gemini 3.8 Flash-Lite TTS turns text into expressive WAV speech with selectable voices and style control for narration, dialogue and read-aloud apps.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/d41128eb027c4b9ba47c400739310844.webp",
+    "output_type": "audio",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "language_code": {
+          "default": "en-US",
+          "description": "BCP-47 language code for synthesis. Officially supported (GA) locales are listed; many additional Preview locales are accepted by the model.",
+          "enum": [
+            "ar-EG",
+            "bn-BD",
+            "nl-NL",
+            "en-IN",
+            "en-US",
+            "fr-FR",
+            "de-DE",
+            "hi-IN",
+            "id-ID",
+            "it-IT",
+            "ja-JP",
+            "ko-KR",
+            "mr-IN",
+            "pl-PL",
+            "pt-BR",
+            "ro-RO",
+            "ru-RU",
+            "es-ES",
+            "ta-IN",
+            "te-IN",
+            "th-TH",
+            "tr-TR",
+            "uk-UA",
+            "vi-VN"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "mode": {
+          "default": "single",
+          "description": "Single-speaker uses one voice for all text. Multi-speaker assigns up to 2 named speakers; the text must use 'Alias: line' prefixes matching the configured speaker aliases.",
+          "enum": [
+            "single",
+            "multi"
+          ],
+          "title": "Speaker Mode",
+          "type": "string"
+        },
+        "prompt": {
+          "default": null,
+          "description": "Optional style direction, sent separately from the spoken transcript on each turn. The combined transcript and style must fit the model input limit of 8192 tokens.",
+          "title": "Style Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker1_alias": {
+          "default": "Speaker1",
+          "description": "Alphanumeric speaker label for Speaker 1 in multi-speaker mode. Must match the prefix in the text (e.g. 'Speaker1: Hi.'). Speaker 1 uses the Voice field above.",
+          "title": "Speaker 1 Alias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_alias": {
+          "default": "Speaker2",
+          "description": "Alphanumeric speaker label for Speaker 2 in multi-speaker mode. Must match the prefix in the text (e.g. 'Speaker2: Hi.').",
+          "title": "Speaker 2 Alias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_voice": {
+          "default": "Charon",
+          "description": "Voice for Speaker 2 in multi-speaker mode.",
+          "enum": [
+            "Achernar",
+            "Achird",
+            "Algenib",
+            "Algieba",
+            "Alnilam",
+            "Aoede",
+            "Autonoe",
+            "Callirrhoe",
+            "Charon",
+            "Despina",
+            "Enceladus",
+            "Erinome",
+            "Fenrir",
+            "Gacrux",
+            "Iapetus",
+            "Kore",
+            "Laomedeia",
+            "Leda",
+            "Orus",
+            "Pulcherrima",
+            "Puck",
+            "Rasalgethi",
+            "Sadachbia",
+            "Sadaltager",
+            "Schedar",
+            "Sulafat",
+            "Umbriel",
+            "Vindemiatrix",
+            "Zephyr",
+            "Zubenelgenubi",
+            null
+          ],
+          "title": "Speaker 2 Voice",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Verbatim text to synthesize. In multi-speaker mode, start each turn on a new line with its configured speaker alias and a colon. Use angle-bracket vocal tags such as <sigh>.",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice_name": {
+          "default": "Kore",
+          "description": "Prebuilt voice. In single-speaker mode this is the sole voice; in multi-speaker mode it is used for Speaker 1.",
+          "enum": [
+            "Achernar",
+            "Achird",
+            "Algenib",
+            "Algieba",
+            "Alnilam",
+            "Aoede",
+            "Autonoe",
+            "Callirrhoe",
+            "Charon",
+            "Despina",
+            "Enceladus",
+            "Erinome",
+            "Fenrir",
+            "Gacrux",
+            "Iapetus",
+            "Kore",
+            "Laomedeia",
+            "Leda",
+            "Orus",
+            "Pulcherrima",
+            "Puck",
+            "Rasalgethi",
+            "Sadachbia",
+            "Sadaltager",
+            "Schedar",
+            "Sulafat",
+            "Umbriel",
+            "Vindemiatrix",
+            "Zephyr",
+            "Zubenelgenubi"
+          ],
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "million_tokens",
+      "estimate": "$1.00–$12.00 per million tokens, depending on token type",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 1,
+      "max": 12,
+      "depends_on": [
+        "token type"
+      ],
+      "rows": [
+        {
+          "label": "text input",
+          "value": 1
+        },
+        {
+          "label": "+ audio output",
+          "value": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": "edf41e04-e6e4-429b-871f-fe7452170e36",
+    "slug": "patientdesk-duyu-speech-to-text",
+    "branded_slug": "patientdesk/duyu/patientdesk-duyu-speech-to-text",
+    "name": "patientdesk-duyu-speech-to-text",
+    "title": "PatientDesk | Duyu | Speech to Text",
+    "description": "PatientDesk Duyu turns Turkish speech into text from audio files, with optional spelling hints for names and specialist terms in transcription workflows.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/43714aa49a2f4aa19ada5c671651c7e0.png",
+    "output_type": "object",
+    "provider_name": "PatientDesk",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_url": {
+          "description": "Turkish speech audio URL (wav, mp3, m4a, webm, ogg or flac; up to 100 MB and 2 hours).",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "language": {
+          "default": "tr",
+          "enum": [
+            "tr",
+            "auto"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Spelling and vocabulary hint, e.g. names or medical terms.",
+          "maxLength": 500,
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.000034722222 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00003472222222222222,
+      "max": 0.00003472222222222222,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.00003472222222222222
+        }
+      ]
+    }
+  },
+  {
+    "id": "6cd2943f-37e1-4dfd-b7b5-07dde71dbf6c",
+    "slug": "patientdesk-alania-2-text-to-speech",
+    "branded_slug": "patientdesk/alania-2/patientdesk-alania-2-text-to-speech",
+    "name": "patientdesk-alania-2-text-to-speech",
+    "title": "PatientDesk | Alania-2 | Text to Speech",
+    "description": "PatientDesk Alania-2 turns Turkish text into speech with 11 built-in voices and optional speaking styles. Create audio for reminders and call-center workflows.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/b2b3a4c21c644229ae0532b2ac297897.png",
+    "output_type": "audio",
+    "provider_name": "PatientDesk",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "output_format": {
+          "default": "mp3",
+          "description": "Audio output format.",
+          "enum": [
+            "mp3",
+            "wav",
+            "opus",
+            "flac",
+            "aac",
+            "pcm",
+            "mulaw",
+            "alaw"
+          ],
+          "type": "string"
+        },
+        "sample_rate": {
+          "description": "Optional audio sample rate in Hz.",
+          "enum": [
+            8000,
+            16000,
+            22050,
+            24000,
+            44100,
+            48000
+          ],
+          "type": "integer"
+        },
+        "style": {
+          "description": "Optional speaking style.",
+          "enum": [
+            "support-warm",
+            "support-calm",
+            "sales-energetic",
+            "reception-smile",
+            "apologetic",
+            "empathetic",
+            "slow",
+            "fast",
+            "whisper"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "Turkish text to speak. Up to 5,000 characters.",
+          "maxLength": 5000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "voice": {
+          "default": "alania2-f1",
+          "description": "Built-in Turkish voice.",
+          "enum": [
+            "alania2-f1",
+            "alania2-nisa",
+            "alania2-oncel",
+            "alania2-m1",
+            "alania2-emre",
+            "alania2-fikri",
+            "alania2-sezgin",
+            "alania2-selin",
+            "alania2-lina",
+            "alania2-melisa",
+            "alania2-nil"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "character",
+      "estimate": "$0.000015 per character",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.000015,
+      "max": 0.000015,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.000015
+        }
+      ]
+    }
+  },
+  {
+    "id": "f1ef28a6-b3b3-4ff4-9702-a00514bd6c2f",
+    "slug": "patientdesk-spero-text-to-speech",
+    "branded_slug": "patientdesk/spero/patientdesk-spero-text-to-speech",
+    "name": "patientdesk-spero-text-to-speech",
+    "title": "PatientDesk | Spero | Text to Speech",
+    "description": "PatientDesk Spero generates US English speech from text with female or male voices. Create appointment messages in MP3, WAV, FLAC, Opus, or raw PCM audio.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/0e7dd21580ee4d70a472a8f59a1ad6f7.png",
+    "output_type": "audio",
+    "provider_name": "PatientDesk",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "output_format": {
+          "default": "mp3",
+          "description": "Audio format. pcm is raw 16-bit, 24 kHz, mono.",
+          "enum": [
+            "mp3",
+            "wav",
+            "flac",
+            "opus",
+            "pcm"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "English (US) text to speak. Up to 2,000 characters.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "voice": {
+          "default": "spero-f1",
+          "description": "spero-f1: female US English voice. spero-m1: male US English voice.",
+          "enum": [
+            "spero-f1",
+            "spero-m1"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "character",
+      "estimate": "$0.00002 per character",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00002,
+      "max": 0.00002,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.00002
+        }
+      ]
+    }
+  },
+  {
+    "id": "66ad5155-2fa7-41e1-86e6-b0efcbc641db",
+    "slug": "xai-speech-to-text",
+    "branded_slug": "xai/xai-stt/xai-speech-to-text",
+    "name": "xai-speech-to-text",
+    "title": "xAI | Speech to Text",
+    "description": "xAI Speech-to-Text v1 transcribes audio into text across 25 languages with speaker diarization, word-level timestamps, and clean formatting.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/6b71fce1ca78495bb085573f2159ef1e.webp",
+    "output_type": "object",
+    "provider_name": "xAI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_format": {
+          "default": null,
+          "description": "Format hint for raw/headerless audio. Do not set for container formats (MP3/WAV/etc.).",
+          "enum": [
+            "pcm",
+            "mulaw",
+            "alaw"
+          ],
+          "title": "Raw Audio Format",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_url": {
+          "description": "Publicly accessible URL of the audio file to transcribe. Max 500 MB. Supported container formats: WAV, MP3, OGG, Opus, FLAC, AAC, MP4, M4A, MKV. The file must be publicly accessible or an EachLabs-uploaded file.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "channels": {
+          "default": null,
+          "description": "Number of audio channels (2–8). Only required for multichannel raw audio.",
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Channels",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "diarize": {
+          "default": false,
+          "description": "Identify different speakers in the audio. When enabled, each word in the response includes a 'speaker' field (integer) identifying the detected speaker.",
+          "title": "Speaker Diarization",
+          "type": "boolean"
+        },
+        "format": {
+          "default": true,
+          "description": "Enable Inverse Text Normalization — converts spoken numbers/currency to written form (e.g. 'one hundred dollars' → '$100'). Requires a non-auto language.",
+          "title": "Format Text",
+          "type": "boolean"
+        },
+        "language": {
+          "default": "auto",
+          "description": "Language code for text formatting. Use 'auto' to skip language-specific formatting (the model still transcribes any supported language). When set with format=true, numbers, currencies, and units are written in their standard form.",
+          "enum": [
+            "auto",
+            "ar",
+            "cs",
+            "da",
+            "nl",
+            "en",
+            "fil",
+            "fr",
+            "de",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "mk",
+            "ms",
+            "fa",
+            "pl",
+            "pt",
+            "ro",
+            "ru",
+            "es",
+            "sv",
+            "th",
+            "tr",
+            "vi"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "multichannel": {
+          "default": false,
+          "description": "Transcribe each audio channel independently. Results returned in the 'channels' array. Use for stereo recordings where each channel contains a separate speaker.",
+          "title": "Multi-Channel",
+          "type": "boolean"
+        },
+        "sample_rate": {
+          "default": null,
+          "description": "Required for raw audio. Sample rate in Hz.",
+          "enum": [
+            8000,
+            16000,
+            22050,
+            24000,
+            44100,
+            48000
+          ],
+          "title": "Sample Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 10,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.000027777778 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00002777777777777778,
+      "max": 0.00002777777777777778,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.00002777777777777778
+        }
+      ]
+    }
+  },
+  {
+    "id": "01a2a0e4-c2a6-4daa-a812-13eb3ab1b13a",
+    "slug": "gemini-3-1-flash-text-to-speech",
+    "branded_slug": "google/google-tts/gemini-3-1-flash-text-to-speech",
+    "name": "gemini-3.1-flash-text-to-speech",
+    "title": "Gemini 3.1 | Flash | Text to Speech",
+    "description": "Gemini 3.1 Flash TTS generates expressive AI speech from text with audio tags that control pacing, tone, pauses, and emphasis on eachlabs.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/581e8d85e6f84c1aac40f7bf302f55c2.webp",
+    "output_type": "audio",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "language_code": {
+          "default": "en-US",
+          "description": "BCP-47 language code for synthesis. Officially supported (GA) locales are listed; many additional Preview locales are accepted by the model.",
+          "enum": [
+            "ar-EG",
+            "bn-BD",
+            "nl-NL",
+            "en-IN",
+            "en-US",
+            "fr-FR",
+            "de-DE",
+            "hi-IN",
+            "id-ID",
+            "it-IT",
+            "ja-JP",
+            "ko-KR",
+            "mr-IN",
+            "pl-PL",
+            "pt-BR",
+            "ro-RO",
+            "ru-RU",
+            "es-ES",
+            "ta-IN",
+            "te-IN",
+            "th-TH",
+            "tr-TR",
+            "uk-UA",
+            "vi-VN"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "mode": {
+          "default": "single",
+          "description": "Single-speaker uses one voice for all text. Multi-speaker assigns up to 2 named speakers; the text must use 'Alias: line' prefixes matching the configured speaker aliases.",
+          "enum": [
+            "single",
+            "multi"
+          ],
+          "title": "Speaker Mode",
+          "type": "string"
+        },
+        "prompt": {
+          "default": null,
+          "description": "Optional natural-language styling instruction (e.g. 'Say in a curious way'). Each of prompt and text must be ≤ 4000 bytes; combined ≤ 8000 bytes.",
+          "title": "Style Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker1_alias": {
+          "default": "Speaker1",
+          "description": "Alphanumeric speaker label for Speaker 1 in multi-speaker mode. Must match the prefix in the text (e.g. 'Speaker1: Hi.'). Speaker 1 uses the Voice field above.",
+          "title": "Speaker 1 Alias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_alias": {
+          "default": "Speaker2",
+          "description": "Alphanumeric speaker label for Speaker 2 in multi-speaker mode. Must match the prefix in the text (e.g. 'Speaker2: Hi.').",
+          "title": "Speaker 2 Alias",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_voice": {
+          "default": "Charon",
+          "description": "Voice for Speaker 2 in multi-speaker mode.",
+          "enum": [
+            "Achernar",
+            "Achird",
+            "Algenib",
+            "Algieba",
+            "Alnilam",
+            "Aoede",
+            "Autonoe",
+            "Callirrhoe",
+            "Charon",
+            "Despina",
+            "Enceladus",
+            "Erinome",
+            "Fenrir",
+            "Gacrux",
+            "Iapetus",
+            "Kore",
+            "Laomedeia",
+            "Leda",
+            "Orus",
+            "Pulcherrima",
+            "Puck",
+            "Rasalgethi",
+            "Sadachbia",
+            "Sadaltager",
+            "Schedar",
+            "Sulafat",
+            "Umbriel",
+            "Vindemiatrix",
+            "Zephyr",
+            "Zubenelgenubi",
+            null
+          ],
+          "title": "Speaker 2 Voice",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temperature": {
+          "default": 1,
+          "description": "Controls randomness of the synthesis. Higher values produce more expressive/varied delivery; lower values are more deterministic. Range (0.0, 2.0].",
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Text to synthesize. Combined with the optional prompt, the total payload must be ≤ 8000 bytes (output audio is capped at ~655 seconds). For multi-speaker mode, prefix each line with the speaker alias followed by a colon, e.g. 'Sam: Hi Bob.\\nBob: Hi Sam!'.",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice_name": {
+          "default": "Kore",
+          "description": "Prebuilt voice. In single-speaker mode this is the sole voice; in multi-speaker mode it is used for Speaker 1.",
+          "enum": [
+            "Achernar",
+            "Achird",
+            "Algenib",
+            "Algieba",
+            "Alnilam",
+            "Aoede",
+            "Autonoe",
+            "Callirrhoe",
+            "Charon",
+            "Despina",
+            "Enceladus",
+            "Erinome",
+            "Fenrir",
+            "Gacrux",
+            "Iapetus",
+            "Kore",
+            "Laomedeia",
+            "Leda",
+            "Orus",
+            "Pulcherrima",
+            "Puck",
+            "Rasalgethi",
+            "Sadachbia",
+            "Sadaltager",
+            "Schedar",
+            "Sulafat",
+            "Umbriel",
+            "Vindemiatrix",
+            "Zephyr",
+            "Zubenelgenubi"
+          ],
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 5,
+    "p95": 25,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "million_tokens",
+      "estimate": "$1.00–$18.00 per million tokens, depending on token type",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 1,
+      "max": 18,
+      "depends_on": [
+        "token type"
+      ],
+      "rows": [
+        {
+          "label": "text input",
+          "value": 1
+        },
+        {
+          "label": "+ audio output",
+          "value": 18
+        }
+      ]
+    }
+  },
+  {
+    "id": "ab8e8d54-1717-4779-a248-9889e9bbe103",
+    "slug": "google-text-to-speech",
+    "branded_slug": "google/google-tts/google-text-to-speech",
+    "name": "google-text-to-speech",
+    "title": "Google | Text to Speech",
+    "description": "Google Text to Speech converts your written text into natural-sounding speech. Simply type your text, choose a voice, and generate high-quality audio instantly.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/google-text-to-speech-thumb.webp",
+    "output_type": "audio",
+    "provider_name": "Google",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "single",
+          "description": "Single-speaker uses one voice for all text. Multi-speaker assigns up to 2 named speakers, each with their own voice.",
+          "enum": [
+            "single",
+            "multi"
+          ],
+          "title": "Speaker Mode",
+          "type": "string"
+        },
+        "speaker1_name": {
+          "default": "Speaker 1",
+          "description": "Label for the first speaker in multi-speaker mode. Must match the prefix used in the text field.",
+          "title": "Speaker 1 Name",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker1_voice": {
+          "default": "Zephyr",
+          "description": "Voice for the first speaker in multi-speaker mode.",
+          "enum": [
+            "Zephyr",
+            "Puck",
+            "Charon",
+            "Kore",
+            "Fenrir",
+            "Leda",
+            "Orus",
+            "Aoede",
+            "Callirrhoe",
+            "Autonoe",
+            "Enceladus",
+            "Iapetus",
+            "Umbriel",
+            "Algieba",
+            "Despina",
+            "Erinome",
+            "Algenib",
+            "Rasalgethi",
+            "Laomedeia",
+            "Achernar",
+            "Alnilam",
+            "Schedar",
+            "Gacrux",
+            "Pulcherrima",
+            "Achird",
+            "Zubenelgenubi",
+            "Vindemiatrix",
+            "Sadachbia",
+            "Sadaltager",
+            "Sulafat",
+            null
+          ],
+          "title": "Speaker 1 Voice",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_name": {
+          "default": "Speaker 2",
+          "description": "Label for the second speaker in multi-speaker mode. Must match the prefix used in the text field.",
+          "title": "Speaker 2 Name",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker2_voice": {
+          "default": "Puck",
+          "description": "Voice for the second speaker in multi-speaker mode.",
+          "enum": [
+            "Zephyr",
+            "Puck",
+            "Charon",
+            "Kore",
+            "Fenrir",
+            "Leda",
+            "Orus",
+            "Aoede",
+            "Callirrhoe",
+            "Autonoe",
+            "Enceladus",
+            "Iapetus",
+            "Umbriel",
+            "Algieba",
+            "Despina",
+            "Erinome",
+            "Algenib",
+            "Rasalgethi",
+            "Laomedeia",
+            "Achernar",
+            "Alnilam",
+            "Schedar",
+            "Gacrux",
+            "Pulcherrima",
+            "Achird",
+            "Zubenelgenubi",
+            "Vindemiatrix",
+            "Sadachbia",
+            "Sadaltager",
+            "Sulafat",
+            null
+          ],
+          "title": "Speaker 2 Voice",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Text to convert to speech. Supports natural language style control via prompts, e.g. 'Say in a cheerful tone: Hello world!'. For multi-speaker mode, prefix each line with the speaker name followed by a colon, e.g. 'Joe: Hi there. Jane: Hello!'.",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice": {
+          "default": "Zephyr",
+          "description": "Voice to use in single-speaker mode. Ignored when mode is 'multi'.",
+          "enum": [
+            "Zephyr",
+            "Puck",
+            "Charon",
+            "Kore",
+            "Fenrir",
+            "Leda",
+            "Orus",
+            "Aoede",
+            "Callirrhoe",
+            "Autonoe",
+            "Enceladus",
+            "Iapetus",
+            "Umbriel",
+            "Algieba",
+            "Despina",
+            "Erinome",
+            "Algenib",
+            "Rasalgethi",
+            "Laomedeia",
+            "Achernar",
+            "Alnilam",
+            "Schedar",
+            "Gacrux",
+            "Pulcherrima",
+            "Achird",
+            "Zubenelgenubi",
+            "Vindemiatrix",
+            "Sadachbia",
+            "Sadaltager",
+            "Sulafat"
+          ],
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 10,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "million_tokens",
+      "estimate": "$0.50–$10.00 per million tokens, depending on token type",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.5,
+      "max": 10,
+      "depends_on": [
+        "token type"
+      ],
+      "rows": [
+        {
+          "label": "audio tokens",
+          "value": 10
+        },
+        {
+          "label": "prompt tokens",
+          "value": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "5ad41590-ace5-482a-9c41-9a39999c2845",
+    "slug": "deepgram-nova-3-speech-to-text-pro",
+    "branded_slug": "deepgram/nova-3/deepgram-nova-3-speech-to-text-pro",
+    "name": "deepgram-nova-3-speech-to-text-pro",
+    "title": "Deepgram | Nova-3 | Speech to Text Pro",
+    "description": "Deepgram Nova-3 Pro delivers advanced speech-to-text with built-in AI features like summarization, topic and entity detection, sentiment and intent analysis, plus smart formatting and redaction.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/deepgram-nova-3-stt-pro-thumbnail.webp",
+    "output_type": "object",
+    "provider_name": "Deepgram",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "custom_intent": {
+          "default": "",
+          "description": "Comma-separated custom intents to detect. Used with intents=true. Example: 'schedule appointment,cancel order,request refund'.",
+          "title": "Custom Intents",
+          "type": "string"
+        },
+        "custom_intent_mode": {
+          "default": "extended",
+          "description": "How custom intents are applied. extended: detect both custom and model-discovered intents (default). strict: only return your custom intents.",
+          "enum": [
+            "extended",
+            "strict"
+          ],
+          "title": "Custom Intent Mode",
+          "type": "string"
+        },
+        "custom_topic": {
+          "default": "",
+          "description": "Comma-separated custom topics to detect. Up to 100 topics. Used with topics=true. Example: 'customer complaint,product feedback,billing issue'.",
+          "title": "Custom Topics",
+          "type": "string"
+        },
+        "custom_topic_mode": {
+          "default": "extended",
+          "description": "How custom topics are applied. extended: detect both custom and model-discovered topics (default). strict: only return your custom topics.",
+          "enum": [
+            "extended",
+            "strict"
+          ],
+          "title": "Custom Topic Mode",
+          "type": "string"
+        },
+        "detect_entities": {
+          "default": true,
+          "description": "Extract named entities (persons, organizations, locations, dates, ordinals, etc.). Returns entities array per channel with label, value, confidence, and word positions.",
+          "title": "Entity Detection",
+          "type": "boolean"
+        },
+        "diarize": {
+          "default": true,
+          "description": "Identify different speakers. Each word includes speaker ID and confidence.",
+          "title": "Speaker Diarization",
+          "type": "boolean"
+        },
+        "dictation": {
+          "default": false,
+          "description": "Convert spoken dictation commands to punctuation (e.g., 'period' becomes '.', 'comma' becomes ','). Requires punctuate=true.",
+          "title": "Dictation Mode",
+          "type": "boolean"
+        },
+        "filler_words": {
+          "default": true,
+          "description": "Include filler words (uh, um, etc.) in the transcript. Useful for conversation analysis.",
+          "title": "Filler Words",
+          "type": "boolean"
+        },
+        "intents": {
+          "default": true,
+          "description": "Detect speaker intents. Returns results.intents with intent labels and confidence scores per segment.",
+          "title": "Intent Detection",
+          "type": "boolean"
+        },
+        "keyterm": {
+          "description": "Comma-separated key terms to boost recognition of (Nova-3 only). Use for domain-specific jargon, product names, or acronyms. Example: 'Kubernetes,gRPC,PostgreSQL'.",
+          "title": "Key Terms",
+          "type": "string"
+        },
+        "language_code": {
+          "default": "auto",
+          "description": "Language of the audio (BCP-47 code). auto: automatic detection. multi: multilingual audio with up to 10 languages. Nova-3 supports 47+ languages.",
+          "enum": [
+            "auto",
+            "multi",
+            "tr",
+            "ur",
+            "en",
+            "nl",
+            "uk",
+            "es",
+            "ar",
+            "de",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pt",
+            "ru",
+            "zh",
+            "hi",
+            "bn",
+            "cs",
+            "da",
+            "fi",
+            "el",
+            "he",
+            "hu",
+            "id",
+            "ms",
+            "no",
+            "pl",
+            "ro",
+            "sk",
+            "sv",
+            "ta",
+            "te",
+            "th",
+            "vi"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "measurements": {
+          "default": false,
+          "description": "Convert spoken measurements to abbreviations (e.g., 'grams' to 'g', 'milliliters' to 'ml').",
+          "title": "Measurements",
+          "type": "boolean"
+        },
+        "media_url": {
+          "description": "Audio file URL to transcribe. Supports mp3, wav, m4a, flac, ogg, webm, mp4, and 100+ audio formats.",
+          "format": "uri",
+          "title": "Media URL",
+          "type": "string"
+        },
+        "model": {
+          "default": "nova-3",
+          "description": "Deepgram model. nova-3: latest, best accuracy. nova-2: previous generation.",
+          "enum": [
+            "nova-3",
+            "nova-2"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "multichannel": {
+          "default": false,
+          "description": "Transcribe each audio channel independently. Max 5 channels.",
+          "title": "Multi-Channel",
+          "type": "boolean"
+        },
+        "numerals": {
+          "default": false,
+          "description": "Convert spoken numbers to digits (e.g., 'three hundred' to '300').",
+          "title": "Numerals",
+          "type": "boolean"
+        },
+        "paragraphs": {
+          "default": true,
+          "description": "Split transcript into paragraphs with sentences. Requires punctuate=true. Returns paragraphs with speaker, word count, and sentence breakdown.",
+          "title": "Paragraphs",
+          "type": "boolean"
+        },
+        "profanity_filter": {
+          "default": false,
+          "description": "Replace profanity with asterisks in the transcript.",
+          "title": "Profanity Filter",
+          "type": "boolean"
+        },
+        "punctuate": {
+          "default": true,
+          "description": "Add punctuation and capitalization.",
+          "title": "Punctuate",
+          "type": "boolean"
+        },
+        "redact": {
+          "description": "Redact sensitive information from transcript. Leave empty for no redaction. pci: credit card numbers. pii: personal identifiable information (SSN, phone, email). phi: protected health information. numbers: all numeric sequences.",
+          "enum": [
+            "pci",
+            "pii",
+            "phi",
+            "numbers"
+          ],
+          "title": "Redact",
+          "type": "string"
+        },
+        "replace": {
+          "default": "",
+          "description": "Comma-separated find:replace pairs. Format: 'oldterm:newterm,another:replacement'. Replaces matched terms in the transcript text.",
+          "title": "Replace Terms",
+          "type": "string"
+        },
+        "search": {
+          "default": "",
+          "description": "Comma-separated terms to search for in the audio using acoustic/phonetic matching. Up to 25 terms. Returns hit timestamps and confidence scores in results.channels[].search[].",
+          "title": "Search Terms",
+          "type": "string"
+        },
+        "sentiment": {
+          "default": true,
+          "description": "Analyze sentiment per segment and overall. Returns results.sentiments with per-segment sentiment (positive/negative/neutral), scores, and an average.",
+          "title": "Sentiment Analysis",
+          "type": "boolean"
+        },
+        "smart_format": {
+          "default": true,
+          "description": "Auto-format currency, phone numbers, emails, dates for readability.",
+          "title": "Smart Format",
+          "type": "boolean"
+        },
+        "summarize": {
+          "default": true,
+          "description": "Generate a summary of the transcript. Returns results.summary with a short text summary.",
+          "title": "Summarize",
+          "type": "boolean"
+        },
+        "topics": {
+          "default": true,
+          "description": "Detect topics discussed in the audio. Returns results.topics with topic labels and confidence scores per segment.",
+          "title": "Topic Detection",
+          "type": "boolean"
+        },
+        "utt_split": {
+          "default": 0.8,
+          "description": "Seconds of silence to split utterances. Lower = more splits. Only applies when utterances=true. Default 0.8 seconds.",
+          "title": "Utterance Split",
+          "type": "number"
+        },
+        "utterances": {
+          "default": true,
+          "description": "Segment speech into semantic utterance units. Returns results.utterances array with start/end times, speaker, channel, and transcript per utterance.",
+          "title": "Utterances",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "media_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.0000725–$0.000148 per second, depending on detect entities and language code and redact",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0000725,
+      "max": 0.00014800000000000002,
+      "depends_on": [
+        "detect entities",
+        "language code",
+        "redact"
+      ],
+      "rows": [
+        {
+          "label": "multi, true, pci/pii/phi/numbers",
+          "value": 0.00014800000000000002
+        },
+        {
+          "label": "multi, true",
+          "value": 0.00012333333333333334
+        },
+        {
+          "label": "multi, pci/pii/phi/numbers",
+          "value": 0.00011983333333333334
+        },
+        {
+          "label": "multi",
+          "value": 0.00008666666666666667
+        },
+        {
+          "label": "true, pci/pii/phi/numbers",
+          "value": 0.00013383333333333335
+        },
+        {
+          "label": "true",
+          "value": 0.00010916666666666667
+        },
+        {
+          "label": "pci/pii/phi/numbers",
+          "value": 0.00010566666666666667
+        },
+        {
+          "label": "default",
+          "value": 0.0000725
+        }
+      ]
+    }
+  },
+  {
+    "id": "26a4b7a2-a82f-40f4-aaed-5a3b9953b1a9",
+    "slug": "deepgram-nova-3-speech-to-text",
+    "branded_slug": "deepgram/nova-3/deepgram-nova-3-speech-to-text",
+    "name": "deepgram-nova-3-speech-to-text",
+    "title": "Deepgram | Nova-3 | Speech to Text",
+    "description": "Deepgram Nova-3 accurately transcribes pre-recorded audio with word-level timestamps, speaker diarization, and automatic language detection.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/deepgram-nova-3-stt-thumbnail.webp",
+    "output_type": "object",
+    "provider_name": "Deepgram",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "diarize": {
+          "default": true,
+          "description": "Identify different speakers in the audio. When enabled, each word in the response includes a speaker ID (integer) and speaker_confidence score. Essential for multi-speaker audio like meetings, interviews, and phone calls.",
+          "title": "Speaker Diarization",
+          "type": "boolean"
+        },
+        "language_code": {
+          "default": "auto",
+          "description": "Language of the audio (BCP-47 code). auto: automatic detection (recommended). multi: multilingual audio with up to 10 languages. tr: Turkish, ur: Urdu, en: English, nl: Dutch, uk: Ukrainian, es: Spanish, ar: Arabic, de: German, fr: French, it: Italian, ja: Japanese, ko: Korean, pt: Portuguese, ru: Russian, zh: Chinese, hi: Hindi. Nova-3 supports 47+ languages total.",
+          "enum": [
+            "auto",
+            "multi",
+            "tr",
+            "ur",
+            "en",
+            "nl",
+            "uk",
+            "es",
+            "ar",
+            "de",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "pt",
+            "ru",
+            "zh",
+            "hi",
+            "bn",
+            "cs",
+            "da",
+            "fi",
+            "el",
+            "he",
+            "hu",
+            "id",
+            "ms",
+            "no",
+            "pl",
+            "ro",
+            "sk",
+            "sv",
+            "ta",
+            "te",
+            "th",
+            "vi"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "media_url": {
+          "description": "Audio file URL to transcribe. Supports mp3, wav, m4a, flac, ogg, webm, mp4, and 100+ audio formats. The file must be publicly accessible or an EachLabs-uploaded file.",
+          "format": "uri",
+          "title": "Media URL",
+          "type": "string"
+        },
+        "model": {
+          "default": "nova-3",
+          "description": "Deepgram speech recognition model. nova-3: latest generation, best accuracy, 47+ languages, recommended for all use cases. nova-2: previous generation, still available for backward compatibility.",
+          "enum": [
+            "nova-3",
+            "nova-2"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "multichannel": {
+          "default": false,
+          "description": "Transcribe each audio channel independently. Enable when each channel contains a single speaker (e.g., stereo call recordings with one speaker per channel). Max 5 channels. Each word includes a channel index.",
+          "title": "Multi-Channel",
+          "type": "boolean"
+        },
+        "punctuate": {
+          "default": true,
+          "description": "Add punctuation marks and capitalization to the transcript. Produces more readable output. Recommended for most use cases.",
+          "title": "Punctuate",
+          "type": "boolean"
+        },
+        "smart_format": {
+          "default": true,
+          "description": "Auto-format currency amounts, phone numbers, email addresses, dates, and other entities for enhanced readability. Recommended for most use cases.",
+          "title": "Smart Format",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "media_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 10,
+    "p95": 40,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.0000725–$0.000086666667 per second, depending on language code",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0000725,
+      "max": 0.00008666666666666667,
+      "depends_on": [
+        "language code"
+      ],
+      "rows": [
+        {
+          "label": "multi",
+          "value": 0.00008666666666666667
+        },
+        {
+          "label": "default",
+          "value": 0.0000725
+        }
+      ]
+    }
+  },
+  {
+    "id": "1575f4c3-6290-430a-873a-c02a3c7d4af2",
+    "slug": "xai-grok-tts-text-to-speech",
+    "branded_slug": "xai/grok-tts/xai-grok-tts-text-to-speech",
+    "name": "xai-grok-tts-text-to-speech",
+    "title": "xAI | Grok TTS | Text to Speech",
+    "description": "xAI Text-to-Speech converts text into natural, expressive speech. Supports 5 voices (eve, ara, rex, sal, leo), 20+ auto-detected languages, inline speech tags for pauses/laughter/whispers/emphasis, and multiple output formats (MP3, WAV, PCM, mu-law, A-law). Max 15000 characters per request.",
+    "thumbnail_url": "https://wiyynhivzjjgysvfgnur.supabase.co/storage/v1/object/public/media-files/1773219977139_1x1.webp",
+    "output_type": "audio",
+    "provider_name": "xAI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "bit_rate": {
+          "default": 128000,
+          "description": "MP3 bit rate in bps (MP3 codec only, ignored for other codecs). 32000: low/smallest file. 64000: medium/speech. 96000: standard. 128000: high quality (default). 192000: maximum fidelity.",
+          "enum": [
+            32000,
+            64000,
+            96000,
+            128000,
+            192000
+          ],
+          "title": "Bit Rate",
+          "type": "integer"
+        },
+        "language": {
+          "description": "BCP-47 language code for the input text. Use 'auto' for automatic detection. Officially supported: en, ar-EG, ar-SA, ar-AE, bn, zh, fr, de, hi, id, it, ja, ko, pt-BR, pt-PT, ru, es-MX, es-ES, tr, vi.",
+          "enum": [
+            "auto",
+            "en",
+            "ar-EG",
+            "ar-SA",
+            "ar-AE",
+            "bn",
+            "zh",
+            "fr",
+            "de",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pt-BR",
+            "pt-PT",
+            "ru",
+            "es-MX",
+            "es-ES",
+            "tr",
+            "vi"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "output_format": {
+          "default": "mp3",
+          "description": "Audio codec. mp3: general use, good compression (default). wav: lossless, for editing/post-production. pcm: raw 16-bit audio for processing pipelines. mulaw: G.711 mu-law for telephony. alaw: G.711 A-law for telephony.",
+          "enum": [
+            "mp3",
+            "wav",
+            "pcm",
+            "mulaw",
+            "alaw"
+          ],
+          "title": "Output Format",
+          "type": "string"
+        },
+        "sample_rate": {
+          "default": 24000,
+          "description": "Audio sample rate in Hz. 8000: narrowband telephony. 16000: wideband speech. 22050: standard balanced. 24000: high quality (default). 44100: CD quality. 48000: studio-grade.",
+          "enum": [
+            8000,
+            16000,
+            22050,
+            24000,
+            44100,
+            48000
+          ],
+          "title": "Sample Rate",
+          "type": "integer"
+        },
+        "text": {
+          "description": "Text to convert to speech. Maximum 15000 characters. Inline speech tags: [pause], [long-pause], [laugh], [chuckle], [giggle], [cry], [tsk], [tongue-click], [lip-smack], [breath], [inhale], [exhale], [sigh], [hum-tune]. Wrapping tags: <whisper>, <soft>, <loud>, <slow>, <fast>, <higher-pitch>, <lower-pitch>, <sing-song>, <singing>, <laugh-speak>, <emphasis>, <build-intensity>, <decrease-intensity>.",
+          "maxLength": 15000,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice_id": {
+          "default": "eve",
+          "description": "Voice selection (case-insensitive). eve: energetic and upbeat, great for demos and announcements. ara: warm and friendly, ideal for conversational interfaces. rex: confident and clear, best for business and tutorials. sal: smooth and balanced, versatile for varied content. leo: authoritative and strong, perfect for instructional content.",
+          "enum": [
+            "eve",
+            "ara",
+            "rex",
+            "sal",
+            "leo"
+          ],
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "language"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 10,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "character",
+      "estimate": "$0.000015 per character",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.000015,
+      "max": 0.000015,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.000015
+        }
+      ]
+    }
+  },
+  {
+    "id": "6b42b6be-8598-406e-b8c6-7947c425ca67",
+    "slug": "mureka-create-speech",
+    "branded_slug": "mureka/mureka/mureka-create-speech",
+    "name": "mureka-create-speech",
+    "title": "Mureka | Create Speech",
+    "description": "Mureka Create Speech is a text-to-speech model that converts written input into natural-sounding spoken audio.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/mureka_create_speech.webp",
+    "output_type": "object",
+    "provider_name": "Mureka",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "text": {
+          "description": "Text to synthesize. Max 500 characters per request.",
+          "maxLength": 500,
+          "title": "Text",
+          "type": "string"
+        },
+        "voice": {
+          "description": "Preset voice. Mutually exclusive with voice_id. Ethan/Jake: male. Victoria/Luna/Emma: female.",
+          "enum": [
+            "Ethan",
+            "Victoria",
+            "Jake",
+            "Luna",
+            "Emma"
+          ],
+          "title": "Voice",
+          "type": "string"
+        },
+        "voice_id": {
+          "description": "Upload ID returned by POST /v1/files/upload with purpose=voice. Mutually exclusive with voice — use this for a cloned voice.",
+          "title": "Custom Voice ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "music-generation",
+      "Name": "Music Generation",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 0,
+      "ModelCount": 0
+    },
+    "p50": 10,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.001361111111 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0013611111111111111,
+      "max": 0.0013611111111111111,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.0013611111111111111
+        }
+      ]
+    }
+  },
+  {
+    "id": "609a9c8c-d318-4343-b689-23dc4cc22a61",
+    "slug": "pixverse-lip-sync-v2",
+    "branded_slug": "pixverse/pixverse-features/pixverse-lip-sync-v2",
+    "name": "pixverse-lip-sync-v2",
+    "title": "PixVerse Lip Sync v2",
+    "description": "PixVerse Lip Sync v2 synchronizes mouth movements in videos with provided audio or text-to-speech, supporting multiple built-in voices or custom audio input.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/pixverse-lip-sync-v2-thumbnail.webp",
+    "output_type": "video",
+    "provider_name": "Pixverse",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "Audio file URL (mp3/wav, <=30s). Provide audio_url OR (tts_speaker + tts_content).",
+          "format": "uri",
+          "title": "Audio",
+          "type": "string"
+        },
+        "tts_content": {
+          "description": "Text for TTS to speak (~140 UTF-8 chars). Required if using tts_speaker.",
+          "maxLength": 140,
+          "title": "TTS Script",
+          "type": "string"
+        },
+        "tts_speaker": {
+          "default": "Auto",
+          "description": "TTS voice. Auto, Emily(1), James(2), Isabella(3), Liam(4), Chloe(5), Adrian(6), Harper(7), Ava(8), Sophia(9), Julia(10), Mason(11), Jack(12), Oliver(13), Ethan(14).",
+          "enum": [
+            "Auto",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          "title": "TTS Speaker",
+          "type": "string"
+        },
+        "video_url": {
+          "description": "URL of the input video for lip sync. The video will be uploaded to PixVerse for processing.",
+          "format": "uri",
+          "title": "Video",
+          "type": "string"
+        }
+      },
+      "required": [
+        "video_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 80,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.02 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.02,
+      "max": 0.02,
+      "depends_on": [
+        "voice source"
+      ],
+      "rows": [
+        {
+          "label": "uploaded audio",
+          "value": 0.02
+        },
+        {
+          "label": "built-in voice, each 15 bytes of script",
+          "value": 0.02
+        }
+      ]
+    }
+  },
+  {
+    "id": "4539a187-1e73-404e-be16-66b27678307c",
+    "slug": "wizper-with-timestamp",
+    "branded_slug": "openai/whisper/wizper-with-timestamp",
+    "name": "wizper-with-timestamp",
+    "title": "Wizper with Timestamp",
+    "description": "Wizper with Timestamp is a multilingual speech recognition and translation model built on Whisper v3 that transcribes audio with precise word-level timestamps. It delivers fast, accurate, and time-aligned transcripts, making it ideal for subtitles, media indexing, and real-time transcription workflows",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/wizper-thumbnail.webp",
+    "output_type": "object",
+    "provider_name": "OpenAI",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "URL of the audio file to transcribe.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "chunk_level": {
+          "default": "segment",
+          "description": "Level of chunking for timestamps. Default: segment.",
+          "enum": [
+            "none",
+            "segment",
+            "word"
+          ],
+          "title": "Chunk Level",
+          "type": "string"
+        },
+        "language": {
+          "description": "Language code for transcription. Auto-detected if not specified.",
+          "title": "Language",
+          "type": "string"
+        },
+        "max_segment_len": {
+          "default": 29,
+          "description": "Maximum segment length in seconds. Default: 29.",
+          "title": "Max Segment Length",
+          "type": "integer"
+        },
+        "merge_chunks": {
+          "default": true,
+          "description": "Merge adjacent chunks. Default: true.",
+          "title": "Merge Chunks",
+          "type": "boolean"
+        },
+        "task": {
+          "default": "transcribe",
+          "description": "Task to perform: transcribe or translate. Default: transcribe.",
+          "enum": [
+            "transcribe",
+            "translate"
+          ],
+          "title": "Task",
+          "type": "string"
+        },
+        "version": {
+          "default": "3",
+          "description": "Wizper model version. Default: 3.",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 1,
+    "p95": 40,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.00108 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00108,
+      "max": 0.00108,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.00108
+        }
+      ]
+    }
+  },
+  {
+    "id": "0cd35f79-5da0-46c5-af9e-535824064762",
+    "slug": "whisper",
+    "branded_slug": "openai/whisper/whisper",
+    "name": "whisper",
+    "title": "Whisper",
+    "description": "Whisper is designed to turn speech into text across multiple languages.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/whisper-thumbnail.webp",
+    "output_type": "text",
+    "provider_name": "OpenAI",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "URL of the audio file to transcribe.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "batch_size": {
+          "default": 64,
+          "description": "Batch size for processing. Default: 64.",
+          "title": "Batch Size",
+          "type": "integer"
+        },
+        "chunk_level": {
+          "default": "segment",
+          "description": "Level of chunking for timestamps. Default: segment.",
+          "enum": [
+            "none",
+            "segment",
+            "word"
+          ],
+          "title": "Chunk Level",
+          "type": "string"
+        },
+        "diarize": {
+          "default": false,
+          "description": "Enable speaker diarization. Default: false.",
+          "title": "Diarize",
+          "type": "boolean"
+        },
+        "language": {
+          "description": "Language code for transcription. Auto-detected if not specified.",
+          "title": "Language",
+          "type": "string"
+        },
+        "num_speakers": {
+          "description": "Expected number of speakers for diarization.",
+          "title": "Number of Speakers",
+          "type": "integer"
+        },
+        "prompt": {
+          "description": "Optional prompt to guide the transcription.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "task": {
+          "default": "transcribe",
+          "description": "Task to perform: transcribe or translate. Default: transcribe.",
+          "enum": [
+            "transcribe",
+            "translate"
+          ],
+          "title": "Task",
+          "type": "string"
+        },
+        "version": {
+          "default": "3",
+          "description": "Whisper model version. Default: 3.",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 8,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.001265 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.001265,
+      "max": 0.001265,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.001265
+        }
+      ]
+    }
+  },
+  {
+    "id": "a64394f1-3420-467b-bb14-b5d1800c60b1",
+    "slug": "wizper",
+    "branded_slug": "openai/whisper/wizper",
+    "name": "wizper",
+    "title": "Wizper",
+    "description": "Wizper is a multilingual speech recognition and translation model based on Whisper v3 that quickly and accurately converts audio files into text. It is optimized for real-time transcription and translation.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/wizper-thumbnail.webp",
+    "output_type": "text",
+    "provider_name": "OpenAI",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "URL of the audio file to transcribe.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "chunk_level": {
+          "default": "segment",
+          "description": "Level of chunking for timestamps. Default: segment.",
+          "enum": [
+            "none",
+            "segment",
+            "word"
+          ],
+          "title": "Chunk Level",
+          "type": "string"
+        },
+        "language": {
+          "description": "Language code for transcription. Auto-detected if not specified.",
+          "title": "Language",
+          "type": "string"
+        },
+        "task": {
+          "default": "transcribe",
+          "description": "Task to perform: transcribe or translate. Default: transcribe.",
+          "enum": [
+            "transcribe",
+            "translate"
+          ],
+          "title": "Task",
+          "type": "string"
+        },
+        "version": {
+          "default": "3",
+          "description": "Wizper model version. Default: 3.",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 1,
+    "p95": 25,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.00108 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00108,
+      "max": 0.00108,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.00108
+        }
+      ]
+    }
+  },
+  {
+    "id": "03dcddbc-8b25-482e-a2ca-0eeffd792261",
+    "slug": "heygen-video-translate",
+    "branded_slug": "heygen/heygen/heygen-video-translate",
+    "name": "heygen-video-translate",
+    "title": "Heygen | Video Translate",
+    "description": "Heygen Video Translate is a video-to-video translation model that takes an input video with speech and produces an output video in the target language, keeping the speaker’s voice, lip sync, and style natural. It’s designed for easy, realistic dubbing of video content across multiple languages.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/video-translate-thumb.webm",
+    "output_type": "video",
+    "provider_name": "HeyGEN",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "mode": {
+          "default": "speed",
+          "description": "Translation mode.",
+          "enum": [
+            "speed",
+            "precision"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "output_language": {
+          "default": "English",
+          "description": "An enumeration.",
+          "enum": [
+            "English",
+            "Spanish",
+            "French",
+            "Hindi",
+            "Italian",
+            "German",
+            "Polish",
+            "Portuguese",
+            "Chinese",
+            "Japanese",
+            "Dutch",
+            "Turkish",
+            "Korean",
+            "Danish",
+            "Arabic",
+            "Romanian",
+            "Mandarin",
+            "Filipino",
+            "Swedish",
+            "Indonesian",
+            "Ukrainian",
+            "Greek",
+            "Czech",
+            "Bulgarian",
+            "Malay",
+            "Slovak",
+            "Croatian",
+            "Tamil",
+            "Finnish",
+            "Russian",
+            "Afrikaans(SouthAfrica)",
+            "Albanian(Albania)",
+            "Amharic(Ethiopia)",
+            "Arabic(Algeria)",
+            "Arabic(Bahrain)",
+            "Arabic(Egypt)",
+            "Arabic(Iraq)",
+            "Arabic(Jordan)",
+            "Arabic(Kuwait)",
+            "Arabic(Lebanon)",
+            "Arabic(Libya)",
+            "Arabic(Morocco)",
+            "Arabic(Oman)",
+            "Arabic(Qatar)",
+            "Arabic(SaudiArabia)",
+            "Arabic(Syria)",
+            "Arabic(Tunisia)",
+            "Arabic(UnitedArabEmirates)",
+            "Arabic(Yemen)",
+            "Armenian(Armenia)",
+            "Azerbaijani(Latin,Azerbaijan)",
+            "Bangla(Bangladesh)",
+            "Basque",
+            "Bengali(India)",
+            "Bosnian(BosniaandHerzegovina)",
+            "Bulgarian(Bulgaria)",
+            "Burmese(Myanmar)",
+            "Catalan",
+            "Chinese(Cantonese,Traditional)",
+            "Chinese(JiluMandarin,Simplified)",
+            "Chinese(Mandarin,Simplified)",
+            "Chinese(NortheasternMandarin,Simplified)",
+            "Chinese(SouthwesternMandarin,Simplified)",
+            "Chinese(TaiwaneseMandarin,Traditional)",
+            "Chinese(Wu,Simplified)",
+            "Chinese(ZhongyuanMandarinHenan,Simplified)",
+            "Chinese(ZhongyuanMandarinShaanxi,Simplified)",
+            "Croatian(Croatia)",
+            "Czech(Czechia)",
+            "Danish(Denmark)",
+            "Dutch(Belgium)",
+            "Dutch(Netherlands)",
+            "English(Australia)",
+            "English(Canada)",
+            "English(HongKongSAR)",
+            "English(India)",
+            "English(Ireland)",
+            "English(Kenya)",
+            "English(NewZealand)",
+            "English(Nigeria)",
+            "English(Philippines)",
+            "English(Singapore)",
+            "English(SouthAfrica)",
+            "English(Tanzania)",
+            "English(UK)",
+            "English(UnitedStates)",
+            "Estonian(Estonia)",
+            "Filipino(Philippines)",
+            "Finnish(Finland)",
+            "French(Belgium)",
+            "French(Canada)",
+            "French(France)",
+            "French(Switzerland)",
+            "Galician",
+            "Georgian(Georgia)",
+            "German(Austria)",
+            "German(Germany)",
+            "German(Switzerland)",
+            "Greek(Greece)",
+            "Gujarati(India)",
+            "Hebrew(Israel)",
+            "Hindi(India)",
+            "Hungarian(Hungary)",
+            "Icelandic(Iceland)",
+            "Indonesian(Indonesia)",
+            "Irish(Ireland)",
+            "Italian(Italy)",
+            "Japanese(Japan)",
+            "Javanese(Latin,Indonesia)",
+            "Kannada(India)",
+            "Kazakh(Kazakhstan)",
+            "Khmer(Cambodia)",
+            "Korean(Korea)",
+            "Lao(Laos)",
+            "Latvian(Latvia)",
+            "Lithuanian(Lithuania)",
+            "Macedonian(NorthMacedonia)",
+            "Malay(Malaysia)",
+            "Malayalam(India)",
+            "Maltese(Malta)",
+            "Marathi(India)",
+            "Mongolian(Mongolia)",
+            "Nepali(Nepal)",
+            "NorwegianBokmål(Norway)",
+            "Pashto(Afghanistan)",
+            "Persian(Iran)",
+            "Polish(Poland)",
+            "Portuguese(Brazil)",
+            "Portuguese(Portugal)",
+            "Romanian(Romania)",
+            "Russian(Russia)",
+            "Serbian(Latin,Serbia)",
+            "Sinhala(SriLanka)",
+            "Slovak(Slovakia)",
+            "Slovenian(Slovenia)",
+            "Somali(Somalia)",
+            "Spanish(Argentina)",
+            "Spanish(Bolivia)",
+            "Spanish(Chile)",
+            "Spanish(Colombia)",
+            "Spanish(CostaRica)",
+            "Spanish(Cuba)",
+            "Spanish(DominicanRepublic)",
+            "Spanish(Ecuador)",
+            "Spanish(ElSalvador)",
+            "Spanish(EquatorialGuinea)",
+            "Spanish(Guatemala)",
+            "Spanish(Honduras)",
+            "Spanish(Mexico)",
+            "Spanish(Nicaragua)",
+            "Spanish(Panama)",
+            "Spanish(Paraguay)",
+            "Spanish(Peru)",
+            "Spanish(PuertoRico)",
+            "Spanish(Spain)",
+            "Spanish(UnitedStates)",
+            "Spanish(Uruguay)",
+            "Spanish(Venezuela)",
+            "Sundanese(Indonesia)",
+            "Swahili(Kenya)",
+            "Swahili(Tanzania)",
+            "Swedish(Sweden)",
+            "Tamil(India)",
+            "Tamil(Malaysia)",
+            "Tamil(Singapore)",
+            "Tamil(SriLanka)",
+            "Telugu(India)",
+            "Thai(Thailand)",
+            "Turkish(Türkiye)",
+            "Ukrainian(Ukraine)",
+            "Urdu(India)",
+            "Urdu(Pakistan)",
+            "Uzbek(Latin,Uzbekistan)",
+            "Vietnamese(Vietnam)",
+            "Welsh(UnitedKingdom)",
+            "Zulu(SouthAfrica)",
+            "English-YourAccent",
+            "English-AmericanAccent"
+          ],
+          "title": "Output Language",
+          "type": "string"
+        },
+        "video": {
+          "description": "Input video file (.mp4)",
+          "format": "uri",
+          "title": "Video",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 140,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.0375–$0.0667 per second, depending on mode",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0375,
+      "max": 0.0667,
+      "depends_on": [
+        "mode"
+      ],
+      "rows": [
+        {
+          "label": "speed (default)",
+          "value": 0.0375
+        },
+        {
+          "label": "precision",
+          "value": 0.0667
+        }
+      ]
+    }
+  },
+  {
+    "id": "d81ee01c-00b1-42c9-b6ae-ae520ed79a69",
+    "slug": "veed-fabric-1-0",
+    "branded_slug": "veed/veed-fabric/veed-fabric-1-0",
+    "name": "veed-fabric-1.0",
+    "title": "Veed |  Fabric 1.0",
+    "description": "Veed Fabric-1.0 is an image-to-video model that generates talking videos from a single face image and an audio input. The model synchronizes the mouth and facial movements with the provided speech, producing short lip-synced clips ideal for social media, quick presentations, and prototyping.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/veed-fabric-1-0-thumb.webm",
+    "output_type": "video",
+    "provider_name": "VEED",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio_url": {
+          "description": "URL of the audio to drive the animation.",
+          "format": "uri",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the source image.",
+          "format": "uri",
+          "title": "Image URL",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "720p",
+          "description": "Output video resolution. Default: 720p.",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_url",
+        "audio_url",
+        "resolution"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "image-to-video",
+      "Name": "Image to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 3,
+      "ModelCount": 0
+    },
+    "p50": 170,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.08–$0.16 per second, depending on resolution",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.08,
+      "max": 0.16,
+      "depends_on": [
+        "resolution"
+      ],
+      "rows": [
+        {
+          "label": "480p",
+          "value": 0.08
+        },
+        {
+          "label": "720p (default)",
+          "value": 0.16
+        }
+      ]
+    }
+  },
+  {
+    "id": "9af354ef-11c5-4ccc-8c35-23900751fbf6",
+    "slug": "kokoro-82m",
+    "branded_slug": "kokoro/kokoro/kokoro-82m",
+    "name": "kokoro-82m",
+    "title": "Kokoro 82M",
+    "description": "Kokoro 82M is an advanced text-to-speech AI model designed to convert written text into natural-sounding voice output.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/text-to-spech-thumb.webp",
+    "output_type": "audio",
+    "provider_name": "Kokoro",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "speed": {
+          "default": 1,
+          "description": "Speech speed multiplier (0.5 = half speed, 2.0 = double speed)",
+          "title": "Speed",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "Text input (long text is automatically split into smaller chunks)",
+          "title": "Text",
+          "type": "string"
+        },
+        "voice": {
+          "default": "af",
+          "description": "An enumeration.",
+          "enum": [
+            "af",
+            "af_bella",
+            "af_sarah",
+            "am_adam",
+            "am_michael",
+            "bf_emma",
+            "bf_isabella",
+            "bm_george",
+            "bm_lewis",
+            "af_nicole",
+            "af_sky"
+          ],
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 1,
+    "p95": 160,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.0002475 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0002475,
+      "max": 0.0002475,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.0002475
+        }
+      ]
+    }
+  },
+  {
+    "id": "9ce671ed-03b8-4424-b627-88c954dcbd13",
+    "slug": "p-video-2-pro-lipsync",
+    "branded_slug": "pruna/p-video/p-video-2-pro-lipsync",
+    "name": "P-Video-2-Pro-Lipsync",
+    "title": "P-Video-2-Pro-Lipsync",
+    "description": "P-Video-2-Pro-Lipsync transforms talking videos to match new speech for dubbing and voice-overs. It returns a 24 fps MP4 at up to 1080p and 60 seconds.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/6eaf466b4d2146cf80b80a6d6c6cb1fc.png",
+    "output_type": "video",
+    "provider_name": "Pruna AI",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "description": "URL of the replacement speech audio.",
+          "format": "uri",
+          "minLength": 1,
+          "title": "Speech Audio",
+          "type": "string"
+        },
+        "enable_safety_filter": {
+          "default": false,
+          "description": "Enable additional content moderation. Always-on moderation still applies.",
+          "title": "Safety Filter",
+          "type": "boolean"
+        },
+        "seed": {
+          "description": "Optional seed for repeatable results.",
+          "title": "Seed",
+          "type": "integer"
+        },
+        "video": {
+          "description": "Video URL of one person speaking with their face visible, up to 200 MB.",
+          "format": "uri",
+          "minLength": 1,
+          "title": "Video",
+          "type": "string"
+        }
+      },
+      "required": [
+        "video",
+        "audio"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 60,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.025 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.025,
+      "max": 0.025,
+      "depends_on": [],
+      "rows": []
+    }
+  },
+  {
+    "id": "d805b88e-87f2-46da-8f74-39f33f5e7667",
+    "slug": "heygen-avatar-6-turbo-image-to-video",
+    "branded_slug": "heygen/heygen/heygen-avatar-6-turbo-image-to-video",
+    "name": "heygen-avatar-6-turbo-image-to-video",
+    "title": "HeyGen | Avatar 6 Turbo | Image to Video",
+    "description": "HeyGen Avatar 6 Turbo is the faster, lower-cost Avatar 6. It turns one face photo or illustration and a speech clip into a talking video with lip sync, gestures and expression. Direct the performance with an optional motion prompt; output at 1080p or 2k.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/ee172aa04249411d8603bd60a16742b0.png",
+    "output_type": "video",
+    "provider_name": "HeyGEN",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_url": {
+          "description": "Speech audio; output video follows the audio duration.",
+          "format": "uri",
+          "pattern": "^https?://",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "One photo or illustration of a face, up to 32 MB. Output retains its aspect ratio.",
+          "format": "uri",
+          "pattern": "^https?://",
+          "title": "Image URL",
+          "type": "string"
+        },
+        "motion_prompt": {
+          "description": "Optional direction for gestures, expression and posture.",
+          "maxLength": 1200,
+          "title": "Motion Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "enum": [
+            "1080p",
+            "2k"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_url",
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "image-to-video",
+      "Name": "Image to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 3,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.05–$0.0875 per second, depending on resolution",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.05,
+      "max": 0.0875,
+      "depends_on": [
+        "resolution"
+      ],
+      "rows": [
+        {
+          "label": "1080p (default)",
+          "value": 0.05
+        },
+        {
+          "label": "2k",
+          "value": 0.0875
+        }
+      ]
+    }
+  },
+  {
+    "id": "7163e796-add0-4990-9691-135c1b8cda1d",
+    "slug": "heygen-avatar-6-image-to-video",
+    "branded_slug": "heygen/heygen/heygen-avatar-6-image-to-video",
+    "name": "heygen-avatar-6-image-to-video",
+    "title": "HeyGen | Avatar 6 | Image to Video",
+    "description": "HeyGen Avatar 6 turns one face photo or illustration and a speech clip into a talking video with lip sync, gestures and expression. Direct the performance with an optional motion prompt; output at 1080p or 2k.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/e32c13e0300042b1b653d58f495ea22d.png",
+    "output_type": "video",
+    "provider_name": "HeyGEN",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_url": {
+          "description": "Speech audio; output video follows the audio duration.",
+          "format": "uri",
+          "pattern": "^https?://",
+          "title": "Audio URL",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "One photo or illustration of a face, up to 32 MB. Output retains its aspect ratio.",
+          "format": "uri",
+          "pattern": "^https?://",
+          "title": "Image URL",
+          "type": "string"
+        },
+        "motion_prompt": {
+          "description": "Optional direction for gestures, expression and posture.",
+          "maxLength": 1200,
+          "title": "Motion Prompt",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "enum": [
+            "1080p",
+            "2k"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_url",
+        "audio_url"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "image-to-video",
+      "Name": "Image to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 3,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.10–$0.145 per second, depending on resolution",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.1,
+      "max": 0.145,
+      "depends_on": [
+        "resolution"
+      ],
+      "rows": [
+        {
+          "label": "1080p (default)",
+          "value": 0.1
+        },
+        {
+          "label": "2k",
+          "value": 0.145
+        }
+      ]
+    }
+  },
+  {
+    "id": "0453e0a4-3fa5-418d-b1a7-eab708f28311",
+    "slug": "koix-video-lipsync",
+    "branded_slug": "koix/koix/koix-video-lipsync",
+    "name": "koix-video-lipsync",
+    "title": "KoiX Video Lipsync",
+    "description": "KoiX Video Speech creates lip-synced talking videos from an image and speech audio. Produce portrait or landscape clips for presenters and character content.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/eb93ea7f8d944b0e8d6db1da31d1bb12.png",
+    "output_type": "video",
+    "provider_name": "KoiX",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "description": "Speech audio URL for lip sync. Maximum generated clip length is 60 seconds.",
+          "format": "uri",
+          "minLength": 1,
+          "pattern": "^https?://",
+          "title": "Audio",
+          "type": "string"
+        },
+        "image": {
+          "description": "Portrait or character image URL. Input orientation determines landscape or portrait output.",
+          "format": "uri",
+          "minLength": 1,
+          "pattern": "^https?://",
+          "title": "Image",
+          "type": "string"
+        },
+        "prompt": {
+          "description": "Optional description of the talking video.",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "seed": {
+          "description": "Optional seed; omitted for a random seed.",
+          "title": "Seed",
+          "type": "integer"
+        },
+        "video_size": {
+          "description": "Choose an output size explicitly for predictable billing. VGA/FWVGA: $0.015 per output second; PAL/WSVGA/SVGA/XGA/HD720p: $0.03; XGAPlus/QuadVGA: $0.04. Portrait orientation is automatic.",
+          "enum": [
+            "VGA",
+            "FWVGA",
+            "PAL",
+            "WSVGA",
+            "SVGA",
+            "XGA",
+            "HD720p",
+            "XGAPlus",
+            "QuadVGA"
+          ],
+          "title": "Video Size",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image",
+        "audio",
+        "video_size"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "image-to-video",
+      "Name": "Image to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 3,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": null,
+      "estimate": "Usage-based pricing",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": null,
+      "max": null,
+      "depends_on": [],
+      "rows": []
+    }
+  },
+  {
+    "id": "fc9f84c0-6632-4c7f-8f97-89c303140862",
+    "slug": "koix-tts",
+    "branded_slug": "koix/koix/koix-tts",
+    "name": "koix-tts",
+    "title": "KoiX TTS",
+    "description": "KoiX TTS generates multilingual speech from text with packaged voices or reference recordings, plus optional word timestamps for audio workflows on each::labs.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/391ffc7bc1044deca3713a75a7c3243b.png",
+    "output_type": "audio",
+    "provider_name": "KoiX",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "auto"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "chinese"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Ming-Deep",
+                  "Ning-Deep",
+                  "Shuting-Deep",
+                  "Wei-Deep",
+                  "Hao-Energetic",
+                  "Lan-Energetic",
+                  "Mei-Energetic",
+                  "Yichen-Energetic",
+                  "Yun-Energetic",
+                  "An-Professional",
+                  "Shu-Professional",
+                  "Yifan-Professional",
+                  "Ziyue-Professional",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "english"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Jade-Deep",
+                  "Nora-Deep",
+                  "Grant-Deep",
+                  "Leon-Deep",
+                  "Skye-Energetic",
+                  "Chase-Energetic",
+                  "Claire-Professional",
+                  "Adrian-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "french"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Camille-Deep",
+                  "Martin-Deep",
+                  "Nicolas-Deep",
+                  "Ambre-Energetic",
+                  "Eric-Energetic",
+                  "Simone-Energetic",
+                  "Yannick-Energetic",
+                  "Charles-Professional",
+                  "Mathieu-Professional",
+                  "Perle-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "german"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Hans-Deep",
+                  "Julia-Deep",
+                  "Sophie-Deep",
+                  "Yannis-Deep",
+                  "Christian-Energetic",
+                  "Ina-Energetic",
+                  "Laura-Energetic",
+                  "Helmut-Professional",
+                  "Johanna-Professional",
+                  "Michel-Professional",
+                  "Ramona-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "hindi"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Rekha-Deep",
+                  "Shekhar-Deep",
+                  "Sneha-Energetic",
+                  "Arjun-Energetic",
+                  "Rahul-Energetic",
+                  "Aditi-Professional",
+                  "Vikram-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "italian"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Bianca-Deep",
+                  "Chiara-Deep",
+                  "Alessio-Deep",
+                  "Matteo-Deep",
+                  "Giada-Energetic",
+                  "Martina-Energetic",
+                  "Davide-Energetic",
+                  "Riccardo-Energetic",
+                  "Elisa-Professional",
+                  "Serena-Professional",
+                  "Federico-Professional",
+                  "Lorenzo-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "portuguese"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Andrea-Deep",
+                  "Luana-Deep",
+                  "Nuno-Deep",
+                  "Yuri-Deep",
+                  "Raquel-Energetic",
+                  "Samuel-Energetic",
+                  "Thiago-Energetic",
+                  "Carla-Professional",
+                  "Enzo-Professional",
+                  "Eric-Professional",
+                  "Fernanda-Professional",
+                  "William-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "russian"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Aleksandr-Deep",
+                  "Fyodor-Deep",
+                  "Mariya-Deep",
+                  "Alina-Energetic",
+                  "Anya-Energetic",
+                  "Denis-Energetic",
+                  "Evgeny-Energetic",
+                  "Arkady-Professional",
+                  "Elena-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "spanish"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Karen-Deep",
+                  "Mateo-Deep",
+                  "Santiago-Deep",
+                  "Alejandra-Energetic",
+                  "Juan-Energetic",
+                  "Sofia-Energetic",
+                  "Zacarias-Energetic",
+                  "Bruno-Professional",
+                  "Marta-Professional",
+                  "Valeria-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "turkish"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "speaker": {
+                "enum": [
+                  "Aylin-Deep",
+                  "Hayri-Deep",
+                  "Ilayda-Energetic",
+                  "Mina-Energetic",
+                  "Hasan-Energetic",
+                  "Julide-Professional",
+                  "Pelin-Professional",
+                  "Emin-Professional",
+                  "Nola-Energetic",
+                  "Alden-Energetic",
+                  "Ashton-Energetic",
+                  "Orion-Energetic",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "language": {
+          "enum": [
+            "auto",
+            "chinese",
+            "english",
+            "french",
+            "german",
+            "hindi",
+            "italian",
+            "portuguese",
+            "russian",
+            "spanish",
+            "turkish"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "normalize_text": {
+          "default": false,
+          "title": "Normalize Text",
+          "type": "boolean"
+        },
+        "output_format": {
+          "default": "opus",
+          "enum": [
+            "opus",
+            "wav",
+            null
+          ],
+          "title": "Output Format",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ref_text": {
+          "maxLength": 50000,
+          "title": "Ref Text",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker": {
+          "title": "Speaker",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speaker_prefix": {
+          "default": "Speaker 1",
+          "title": "Speaker Prefix",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 50000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "timestamps": {
+          "default": false,
+          "title": "Timestamps",
+          "type": "boolean"
+        },
+        "voice_clone_url": {
+          "format": "uri",
+          "title": "Voice Clone Url",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_sample_id": {
+          "title": "Voice Sample Id",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_sample_url": {
+          "format": "uri",
+          "title": "Voice Sample Url",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "language"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": null,
+      "estimate": "Usage-based pricing",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": null,
+      "max": null,
+      "depends_on": [],
+      "rows": []
+    }
+  },
+  {
+    "id": "d30ef175-5f52-497f-8487-637412c9aa60",
+    "slug": "silence-splitter",
+    "branded_slug": "eachlabs/video-api/silence-splitter",
+    "name": "silence-splitter",
+    "title": "Silence Splitter",
+    "description": "Silence Splitter cuts a video into separate segments at each silent gap, turning long recordings into clean speech-based clips automatically.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/8ea370007d384afaa9d817ac14b6cd91.png",
+    "output_type": "object",
+    "provider_name": "Unified AI API for hundreds models. Access video, image, and audio generation from leading providers through one integration with eachlabs.",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "audio": {
+          "description": "URL of the audio file to split by silence.",
+          "format": "uri",
+          "title": "Audio",
+          "type": "string"
+        },
+        "min_pause_seconds": {
+          "default": 1,
+          "description": "Minimum silence duration, in seconds, that marks a split point.",
+          "enum": [
+            0.3,
+            1,
+            2
+          ],
+          "title": "Min Pause Seconds",
+          "type": "number"
+        },
+        "silence_threshold_db": {
+          "default": -30,
+          "description": "Audio level threshold, in dB, treated as silence.",
+          "enum": [
+            -40,
+            -30,
+            -20,
+            0
+          ],
+          "title": "Silence Threshold dB",
+          "type": "number"
+        }
+      },
+      "required": [
+        "audio",
+        "min_pause_seconds",
+        "silence_threshold_db"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 45,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.00044 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00044,
+      "max": 0.00044,
+      "depends_on": [],
+      "rows": []
+    }
+  },
+  {
+    "id": "242badbd-8392-4f2c-a70c-04d1bd3cefb1",
+    "slug": "voice-over-music",
+    "branded_slug": "eachlabs/video-api/voice-over-music",
+    "name": "voice-over-music",
+    "title": "Voice Over Music",
+    "description": "Voice Over Music automatically ducks background music under speech, keeping narration clear while music fills the gaps for polished voice-overs.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/fa39e52550dd468890e65678b390a999.png",
+    "output_type": "video",
+    "provider_name": "Unified AI API for hundreds models. Access video, image, and audio generation from leading providers through one integration with eachlabs.",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "music": {
+          "description": "URL of the background music file.",
+          "format": "uri",
+          "title": "Music",
+          "type": "string"
+        },
+        "music_dip_amount": {
+          "default": 8,
+          "description": "How strongly the background music is reduced behind the voice-over.",
+          "enum": [
+            1,
+            3,
+            8,
+            12
+          ],
+          "title": "Music Dip Amount",
+          "type": "integer"
+        },
+        "music_dip_sensitivity": {
+          "default": 0.05,
+          "description": "Sensitivity threshold used to detect voice-over sections for music dipping.",
+          "enum": [
+            0.01,
+            0.05,
+            0.1
+          ],
+          "title": "Music Dip Sensitivity",
+          "type": "number"
+        },
+        "voice": {
+          "description": "URL of the voice-over audio file.",
+          "format": "uri",
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "voice",
+        "music",
+        "music_dip_amount",
+        "music_dip_sensitivity"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 60,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.00375 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00375,
+      "max": 0.00375,
+      "depends_on": [],
+      "rows": []
+    }
+  },
+  {
+    "id": "6f6564ed-f82d-445e-b96e-0061d3bf1de7",
+    "slug": "animated-captions-auto",
+    "branded_slug": "eachlabs/video-api/animated-captions-auto",
+    "name": "animated-captions-auto",
+    "title": "Animated Captions (Auto)",
+    "description": "Animated Captions transcribes a video's speech and burns in animated word-by-word subtitles automatically, ready for social feeds on each::labs.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/c8b542936f6d4ad0a2b5d9a6069727df.png",
+    "output_type": "video",
+    "provider_name": "Unified AI API for hundreds models. Access video, image, and audio generation from leading providers through one integration with eachlabs.",
+    "version": "",
+    "request_schema": {
+      "properties": {
+        "font": {
+          "default": "Anton",
+          "description": "Caption font name forwarded to the workflow.",
+          "enum": [
+            "Anton",
+            "Archivo Black",
+            "Bangers",
+            "Montserrat",
+            "Poppins",
+            "Inter",
+            "TikTok Sans",
+            "Liberation Sans"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "video": {
+          "description": "URL of the source video file to caption.",
+          "format": "uri",
+          "title": "Video",
+          "type": "string"
+        }
+      },
+      "required": [
+        "video",
+        "font"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 60,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "processing_second",
+      "estimate": "$0.00124 per processing second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.00124,
+      "max": 0.00124,
+      "depends_on": [],
+      "rows": []
+    }
+  },
+  {
+    "id": "dcc8fa5e-ad79-4695-883a-4ebcc49a81d3",
+    "slug": "mureka-vocal-clone",
+    "branded_slug": "mureka/mureka/mureka-vocal-clone",
+    "name": "mureka-vocal-clone",
+    "title": "Mureka | Vocal Clone",
+    "description": "Mureka Vocal Clone turns a short audio sample into a reusable custom voice for singing and speech. One voice ID, consistent across every track you generate.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/6330391c3f41432882f156a9780c6bd8.png",
+    "output_type": "object",
+    "provider_name": "Mureka",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "description": "Optional vocal description. Maximum 1024 characters.",
+          "maxLength": 1024,
+          "title": "Description",
+          "type": "string"
+        },
+        "file": {
+          "description": "Public URL of the vocal sample to clone. Executor-worker downloads the URL and forwards it as multipart/form-data. Supported formats: mp3, m4a. Max 10 MB. Supported vocal duration range: 15-30 seconds; excess audio is trimmed by Mureka.",
+          "format": "uri",
+          "title": "Vocal Sample URL",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "voice-to-text",
+      "Name": "Voice to Text",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 10,
+      "ModelCount": 0
+    },
+    "p50": 60,
+    "cost": {
+      "currency": "USD",
+      "type": "fixed",
+      "amount": 5,
+      "unit": "execution",
+      "estimate": "$5.00 per execution",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": null,
+      "max": null,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 5
+        }
+      ]
+    }
+  },
+  {
+    "id": "21f83451-cfdf-488a-9be3-916bdecf6c86",
+    "slug": "bytedance-seed-audio-1-0",
+    "branded_slug": "bytedance/seed-audio/bytedance-seed-audio-1-0",
+    "name": "bytedance-seed-audio-1-0",
+    "title": "ByteDance Seed Audio 1.0",
+    "description": "ByteDance Audio 1.0 turns natural-language prompts into speech and audio, with full control over format, sample rate, speed, volume, and pitch.",
+    "thumbnail_url": "https://cdn-us.eachlabs.ai/defaults/f76b12f9003045f4896baab0c2659f1a.png",
+    "output_type": "audio",
+    "provider_name": "Bytedance",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "not": {
+            "properties": {
+              "reference_audio_urls": {
+                "minItems": 1,
+                "type": "array"
+              },
+              "reference_image_url": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "reference_image_url",
+              "reference_audio_urls"
+            ]
+          }
+        },
+        {
+          "not": {
+            "properties": {
+              "reference_image_url": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "speaker": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "reference_image_url",
+              "speaker"
+            ]
+          }
+        },
+        {
+          "not": {
+            "properties": {
+              "reference_audio_urls": {
+                "minItems": 1,
+                "type": "array"
+              },
+              "speaker": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "reference_audio_urls",
+              "speaker"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "format": {
+          "default": "wav",
+          "description": "Generated audio format.",
+          "enum": [
+            "wav",
+            "mp3",
+            "pcm",
+            "ogg_opus"
+          ],
+          "title": "Format",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "loudness_rate": {
+          "default": 0,
+          "description": "Volume from -50 (0.5x) to 100 (2.0x).",
+          "maximum": 100,
+          "minimum": -50,
+          "title": "Loudness Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pitch_rate": {
+          "default": 0,
+          "description": "Pitch shift from -12 to 12 semitones.",
+          "maximum": 12,
+          "minimum": -12,
+          "title": "Pitch Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Text prompt to synthesize into audio. Use @Audio1, @Audio2, and @Audio3 to refer to uploaded reference audio clips. Audio 1.0 supports up to 120 seconds of output.",
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        },
+        "reference_audio_urls": {
+          "description": "Optional reference audio URLs. Up to 3 clips are supported; each clip should be 30 seconds or shorter and no larger than 10 MB. Do not combine with speaker or reference_image_url.",
+          "items": {
+            "format": "uri",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Reference Audio URLs",
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "reference_image_url": {
+          "description": "Optional reference image URL. Only one image is supported; it should be jpeg, png, or webp and no larger than 10 MB. Do not combine with reference_audio_urls or speaker.",
+          "format": "uri",
+          "title": "Reference Image URL",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sample_rate": {
+          "default": 24000,
+          "description": "Output sample rate in Hz.",
+          "enum": [
+            8000,
+            16000,
+            24000,
+            32000,
+            44100,
+            48000
+          ],
+          "title": "Sample Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "speaker": {
+          "description": "Optional BytePlus TTS 2.0 voice ID or cloned voice ID used to control the generated voice. Do not combine with reference_audio_urls or reference_image_url.",
+          "minLength": 1,
+          "title": "Speaker ID",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "speech_rate": {
+          "default": 0,
+          "description": "Speech speed from -50 (0.5x) to 100 (2.0x).",
+          "maximum": 100,
+          "minimum": -50,
+          "title": "Speech Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 60,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.0025 per second",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.0025,
+      "max": 0.0025,
+      "depends_on": [],
+      "rows": [
+        {
+          "label": "default",
+          "value": 0.0025
+        }
+      ]
+    }
+  },
+  {
+    "id": "a859c809-b140-4d18-9d59-b4cea5fb660c",
+    "slug": "inworld-tts-1-5",
+    "branded_slug": "inworld/inworld/inworld-tts-1-5",
+    "name": "inworld-tts-1-5",
+    "title": "Inworld TTS 1.5",
+    "description": "Inworld-TTS-1.5 is an advanced text-to-speech (TTS) model that converts written text into natural, expressive, and human-like speech. Designed for low latency and real-time performance, it supports high-quality voice output for applications such as voice assistants, games, interactive experiences, and content creation.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/inworld-tts-1-5-thumbnail.webp",
+    "output_type": "audio",
+    "provider_name": "Inworld",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "apply_text_normalization": {
+          "default": "APPLY_TEXT_NORMALIZATION_UNSPECIFIED",
+          "description": "Whether to apply text normalization before synthesis.",
+          "enum": [
+            "APPLY_TEXT_NORMALIZATION_UNSPECIFIED",
+            "ON",
+            "OFF"
+          ],
+          "title": "Text Normalization",
+          "type": [
+            "string"
+          ]
+        },
+        "audio_encoding": {
+          "default": "MP3",
+          "description": "Audio encoding format. Default: MP3.",
+          "enum": [
+            "MP3",
+            "LINEAR16",
+            "OGG_OPUS",
+            "FLAC",
+            "ALAW",
+            "MULAW",
+            null
+          ],
+          "title": "Audio Encoding",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bit_rate": {
+          "description": "Audio bit rate in bps. Supported values for MP3.",
+          "enum": [
+            32000,
+            40000,
+            48000,
+            56000,
+            64000,
+            80000,
+            96000,
+            112000,
+            128000,
+            160000,
+            192000,
+            224000,
+            256000,
+            320000,
+            null
+          ],
+          "title": "Bit Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "model_id": {
+          "default": "inworld-tts-1.5-mini",
+          "description": "Inworld model identifier. Default: inworld-tts-1.5-mini.",
+          "enum": [
+            "inworld-tts-1.5-mini",
+            "inworld-tts-1.5-max"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "sample_rate": {
+          "description": "Audio sample rate in Hz. Range: 8000 to 48000.",
+          "maximum": 48000,
+          "minimum": 8000,
+          "title": "Sample Rate",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "speaking_rate": {
+          "description": "Speaking rate. Range: 0.5 to 1.5. Default: 1.0.",
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "title": "Speaking Rate",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temperature": {
+          "description": "Controls voice variability. Range: 0 to 2.0.",
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "text": {
+          "description": "The text to convert to speech. Maximum 2000 characters.",
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "timestamp_type": {
+          "description": "Type of timestamps to include in the response metadata.",
+          "title": "Timestamp Type",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voice_id": {
+          "default": "Alex",
+          "description": "Inworld voice identifier. If not provided, the API default voice is used.",
+          "enum": [
+            "Alex",
+            "Ashley",
+            "Craig",
+            "Deborah",
+            "Dennis",
+            "Edward",
+            "Elizabeth",
+            "Hades",
+            "Julia",
+            "Pixie",
+            "Mark",
+            "Olivia",
+            "Priya",
+            "Ronald",
+            "Sarah",
+            "Shaun",
+            "Theodore",
+            "Timothy",
+            "Wendy",
+            "Dominus",
+            "Hana",
+            "Clive",
+            "Carter",
+            "Blake",
+            "Luna",
+            "Yichen",
+            "Xiaoyin",
+            "Xinyi",
+            "Jing",
+            "Erik",
+            "Katrien",
+            "Lennart",
+            "Lore",
+            "Alain",
+            "Hélène",
+            "Mathieu",
+            "Étienne",
+            "Johanna",
+            "Josef",
+            "Gianni",
+            "Orietta",
+            "Asuka",
+            "Satoshi",
+            "Hyunwoo",
+            "Minji",
+            "Seojun",
+            "Yoona",
+            "Szymon",
+            "Wojciech",
+            "Heitor",
+            "Maitê",
+            "Diego",
+            "Lupita",
+            "Miguel",
+            "Rafael",
+            "Svetlana",
+            "Elena",
+            "Dmitry",
+            "Nikolai",
+            "Riya",
+            "Manoj",
+            "Yael",
+            "Oren",
+            "Nour",
+            "Omar",
+            "Loretta",
+            "Darlene",
+            "Marlene",
+            "Hank",
+            "Evelyn",
+            "Celeste",
+            "Pippa",
+            "Tessa",
+            "Liam",
+            "Callum",
+            "Hamish",
+            "Abby",
+            "Graham",
+            "Rupert",
+            "Mortimer",
+            "Snik",
+            "Anjali",
+            "Saanvi",
+            "Arjun",
+            "Claire",
+            "Oliver",
+            "Simon",
+            "Elliot",
+            "James",
+            "Serena",
+            "Gareth",
+            "Vinny",
+            "Lauren",
+            "Jessica",
+            "Ethan",
+            "Tyler",
+            "Jason",
+            "Chloe",
+            "Veronica",
+            "Victoria",
+            "Miranda",
+            "Sebastian",
+            "Victor",
+            "Malcolm",
+            "Kayla",
+            "Nate",
+            "Jake",
+            "Brian",
+            "Amina",
+            "Kelsey",
+            "Derek",
+            "Grant",
+            "Evan"
+          ],
+          "title": "Voice ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "text-to-voice",
+      "Name": "Text to Voice",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 6,
+      "ModelCount": 0
+    },
+    "p50": 1,
+    "p95": 1,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "character",
+      "estimate": "$0.000005–$0.00001 per character, depending on model",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.000005,
+      "max": 0.00001,
+      "depends_on": [
+        "model"
+      ],
+      "rows": [
+        {
+          "label": "inworld-tts-1.5-mini (default)",
+          "value": 0.000005
+        },
+        {
+          "label": "inworld-tts-1.5-max",
+          "value": 0.00001
+        }
+      ]
+    }
+  },
+  {
+    "id": "fac5a744-459b-4fa0-ad29-cdad400d7930",
+    "slug": "infinitalk-video-to-video",
+    "branded_slug": "infinitetalk/infinitetalk/infinitalk-video-to-video",
+    "name": "infinitalk-video-to-video",
+    "title": "Infinitalk | Video to Video",
+    "description": "InfiniTalk Video-to-Video enables advanced video-to-video transformation by synchronizing visual content with spoken audio. It transfers speech-driven expressions, lip movements, and facial dynamics from a source video to a target video, delivering natural, high-fidelity results with smooth motion and realistic playback. Ideal for dubbing, avatar animation, and multilingual video generation workflows.",
+    "thumbnail_url": "https://storage.googleapis.com/magicpoint/thumbs/infinitalk-video-to-video-thumbnail.webp",
+    "output_type": "video",
+    "provider_name": "infinitetalk",
+    "version": "",
+    "request_schema": {
+      "additionalProperties": true,
+      "properties": {
+        "audio": {
+          "description": "Audio URL to drive the avatar animation. Supports speech or singing audio to animate the person in the video.",
+          "format": "uri",
+          "title": "Audio",
+          "type": "string"
+        },
+        "mask_image": {
+          "description": "Optional mask image to specify which regions can move. Do not upload the full image as mask — only cover the regions you want to animate.",
+          "format": "uri",
+          "title": "Mask Image",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt": {
+          "description": "Optional text prompt to guide expression, style, or pose. Keep prompts concise — too many instructions can produce noisy videos.",
+          "maxLength": 4000,
+          "title": "Prompt",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolution": {
+          "default": "480p",
+          "description": "Output video resolution. 480p: faster generation, lower cost. 720p: higher quality, higher cost.",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "title": "Resolution",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seed": {
+          "default": 1,
+          "description": "Random seed for reproducibility. -1 for random generation, or set a fixed number to reproduce the same result.",
+          "minumum": 1,
+          "title": "Seed",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "video": {
+          "description": "Video URL of the person to animate. The person's face and body movements will be driven by the provided audio.",
+          "format": "uri",
+          "title": "Video",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio",
+        "video"
+      ],
+      "type": "object"
+    },
+    "category": {
+      "Slug": "video-to-video",
+      "Name": "Video to Video",
+      "Description": "",
+      "ThumbnailURL": "",
+      "Order": 9,
+      "ModelCount": 0
+    },
+    "p50": 270,
+    "p95": 360,
+    "cost": {
+      "currency": "USD",
+      "type": "usage_based",
+      "amount": null,
+      "unit": "second",
+      "estimate": "$0.03–$0.06 per second, depending on resolution",
+      "description": "Pricing is an estimate and may change as rates are updated.",
+      "min": 0.03,
+      "max": 0.06,
+      "depends_on": [
+        "resolution"
+      ],
+      "rows": [
+        {
+          "label": "480p (default)",
+          "value": 0.03
+        },
+        {
+          "label": "720p",
+          "value": 0.06
+        }
+      ]
+    }
+  }
+]
