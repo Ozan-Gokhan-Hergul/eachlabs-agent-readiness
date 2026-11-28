@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "eachlabs-find-models-proto": {
+      "type": "stdio",
+      "command": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "D:\\OzanHergulWS\\demos\\eachlabs-agent-readiness\\node_modules\\tsx\\dist\\cli.mjs",
+        "D:\\OzanHergulWS\\demos\\eachlabs-agent-readiness\\src\\find-models-mcp\\index.ts"
+      ]
+    }
+  }
+}

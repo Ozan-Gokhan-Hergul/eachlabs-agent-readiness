@@ -38,7 +38,7 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
 
 1. **Ozan:** follow [`evals/RUN_GUIDE_PROTO.md`](../evals/RUN_GUIDE_PROTO.md).
     - Run `npm run proto:smoke` first, and stop if it doesn't print `OK`.
-    - Register the server in Claude for Windows, switch the each::labs plugin off, and check that only the prototype's two tools are visible.
+    - Add this repo folder as a local plugin marketplace (**Customize > Plugins > Add marketplace**), install `find-models-proto`, switch the each::labs plugin off, and check with `/mcp` that only the prototype's two tools are visible.
     - Save `evals/runs-proto/_setup.md`, then run C1 and X1 into `evals/runs-proto/` with the same preamble, model and settings as the plugin runs. Send the follow-up tool-list question after copying each final answer.
 2. **Session 05 (Claude):**
     - Run `npm run eval:score` and read `reports/eval-proto-comparison.md`. Check the prototype's tool calls against `src/find-models-mcp/` behaviour, and note any description that misled the agent.
@@ -165,3 +165,12 @@ Suggested additions from the Session 04 eval runs, for Ozan to accept or reject:
 - Rewrote the author and committer email on every commit in all branches from a former work address to `ozan@ozanhergul.com.tr`, so GitHub attributes the commits to the FSOzan account. All branches were force-pushed; every commit hash changed.
 - Updated the two commit hashes quoted in the Session 04 log above (`ff518d3` → `e1bd19f`, `669df10` → `e58d16c`).
 - No code, findings or budget changes. Next task is unchanged.
+
+### Session 04c, 2026-11-28: prototype packaged as a local plugin
+
+- Problem: Claude for Windows 6.28899.6 (Microsoft Store build) has no **Settings > Developer** menu and no `claude_desktop_config.json`, so step 1 of `RUN_GUIDE_PROTO.md` could not be followed. Its chats use plugins and `/mcp` (Claude Code engine).
+- Added a local marketplace and plugin, packaged like the each::labs plugin: `.claude-plugin/marketplace.json` (marketplace `eachlabs-agent-readiness`), `plugins/find-models-proto/.claude-plugin/plugin.json`, and `plugins/find-models-proto/.mcp.json` (stdio, the same `node` + repo `tsx` command as `proto:smoke`, absolute paths for this machine because installed plugins are copied to the plugin cache).
+- Rewrote steps 1 to 3 and the clean-up section of `RUN_GUIDE_PROTO.md` (add marketplace from the local folder; GitHub repo only as fallback; check with `/mcp`). Kept the "plugin OFF, prototype ON, check the tool list" checks. Updated `evals/templates/_setup-proto.md` and the README note to match.
+- Verified: the manifests parse, the plugin names match, every path in `.mcp.json` exists, and the server starts with exactly that command from an unrelated working folder and lists `find_models` and `get_model_details`. `npm run proto:smoke` OK, `npm test` 126/126, `npm run typecheck` clean.
+- Not verified: that this client accepts a local folder in **Add marketplace** and loads the plugin's stdio server. No `claude` CLI is on PATH, so `claude plugin validate` was not run. Ozan checks this in step 1 to 3 of the guide.
+- No paid calls, no findings changed (the missing Developer menu is a Claude client matter, not an each::labs one). Next task is unchanged apart from the setup wording.

@@ -1,0 +1,14 @@
+{
+  "name": "eachlabs-agent-readiness",
+  "description": "Local marketplace for the eachlabs-agent-readiness review. Holds one plugin: the read-only prototype model-discovery MCP server (a proposal, not a product).",
+  "owner": {
+    "name": "Ozan Hergül"
+  },
+  "plugins": [
+    {
+      "name": "find-models-proto",
+      "source": "./plugins/find-models-proto",
+      "description": "Prototype each::labs model-discovery tools (find_models, get_model_details). Read-only, reads the committed catalog snapshot, no API key, no network, no paid calls."
+    }
+  ]
+}
