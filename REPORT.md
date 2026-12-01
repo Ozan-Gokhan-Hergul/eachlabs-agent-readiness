@@ -38,7 +38,7 @@ Source: [eval-proto-comparison.md](reports/eval-proto-comparison.md); run files 
 
 **4. The failure status differs between the docs and the SDK examples ([F-013](docs/FINDINGS.md), high, docs only).** The get-prediction page and both SDK pages poll for `"error"`. The OpenAPI enum lists `failed` and has no `error`. If the spec is right, code copied from those examples never sees a failure and polls until it times out ([report](reports/docs-consistency.md#prediction-status-what-polling-code-waits-for)). *Fix:* use one literal everywhere, generated from the spec.
 
-**5. The composer's default model requires an image ([F-004](docs/FINDINGS.md), medium).** The Image tab's text-only prompt box sends to `minimax-h3-image-image-to-image`, which requires reference images ([a14](evidence/a14-composer-api-slug.png)). A first-time user's first prompt may fail. *Fix:* default to `minimax-h3-image-text-to-image`, which has the same price.
+**5. The composer's default image model needs a reference image ([F-004](docs/FINDINGS.md), low).** The Image tab opens on minimax-h3-image-image-to-image (a14). Without a reference image the prompt cannot be sent, so a first-time user who only wants to type a prompt has to find out why and switch models. Not tested: an agent that copies this slug from the composer and sends text only would likely get a validation error. Fix: default to minimax-h3-image-text-to-image, which has the same price.
 
 ## What works well
 
